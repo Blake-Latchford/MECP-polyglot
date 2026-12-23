@@ -113,6 +113,13 @@ fraction (`R03 1.5h`). Unreleased on `main`: rule 5 claim order
     values match only as whole tokens; the timestamp has no range check; the language hint only takes
     2–3 letters; R03's bare number is read from any position. The encoder uppercases codes and
     doesn't check severity.
+- [ ] **meshcore-tak-bridge can't send MECP** (`main` `28e9276`, meshcore-kotlin `fcc7c93`, checked 2026-12-23).
+  The README says "Sending MECP from ATAK is not built yet". `Mecp.kt` has no encoder, and `BridgeService`
+  only turns received MECP into ATAK chat, markers and alerts. No issue exists. A feature, not a conformance fix:
+  ask the maintainer in an issue before any PR. Until then the harness can't check its encoding (schemaVersion 3).
+- [ ] **MeshCore One can't send MECP** (`dev` `ddcfdfb3`, checked 2026-12-23). `MC1Services/MECP/` only decodes and
+  displays; there's no composer, code picker or encoder. No issue exists. A feature, not a conformance fix: ask
+  the maintainer in an issue before any PR. Until then the harness can't check its encoding (schemaVersion 3).
 - [ ] **MECP tests.json misses rules that `check-freetext.mjs` and patterns.json enforce**
   ([#57](https://github.com/mecp-org/MECP/issues/57)). rinchen 2026-11-27: merged #58 (`--decode`), holds #60
   until the harness checks `canonical.json` ([#60](https://github.com/mecp-org/MECP/pull/60) merged 2026-11-29 with the reference encoder), then proposes a JSON Schema for `expect` and moving the
