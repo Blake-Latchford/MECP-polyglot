@@ -1,6 +1,6 @@
 # MECP work tracker
 
-Open work across MECP clients and the spec. Last updated 2026-12-13.
+Open work across MECP clients and the spec. Last updated 2026-12-23.
 
 **MECP [v1.5.0](https://github.com/mecp-org/MECP/releases/tag/v1.5.0) (`83f4a52`) was released
 2026-12-05.** It ships everything listed as unreleased below, plus #65, #69/#75, #68/#72/#73/#84 and
@@ -31,12 +31,48 @@ fraction (`R03 1.5h`). Unreleased on `main`: rule 5 claim order
   - [x] reticulum-mobile
     ([FreeTAKTeam/reticulum_mobile_emergency_management](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management)):
     [#375](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/375) (merged 2026-11-23).
-  - [ ] wadamesh ([ALLFATHER-BV/wadamesh](https://github.com/ALLFATHER-BV/wadamesh)): missing
+  - [x] wadamesh ([ALLFATHER-BV/wadamesh](https://github.com/ALLFATHER-BV/wadamesh)): missing
     from `CODES` in `deploy/apps/mecp/1.1/mecp.lua`; shown as a bare "M16" and can't be picked when
-    composing. R03 is also stale ("ETA [minutes]"; 1.4.0 has "ETA [time]"). **On hold**: goes in the
-    same 1.2 as the wadamesh fixes below, after the next MECP release (decided 2026-11-25). A released app
+    composing. R03 is also stale ("ETA [minutes]"; 1.4.0 has "ETA [time]"). Fixed in
+    [#992](https://github.com/ALLFATHER-BV/wadamesh/pull/992) (merged 2026-12-14, in beta_113). A released app
     version is never edited: changes go in a new `deploy/apps/mecp/<ver>/` copy plus an `apps.json`
     bump. `scripts/lua-harness` now has MECP scenarios (`mecp_encode`).
+- [ ] **§6.6 canonical form can change a message.** Collapsing runs of spaces can create a code or a value:
+  `MECP/1/M01 T05  x` (code M01, freetext `T05  x`) becomes `M01 T05 x` (codes M01 and T05), and
+  `8.5,   47.3` (no position) becomes `8.5, 47.3` (a position). §6.1 is also unclear on the first input: the
+  pattern gives T05 back to the freetext, while Codes rule 3 read literally makes T05 a code and the message
+  invalid. No vector covers it; left out of [#103](https://github.com/mecp-org/MECP/pull/103) on 2026-12-13 for a follow-up once
+  [#102](https://github.com/mecp-org/MECP/pull/102) is settled (merged 2026-12-13). `check-freetext` misses it because its canonical
+  check compares only convention values; the fix should also compare codes and freetext (the other 126
+  valid vectors already pass that).
+- [ ] **More mistakes the MECP vectors miss** (checked 2026-12-13 with broken copies of `check-freetext`, incl.
+  the [#103](https://github.com/mecp-org/MECP/pull/103) vectors):
+  - GPS range checked with 32-bit floats: `90.000001,0.0` is out of range but rounds to 90.0.
+  - §6.1 rule 4 boundaries with no vector: ASCII `; ! ? ' " [ ] { }`, and U+1680, U+2000–U+200A, U+202F,
+    U+205F, U+061B, U+061F, U+06D4, U+00AB, U+00BB, U+2013, U+2014, U+2026, U+3002, U+300C–U+300F, U+3010,
+    U+3011, U+FF01, U+FF08, U+FF09, U+FF0E, U+FF1A, U+FF1B, U+FF1F.
+- [ ] **Review feedback on MECP #101 and #102** (read 2026-12-13). Nothing deferred blocks either PR.
+  - [x] #101, [rinchen](https://github.com/mecp-org/MECP/pull/101#issuecomment-7677300441) and [RobertMTalbot](https://github.com/mecp-org/MECP/pull/101#issuecomment-7677759997): `--decode` must not need `manifest.json`. Pushed as
+    `3dafc18`; RobertMTalbot will approve with it.
+  - [x] #102, rinchen: state the rule in the person count and duration bullets, add `R03 @6:12:45min`,
+    `@14:30,4pax` and `~12:30pax`, untick "No existing code meanings have been changed". Pushed as `fe4148f`;
+    merged 2026-12-13.
+  - [x] #102, [RobertMTalbot](https://github.com/mecp-org/MECP/pull/102#issuecomment-7677796615): add `47.3769,8.5417,4pax`, and say in the changelog how far the change
+    reaches. Pushed as `fe4148f`. The claim that it can only add values isn't right: `@1430,4pax 5pax` goes from
+    5 people to 4. The changelog and PR body say so; RobertMTalbot hasn't been told directly.
+  - [ ] #101, [rinchen](https://github.com/mecp-org/MECP/pull/101#issuecomment-7677300441), seconded by RobertMTalbot: `detectSchemaVersion` uses `some`, not `every`. One case
+    with `canonical` makes a file version 3, one with `convention` makes it version 1, and a future shape that
+    keeps `title` and `canonical` still detects as 3. Fix: every case must have exactly the fields of one
+    version, else throw. rinchen raised it again on 2026-12-13 after `3dafc18`, so it's now prepared as a
+    follow-up on #101 (queued 2026-12-13).
+  - [ ] #101, rinchen (2026-12-13): a wrong manifest `schemaVersion` is reported only after the full decode and
+    encode pass. Same queued follow-up.
+  - [ ] #101, [RobertMTalbot](https://github.com/mecp-org/MECP/pull/101#issuecomment-7677759997): a `freetext/README.md` line that `main`'s manifest describes unreleased
+    content. It will say `protocolVersion` 1.5.0 with `schemaVersion` 3, which no release has, so a sync script
+    keyed on `protocolVersion` alone sees no change. After #101 merges.
+- [ ] **Clients need #102's rule once it's released** (merged 2026-12-13, not in v1.5.0). The decimal and clock checks must read claimed characters as
+  spaces. wadamesh [#992](https://github.com/ALLFATHER-BV/wadamesh/pull/992) (merged 2026-12-14) follows v1.5.0 and has a test for
+  `@1430,4pax` that will change. RobertMTalbot noted the same for meshcore-kotlin, when it adopts claiming.
 - [ ] **MeshCore One leaves S07's `[N]` slot unfilled.** Not a compliance item: MECP#59 closed
   2026-11-29 ruling that bracket slots are display hints and MECP doesn't say whether clients fill them;
   interoperable filling would need named slots under #57. Don't propose. Original note: S07 "Need shelter / space for [N]pax" (on
@@ -52,8 +88,16 @@ fraction (`R03 1.5h`). Unreleased on `main`: rule 5 claim order
   ([#63](https://github.com/MarekZegare4/MeshCore-Solo/issues/63)). Done by the maintainers in `b133d843`
   (2026-11-23), released in v2.4.0: sends SOS (`MECP/0/B01 P05`), SOS over (`MECP/3/B03`), one-off positions
   (`MECP/3/P05`) and waypoints (`MECP/3/C08`), and reads C08 with its label. Live share stays `[LOC]`.
-- [ ] **Meshcore-Solo lacks the 11 codes added in 1.5.0** (109 of 120 at `dev` `54df85da`, 2026-12-09); they
-  show as sent, e.g. `M17`. [#78](https://github.com/MarekZegare4/MeshCore-Solo/pull/78) (opened 2026-12-12). Its CI `test` fails at "Translations up to date" (`tools/i18n.py check`), as does upstream `dev` itself since `54df85da` (2026-12-12); #78 adds no translatable strings (checked 2026-12-13).
+- [x] **Meshcore-Solo lacks the 11 codes added in 1.5.0** (109 of 120 at `dev` `54df85da`, 2026-12-09); they
+  show as sent, e.g. `M17`. [#78](https://github.com/MarekZegare4/MeshCore-Solo/pull/78) (opened 2026-12-12, merged 2026-12-13). Its CI `test` fails at "Translations up to date" (`tools/i18n.py check`), as does upstream `dev` itself since `54df85da` (2026-12-12); #78 adds no translatable strings (checked 2026-12-13).
+- [ ] **Meshcore-Solo decodes messages that break §6.1's single-line rules.** At `dev` `7cdb845d` (2026-12-13) it
+  passes 116/120 of the v1.5.0 vectors, comparing validity, severity, codes and GPS (the fields it decodes).
+  - [ ] Line breaks inside the message and a trailing space or tab are accepted, and a line ending right after the
+    codes (`MECP/0/B01\n`) makes the message invalid. [#87](https://github.com/MarekZegare4/MeshCore-Solo/pull/87)
+    (opened 2026-12-23): 120/120, and 144/144 of `main`'s with the trailing-tab vector from
+    [mecp-org/MECP#108](https://github.com/mecp-org/MECP/pull/108).
+  - [ ] Two spaces or a tab after the codes are accepted (`MECP/1/T05  x`). Left out: with several codes it
+    depends on the open §6.1 question in "§6.6 canonical form can change a message" above.
 - [ ] **Reticulum-Community-Hub (was Reticulum-Telemetry-Hub) has its own pre-1.2 MECP code**
   ([FreeTAKTeam/Reticulum-Community-Hub](https://github.com/FreeTAKTeam/Reticulum-Community-Hub),
   `70a70f6`, 2026-11-23). It's the hub REM reports to, with the same maintainer (brothercorvo), who
@@ -120,7 +164,7 @@ cite read the same in v1.4.1. Every item is something the 1.4.1 brief decides. N
 Every section of #494 is fixed on `dev`, released in v1.8.0; #494 closed 2026-11-23.
 Tested at `dev` `28a771d0e7` on 2026-11-22, with all 109 codes; `dev` `25bd4e5f` (2026-11-23) has no
 MECP changes since. `dev` `9317523d` (2026-11-24) only adds the 11 unreleased codes to the packs
-(#503), so the decode results are unchanged and the code table has 11 codes beyond 1.4.1. `dev` `6658fa03` (2026-11-24) changes only `MECPNotificationTests.swift`; `dev` `43bbd422` (2026-11-27) has no MECP changes since, and none through `cd0f5d80` (2026-12-01) or since (checked 2026-12-03). `c3056998` (2026-12-05) only adds a message-search helper to `MECPCatalog`; no decode changes. Re-run 2026-12-12 at `dev` `dd013b15` (still the tip 2026-12-13): 255/256, and 120/120 of the v1.5.0 `tests.json` (validity, pax, timestamp and duration only). Released in v1.8.0 (2026-11-30). Build the adapter from a `dev` checkout; it needs `MECPDecode+Duration.swift`.
+(#503), so the decode results are unchanged and the code table has 11 codes beyond 1.4.1. `dev` `6658fa03` (2026-11-24) changes only `MECPNotificationTests.swift`; `dev` `43bbd422` (2026-11-27) has no MECP changes since, and none through `cd0f5d80` (2026-12-01) or since (checked 2026-12-03). `c3056998` (2026-12-05) only adds a message-search helper to `MECPCatalog`; no decode changes. Re-run 2026-12-12 at `dev` `dd013b15` (tip 2026-12-13; `ddcfdfb3` on 2026-12-14 has no MECP changes since, and is still the `dev` tip on 2026-12-23; `main` has v1.9.0, 2026-12-13): 255/256, and 120/120 of the v1.5.0 `tests.json` (validity, pax, timestamp and duration only). Released in v1.8.0 (2026-11-30). Build the adapter from a `dev` checkout; it needs `MECPDecode+Duration.swift`.
 
 - [x] Messages that aren't MECP are accepted: [#495](https://github.com/MeshCore-One/MeshCoreOne/pull/495) (merged 2026-11-19)
 - [x] Trailing line endings: #495
@@ -133,7 +177,12 @@ MECP changes since. `dev` `9317523d` (2026-11-24) only adds the 11 unreleased co
 - The one failure, `pax.after-decimal` (`1.5pax`: 5 under v1.4.1), is deliberate. MC1 follows `main`,
   where a decimal fraction is not a person count. The vector goes stale at the next release.
 
-### reticulum-mobile (FreeTAKTeam/reticulum_mobile_emergency_management): 154/256
+### reticulum-mobile (FreeTAKTeam/reticulum_mobile_emergency_management): 157/256
+
+Re-run 2026-12-22 at `main` `eaf831bc` (v1.9.4, includes #403 and #410): 157/256. brothercorvo said on
+[#403](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/403#issuecomment-7735001016) he will
+himself stop reading R03 durations under `U04` and move the conformance test from v1.4.0 to v1.5.0; a decode PR
+touching `KNOWN_FAILURES` before that would conflict.
 
 Re-run 2026-12-12 at `main` `f026cff6` (v1.9.2, includes #385 and #399): 154/256, and 69/120 of the
 v1.5.0 `tests.json`. The 11 codes added in 1.5.0 are missing.
@@ -141,8 +190,9 @@ v1.5.0 `tests.json`. The 11 codes added in 1.5.0 are missing.
 Tested at `main` `a40ece09` (re-run 2026-11-24), with all 109 codes; `main` `d10801df` (2026-11-26) has no MECP changes since. Re-run at `main` `8bcfdd3d` (2026-11-28, with #385): still 150/256, since no vector covers the callsign fix. `082d5aab` (2026-11-28) has no MECP changes since. All fields are compared. [#360](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/360)
 (merged 2026-11-21) adds the upstream vectors as a test, with the current failures in `KNOWN_FAILURES`.
 
-- [ ] **Unknown codes make the message invalid.** [#403](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/403)
-  (opened 2026-12-12; 157/256, and 77/120 of the v1.5.0 vectors). `MECP/3/Z99 hello` and `MECP/1/Q42` are rejected
+- [x] **Unknown codes make the message invalid.** [#403](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/403)
+  (opened 2026-12-12, merged 2026-12-19; 157/256, and 77/120 of the v1.5.0 vectors). The review's follow-up, category
+  from the first known code, was done by brothercorvo in #410 (merged 2026-12-20). `MECP/3/Z99 hello` and `MECP/1/Q42` are rejected
   because the category isn't known. [A well-formed unknown code is still a code](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L331).
 - [ ] **Messages that aren't MECP are accepted** ([message pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L296-L303),
   [single line](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L305), [one trailing line ending](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L307)):
@@ -189,7 +239,8 @@ Tested at `main` `a40ece09` (re-run 2026-11-24), with all 109 codes; `main` `d10
   Use, e.g. `MECP/2/U04 rem REMCS1:…`, per
   [ADR 0006](https://github.com/mecp-org/MECP/blob/main/docs/adr/0006-private-use-and-b04.md). Wait
   until the REM work in flight has cleared and MECP has released `U` and the app designator (released
-  in v1.5.0, 2026-12-05; #399, the last REM work in flight, merged 2026-12-06). No REM issue mentions B04 yet (checked 2026-11-23).
+  in v1.5.0, 2026-12-05; #399, the last REM work in flight, merged 2026-12-06). No REM issue mentions B04 yet (checked 2026-12-22,
+  `main` `eaf831bc` still sends it). Issue text queued 2026-12-22.
 
 ### wadamesh (ALLFATHER-BV/wadamesh): 187/256
 
@@ -198,41 +249,41 @@ Tested at `main` `3411a8fb3b`, before [#894](https://github.com/ALLFATHER-BV/wad
 only the encoder, and re-running 2026-11-26 gives the same 187/256. `main` `90dc8596` (2026-11-28) has no MECP changes since, and none through `8eca2676` (2026-12-05).
 The app only returns rendered text, so only validity, severity, pax, GPS and timestamp could be checked.
 
-**Hold conditions met 2026-12-05** (#57 closed, v1.5.0 released); Blake to confirm the 1.2 scope against 1.5.0. Was on hold (2026-11-26) pending the testing improvements in
-[MECP#57](https://github.com/mecp-org/MECP/issues/57). Every app change ships as a full copy in a new
-`deploy/apps/mecp/<ver>/` folder, so batch the fixes below and the new codes into one 1.2. The
-message-pattern fix is ported and passing (214/256, no validity failures), uncommitted on the local
-branch `mecp-message-pattern` in `~/Projects/wadamesh` (based on `cafbe1e8`), with a draft commit
-message ready. Don't propose until #57 lands.
+**[#992](https://github.com/ALLFATHER-BV/wadamesh/pull/992) (opened 2026-12-13, merged 2026-12-14, in beta_113)** is app 1.2: the 12 missing
+codes plus every fix below, from branch `mecp-1.2`. It passes all 130 `main` (`3095e1f`) vectors for the
+fields the app decodes. Known gap: `@0612:12pax` doesn't show the 12 people. Every app change ships as a full
+copy in a new `deploy/apps/mecp/<ver>/` folder. The older `mecp-message-pattern` work is superseded and
+stashed in `~/Projects/wadamesh`. The harness adapter only drives app 1.0 (`mecp.lua:211` errors on 1.2), so
+re-running needs a 1.2 adapter. `main` `9f365185` (2026-12-22) has no MECP changes since #992. What's left (`@0612:12pax`, #102's rule) depends on unreleased MECP `main`.
 
-- [ ] **Messages that aren't MECP are accepted** ([message pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L296-L303),
+- [x] (#992) **Messages that aren't MECP are accepted** ([message pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L296-L303),
   [single line](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L305), [one trailing line ending](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L307)):
   - `MECP/` is found anywhere in the line: ` MECP/0/M01`, `Alice: MECP/0/M01`
   - no codes `MECP/0/`; severity 4–9 `MECP/4/M01`; bad codes `MECP/1/t05 x`, `MECP/0/M011`
   - trailing spaces, two spaces, a tab or an NBSP after the codes
   - a line break inside (`\n`, `\r`, `\f`, U+0085, U+2028), or more than one trailing line ending
-- [ ] **No [boundary class B](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L337).** Values must be whole space-separated tokens.
+- [x] (#992) **No [boundary class B](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L337).** Values must be whole space-separated tokens.
   - Not decoded: `(4pax)`, `4Pax.`, `4pax,3pax`, `4pax、水`, `「4pax」`, `4pax` followed by an NBSP,
     `48.65,20.13،`, `at:48.65,20.13`, `48.65,20.13.`, `48.65,20.13,1200`.
   - Decoded but shouldn't be: `4pax\vwater` (VT is not in B).
-- [ ] **Person count** ([pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L344-L351)): `4 pax`, `4PAX` and `1.5pax` (5) aren't decoded.
+- [x] (#992) **Person count** ([pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L344-L351)): `4 pax`, `4PAX` and `1.5pax` (5) aren't decoded.
   `0pax 2pax` gives 0 (should be 2: [skip invalid matches](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L339)).
-- [ ] **GPS** ([pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L353-L362)):
+- [x] (#992) **GPS** ([pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L353-L362)):
   - No range check: `90.0001,0.0` is shown, and `95.0,200.0 47.3,8.5` gives the first pair.
   - No decimal point needed: `48,20`, `0,0` and `2,5 km` are shown as positions.
   - `+48.8566, 2.3522` isn't decoded.
-- [ ] **Timestamp** ([pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L364-L371)):
+- [x] (#992) **Timestamp** ([pattern](https://github.com/mecp-org/MECP/blob/76bcc1b6cbb442cd3c0dc6c60e60e8549d4028ba/MECP_Comprehensive_Brief.md?plain=1#L364-L371)):
   - No range check: `@2400` and `@9999` are shown, and `@2460 @1400` gives 24:60 (should be 14:00).
   - `@630`, `@6:30`, `@06:30`, `@123` and `@1430,` aren't decoded.
-- [ ] **Code table:** M16 is missing (TODO above).
+- [x] (#992) **Code table:** M16 was missing (TODO above).
 
 ### Nothing to fix
 
 - **mesh-client** (Colorado-Mesh/mesh-client, `6d8f329d8c`, re-run 2026-11-23): 256/256, and all 109 codes; `48e85239` (v6.11.1, 2026-11-25) has no MECP changes since. `3303cd62` (2026-11-26) deletes
-  unused MECP engine exports (#1570); re-run there 2026-11-26: still 256/256 and 109/109. `1274794e` (v6.12.0, 2026-11-26) and `e5632711` (2026-11-28) have no MECP changes since. `dd5698a9` (2026-11-29) syncs the engine to MECP `main` (#1597); re-run there 2026-11-29: 255/256 and 109/109 (+11 unreleased codes). The one failure, `pax.after-decimal`, is the same deliberate `main` behaviour as MeshCore One's. `69af94a8` and `20f9b153` (2026-11-30) have no MECP changes since. Through `1dde31b2` (2026-12-02) only `canonical.json` and `docs/development/mecp.md` were added; no engine changes, and none through `30e88d35` (v6.14.0, 2026-12-03) or `975fb77b` (2026-12-04). `d33b696a` (2026-12-05, #1658) re-vendors MECP 1.5.0 and updates the decoder (reference normalisation, pax leading zeros, callsign segments); not re-run until the harness is on 1.5.0.
+  unused MECP engine exports (#1570); re-run there 2026-11-26: still 256/256 and 109/109. `1274794e` (v6.12.0, 2026-11-26) and `e5632711` (2026-11-28) have no MECP changes since. `dd5698a9` (2026-11-29) syncs the engine to MECP `main` (#1597); re-run there 2026-11-29: 255/256 and 109/109 (+11 unreleased codes). The one failure, `pax.after-decimal`, is the same deliberate `main` behaviour as MeshCore One's. `69af94a8` and `20f9b153` (2026-11-30) have no MECP changes since. Through `1dde31b2` (2026-12-02) only `canonical.json` and `docs/development/mecp.md` were added; no engine changes, and none through `30e88d35` (v6.14.0, 2026-12-03) or `975fb77b` (2026-12-04). `d33b696a` (2026-12-05, #1658) re-vendors MECP 1.5.0 and updates the decoder (reference normalisation, pax leading zeros, callsign segments); not re-run until the harness is on 1.5.0. Through `2b96843f` (2026-12-23) only alert, rebroadcast and inbound-routing changes in `lib/mecp` (#1696 and later).
 - **meshcore-tak-bridge** (Colorado-Mesh/meshcore-tak-bridge `08a3a4d`, meshcore-kotlin `0207e42`,
   re-run 2026-11-21): 256/256, and all 109 codes. The maintainer moved `Mecp.kt` to MECP 1.4.1
-  (meshcore-kotlin#17), which fixed all 18 earlier failures. meshcore-kotlin #19–#21 (2026-12-04) change MECP sender and alert handling in `tak/`, not decoding.
+  (meshcore-kotlin#17), which fixed all 18 earlier failures. meshcore-kotlin #19–#21 (2026-12-04) change MECP sender and alert handling in `tak/`, not decoding. `28e9276` (#39, 2026-12-05) points meshcore-kotlin at MECP 1.5.0; not re-run until the harness is on 1.5.0.
 - **Meshcore-Solo:** the decoder and encoder are your own PRs
   [#64](https://github.com/MarekZegare4/MeshCore-Solo/pull/64) (merged 2026-11-20) and
   [#66](https://github.com/MarekZegare4/MeshCore-Solo/pull/66) (merged 2026-11-23); they aren't in the harness.
@@ -243,8 +294,8 @@ message ready. Don't propose until #57 lands.
 | Repo | PR | Title |
 |---|---|---|
 | mecp-org/MECP | [#101](https://github.com/mecp-org/MECP/pull/101) | fix: set manifest schemaVersion to 3 and check it against tests.json |
-| MarekZegare4/MeshCore-Solo | [#78](https://github.com/MarekZegare4/MeshCore-Solo/pull/78) | feat(mecp): Add the 11 codes from MECP 1.5.0 |
-| FreeTAKTeam/reticulum_mobile_emergency_management | [#403](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/403) | fix(mecp): keep codes with an unknown category |
+| mecp-org/MECP | [#108](https://github.com/mecp-org/MECP/pull/108) | test: add a vector for a trailing tab |
+| MarekZegare4/MeshCore-Solo | [#87](https://github.com/MarekZegare4/MeshCore-Solo/pull/87) | fix(mecp): Reject line breaks and a trailing space |
 
 ## Open issues
 
