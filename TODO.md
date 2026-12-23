@@ -92,9 +92,9 @@ fraction (`R03 1.5h`). Unreleased on `main`: rule 5 claim order
   show as sent, e.g. `M17`. [#78](https://github.com/MarekZegare4/MeshCore-Solo/pull/78) (opened 2026-12-12, merged 2026-12-13). Its CI `test` fails at "Translations up to date" (`tools/i18n.py check`), as does upstream `dev` itself since `54df85da` (2026-12-12); #78 adds no translatable strings (checked 2026-12-13).
 - [ ] **Meshcore-Solo decodes messages that break §6.1's single-line rules.** At `dev` `7cdb845d` (2026-12-13) it
   passes 116/120 of the v1.5.0 vectors, comparing validity, severity, codes and GPS (the fields it decodes).
-  - [ ] Line breaks inside the message and a trailing space or tab are accepted, and a line ending right after the
+  - [x] Line breaks inside the message and a trailing space or tab are accepted, and a line ending right after the
     codes (`MECP/0/B01\n`) makes the message invalid. [#87](https://github.com/MarekZegare4/MeshCore-Solo/pull/87)
-    (opened 2026-12-23): 120/120, and 144/144 of `main`'s with the trailing-tab vector from
+    (opened 2026-12-23, merged 2026-12-23 as `2bb70164`): 120/120, and 144/144 of `main`'s with the trailing-tab vector from
     [mecp-org/MECP#108](https://github.com/mecp-org/MECP/pull/108).
   - [ ] Two spaces or a tab after the codes are accepted (`MECP/1/T05  x`). Left out: with several codes it
     depends on the open §6.1 question in "§6.6 canonical form can change a message" above.
@@ -302,7 +302,6 @@ re-running needs a 1.2 adapter. `main` `9f365185` (2026-12-22) has no MECP chang
 |---|---|---|
 | mecp-org/MECP | [#101](https://github.com/mecp-org/MECP/pull/101) | fix: set manifest schemaVersion to 3 and check it against tests.json |
 | mecp-org/MECP | [#108](https://github.com/mecp-org/MECP/pull/108) | test: add a vector for a trailing tab |
-| MarekZegare4/MeshCore-Solo | [#87](https://github.com/MarekZegare4/MeshCore-Solo/pull/87) | fix(mecp): Reject line breaks and a trailing space |
 
 ## Open issues
 
