@@ -37,7 +37,7 @@ fraction (`R03 1.5h`). Unreleased on `main`: rule 5 claim order
     [#992](https://github.com/ALLFATHER-BV/wadamesh/pull/992) (merged 2026-12-14, in beta_113). A released app
     version is never edited: changes go in a new `deploy/apps/mecp/<ver>/` copy plus an `apps.json`
     bump. `scripts/lua-harness` now has MECP scenarios (`mecp_encode`).
-- [ ] **§6.6 canonical form can change a message.** Collapsing runs of spaces can create a code or a value:
+- [ ] **§6.6 canonical form can change a message.** Codes half filed as [#111](https://github.com/mecp-org/MECP/issues/111) (2026-12-23), with how the eight clients split. Collapsing runs of spaces can create a code or a value:
   `MECP/1/M01 T05  x` (code M01, freetext `T05  x`) becomes `M01 T05 x` (codes M01 and T05), and
   `8.5,   47.3` (no position) becomes `8.5, 47.3` (a position). §6.1 is also unclear on the first input: the
   pattern gives T05 back to the freetext, while Codes rule 3 read literally makes T05 a code and the message
@@ -307,6 +307,7 @@ re-running needs a 1.2 adapter. `main` `9f365185` (2026-12-22) has no MECP chang
 
 | Repo | Issue | Title |
 |---|---|---|
+| mecp-org/MECP | [#111](https://github.com/mecp-org/MECP/issues/111) | [BUG] Whitespace after a code: canonical form adds a code, and clients disagree |
 | mecp-org/MECP | [#98](https://github.com/mecp-org/MECP/issues/98) | [CODE] MECP Action Vocabulary |
 | mecp-org/MECP | [#14](https://github.com/mecp-org/MECP/issues/14) | [Sug] Centralised Coordination Conversations |
 | MarekZegare4/MeshCore-Solo | [#63](https://github.com/MarekZegare4/MeshCore-Solo/issues/63) | [Feature Request] MECP Support |
