@@ -28,8 +28,8 @@ the client uses a shared codec where its language has one.
 | SV8TTL LoRa Dash | ⚠️ `tests/mecp.cjs` in CI fetches `main` `75a8e3d`, and passes without running when offline | ⚠️ one-constant pin, but to `main`; own JS decoder | Pin to a release tag (issue: the owner merges only their own PRs) |
 | meshcore-open | n/a: no MECP support | n/a | [#659](https://github.com/zjs81/meshcore-open/issues/659), no activity since 2026-11-13; a shared Dart package (MECP-dart) is the route |
 
-Cross-client: MECP has no importable reference codec (`check-freetext.mjs` is CLI only); an issue proposing one
-for the JS clients is drafted, not posted. Polyglot's codecs are on 1.4.0 and consumed by no client.
+Cross-client: MECP has no importable reference codec (`check-freetext.mjs` is CLI only); [#119](https://github.com/mecp-org/MECP/issues/119)
+(opened 2026-12-26) asks to host an npm package of it, which you'd write and maintain, in mecp-org. Polyglot's codecs are on 1.4.0 and consumed by no client.
 
 ## TODO
 
@@ -181,6 +181,7 @@ people (#102's rule, unreleased). The older `mecp-message-pattern` work is stash
 
 | Repo | Issue | Title |
 |---|---|---|
+| mecp-org/MECP | [#119](https://github.com/mecp-org/MECP/issues/119) | Host an npm package of the reference decoder and encoder in mecp-org |
 | mecp-org/MECP | [#98](https://github.com/mecp-org/MECP/issues/98) | [CODE] MECP Action Vocabulary |
 | mecp-org/MECP | [#14](https://github.com/mecp-org/MECP/issues/14) | [Sug] Centralised Coordination Conversations |
 | zjs81/meshcore-open | [#659](https://github.com/zjs81/meshcore-open/issues/659) | Feature Request: Add MECP Support |
