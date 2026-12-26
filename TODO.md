@@ -10,6 +10,27 @@ claimed-character rule, #115's §6.6 whitespace leniency, and vectors from #103,
 Polyglot and the harness are still on v1.4.1 and need a `tools/mecp_sync.py` sync before any
 client result below can be compared with 1.5.0.
 
+## Goal status
+
+Checked 2026-12-26 against each default branch. Not tracked: rinchen's (mecp-app, mesh-client) and
+RobertMTalbot's (meshcore-tak-bridge, meshcore-kotlin) projects. Goal 1: unit tests run MECP's
+`tests.json`, pinned to the latest release, in CI. Goal 2: a release update is a one-line pin bump, and
+the client uses a shared codec where its language has one.
+
+| Client | 1. Vector tests | 2. Shared work | Pending |
+|---|---|---|---|
+| MeshCore One | ⚠️ `MECPConformanceTests` runs a vendored v1.4.1-era `tests.json` (`28a771d0`) in CI | ❌ copied by hand, no sync script; only Swift decoder | [#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) (v1.5.0 vectors, no review since 2026-12-23); can't send MECP (issue first) |
+| REM | ✅ `mecp.conformance.test.mjs` fetches `tests.json` at tag `v1.5.0` in CI, no known failures | ✅ pin is one tag constant; ❌ own TS decoder | Drop the B04 label; step 2 (send U04) after the next REM release; next MECP release's decode changes |
+| wadamesh | ⚠️ `scripts/lua-harness/mecp-tests.json` vendored from `main` (2026-12-13); the repo has no CI | ❌ copied from `main`; on-device Lua, no shared codec possible | Harness adapter for app 1.2; `@0612:12pax` and #102's rule after the next MECP release; CI would need an issue first |
+| Meshcore-Solo | ❌ `test_mecp` has GPS cases hand-copied from polyglot's `decode-1.4.0.json`, not `tests.json`; CI runs it | ❌ no pin; own C++ `lib/mecp` | PR: vendor v1.5.0 `tests.json` into `test_mecp`; #115 after the next MECP release |
+| Reticulum-Community-Hub | ❌ two hand-written Rust tests | ❌ no pin; own Rust and TS decoders | Rust harness adapter; PR running v1.5.0 `tests.json` like REM's #360; the fixes listed below |
+| MeshCore Companion | ⚠️ `tools/check-mecp.js` in CI, on vendored v1.4.1 `tests.json` + `canonical.json` (2026-11-30, source commit not recorded) | ❌ manual copy; own JS decoder | Nothing documented; at the next MECP release the vectors move to schemaVersion 3 |
+| SV8TTL LoRa Dash | ⚠️ `tests/mecp.cjs` in CI fetches `main` `75a8e3d`, and passes without running when offline | ⚠️ one-constant pin, but to `main`; own JS decoder | Pin to a release tag (issue: the owner merges only their own PRs) |
+| meshcore-open | n/a: no MECP support | n/a | [#659](https://github.com/zjs81/meshcore-open/issues/659), no activity since 2026-11-13; a shared Dart package (MECP-dart) is the route |
+
+Cross-client: MECP has no importable reference codec (`check-freetext.mjs` is CLI only); an issue proposing one
+for the JS clients is being drafted. Polyglot's codecs are on 1.4.0 and consumed by no client.
+
 ## TODO
 
 - [ ] **Clients need the next MECP release's decode changes.** Both are merged on `main`, not in v1.5.0:
