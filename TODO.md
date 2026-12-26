@@ -23,7 +23,7 @@ the client uses a shared codec where its language has one.
 | REM (TypeScript) | ⚠️ `mecp.conformance.test.mjs` fetches `tests.json` at tag `v1.5.0` in CI, no known failures; one release behind | ✅ pin is one tag constant; ❌ own TS decoder | Drop the B04 label; step 2 (send U04) after the next REM release; bump the pin to `v1.6.0` (schemaVersion 3, #102, #115) |
 | wadamesh (Lua) | ⚠️ `scripts/lua-harness/mecp-tests.json` vendored from `main` (2026-12-13); #1035 moves it to v1.6.0. The repo has no CI | ❌ copied by hand; on-device Lua, no shared codec possible | [#1035](https://github.com/ALLFATHER-BV/wadamesh/pull/1035) (MECP app 1.3 for v1.6.0, opened 2026-12-26, not tested on a device); harness adapter for app 1.2+; CI would need an issue first |
 | Meshcore-Solo (C++) | ❌ `test_mecp` has GPS cases hand-copied from polyglot's `decode-1.4.0.json`, not `tests.json`; CI runs it | ❌ no pin; own C++ `lib/mecp` | [#91](https://github.com/MarekZegare4/MeshCore-Solo/pull/91) (open, 2026-12-26): vendors v1.6.0 `tests.json` into `test_mecp` and follows #115 |
-| Reticulum-Community-Hub (Rust, TypeScript UI) | ❌ two hand-written Rust tests | ❌ no pin; own Rust and TS decoders | Rust harness adapter; PR running v1.6.0 `tests.json` like REM's #360; the fixes listed below |
+| Reticulum-Community-Hub (Rust, TypeScript UI) | ⚠️ [#439](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/439) vendors v1.6.0 `tests.json` into a Rust test, 74/162 known failures (opened 2026-12-26) | ❌ vendored copy; own Rust and TS decoders | Rust harness adapter; the fixes listed below |
 | MeshCore Companion (JavaScript) | ⚠️ `tools/check-mecp.js` in CI, on vendored v1.4.1 `tests.json` + `canonical.json` (2026-11-30, source commit not recorded) | ❌ manual copy; own JS decoder | Nothing documented; v1.6.0's `tests.json` is schemaVersion 3, which merges in `canonical.json` |
 | SV8TTL LoRa Dash (JavaScript; Java for map marks) | ⚠️ `tests/mecp.cjs` in CI fetches `main` `75a8e3d`, and passes without running when offline | ⚠️ one-constant pin, but to `main`; own JS decoder | Pin to a release tag (issue: the owner merges only their own PRs) |
 | meshcore-open (Dart) | n/a: no MECP support | n/a | [#659](https://github.com/zjs81/meshcore-open/issues/659), no activity since 2026-11-13; a shared Dart package (MECP-dart) is the route |
@@ -78,13 +78,14 @@ Cross-client: MECP has no importable reference codec (`check-freetext.mjs` is CL
 - [ ] **Reticulum-Community-Hub has its own pre-1.2 MECP code and no vector tests**
   ([FreeTAKTeam/Reticulum-Community-Hub](https://github.com/FreeTAKTeam/Reticulum-Community-Hub), read 2026-12-26 at
   `main` `db885cc`; its MECP files are unchanged since `d5abe8b`, 2026-11-28). Same maintainer as REM (brothercorvo),
-  who merges outside PRs. The REM work it waited on has cleared. No branch or fork exists yet; the checkout is
+  who merges outside PRs. The REM work it waited on has cleared. Fork Blake-Latchford/Reticulum-Community-Hub; the checkout is
   `~/Projects/Reticulum-Community-Hub`.
   - Decoders: `crates/r3akt-profile-rch/src/mecp.rs` `decode_mecp_message()`, and `ui/src/utils/mecp-display.ts`, which
     shows the Rust result and falls back to its own severity, codes and details parse. Encoder:
     `ui/src/utils/mecp-compose.ts`. Tests: two hand-written cases in `src/tests.rs` and the two UI specs.
   - [ ] Add a Rust adapter to `conformance/` and run the harness.
-  - [ ] Open a PR that runs the v1.6.0 `tests.json` as a Rust test, like REM's #360.
+  - [x] Open a PR that runs the v1.6.0 `tests.json` as a Rust test, like REM's #360: [#439](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/439) (opened 2026-12-26),
+    `crates/r3akt-profile-rch/tests/mecp_conformance.rs`. Each fix removes its titles from `KNOWN_FAILURES`.
   - [ ] Small fixes, one root cause each. From reading `mecp.rs`, not yet run:
     - Envelope: input is trimmed and split on any whitespace, so line breaks, runs of spaces and trailing
       whitespace are accepted; lowercase codes are uppercased.
