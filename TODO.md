@@ -22,7 +22,7 @@ the client uses a shared codec where its language has one.
 | MeshCore One (Swift) | ⚠️ `MECPConformanceTests` runs a vendored v1.4.1-era `tests.json` (`28a771d0`) in CI | ❌ copied by hand, no sync script; only Swift decoder | [#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) (v1.5.0 vectors, no review since 2026-12-23; now one release behind); can't send MECP (issue first) |
 | REM (TypeScript) | ⚠️ `mecp.conformance.test.mjs` fetches `tests.json` at tag `v1.5.0` in CI, no known failures; one release behind | ✅ pin is one tag constant; ❌ own TS decoder | Drop the B04 label; step 2 (send U04) after the next REM release; bump the pin to `v1.6.0` (schemaVersion 3, #102, #115) |
 | wadamesh (Lua) | ⚠️ `scripts/lua-harness/mecp-tests.json` vendored from `main` (2026-12-13); #1035 moves it to v1.6.0. The repo has no CI | ❌ copied by hand; on-device Lua, no shared codec possible | [#1035](https://github.com/ALLFATHER-BV/wadamesh/pull/1035) (MECP app 1.3 for v1.6.0, opened 2026-12-26, not tested on a device); harness adapter for app 1.2+; CI would need an issue first |
-| Meshcore-Solo (C++) | ❌ `test_mecp` has GPS cases hand-copied from polyglot's `decode-1.4.0.json`, not `tests.json`; CI runs it | ❌ no pin; own C++ `lib/mecp` | PR: vendor v1.6.0 `tests.json` into `test_mecp`, which brings #115 with it |
+| Meshcore-Solo (C++) | ❌ `test_mecp` has GPS cases hand-copied from polyglot's `decode-1.4.0.json`, not `tests.json`; CI runs it | ❌ no pin; own C++ `lib/mecp` | [#91](https://github.com/MarekZegare4/MeshCore-Solo/pull/91) (open, 2026-12-26): vendors v1.6.0 `tests.json` into `test_mecp` and follows #115 |
 | Reticulum-Community-Hub (Rust, TypeScript UI) | ❌ two hand-written Rust tests | ❌ no pin; own Rust and TS decoders | Rust harness adapter; PR running v1.6.0 `tests.json` like REM's #360; the fixes listed below |
 | MeshCore Companion (JavaScript) | ⚠️ `tools/check-mecp.js` in CI, on vendored v1.4.1 `tests.json` + `canonical.json` (2026-11-30, source commit not recorded) | ❌ manual copy; own JS decoder | Nothing documented; v1.6.0's `tests.json` is schemaVersion 3, which merges in `canonical.json` |
 | SV8TTL LoRa Dash (JavaScript; Java for map marks) | ⚠️ `tests/mecp.cjs` in CI fetches `main` `75a8e3d`, and passes without running when offline | ⚠️ one-constant pin, but to `main`; own JS decoder | Pin to a release tag (issue: the owner merges only their own PRs) |
@@ -70,7 +70,8 @@ Cross-client: MECP has no importable reference codec (`check-freetext.mjs` is CL
   [#64](https://github.com/MarekZegare4/MeshCore-Solo/pull/64) and [#66](https://github.com/MarekZegare4/MeshCore-Solo/pull/66);
   they aren't in the harness. [#87](https://github.com/MarekZegare4/MeshCore-Solo/pull/87) (merged 2026-12-23) made it pass
   120/120 of the v1.5.0 vectors for the fields it decodes (validity, severity, codes, GPS).
-  - [ ] Follow #115 (in v1.6.0). Trim trailing §6.6 whitespace (undoing #87's rejection of a trailing
+  - [ ] Follow #115 (in v1.6.0): [#91](https://github.com/MarekZegare4/MeshCore-Solo/pull/91) (open, 2026-12-26) does it
+    and runs v1.6.0 `tests.json` in `test_mecp`, 162/162. Trim trailing §6.6 whitespace (undoing #87's rejection of a trailing
     space or tab) and read every §6.6 whitespace run between codes as one separator; two spaces after the codes are
     already accepted. `dev` `aa113532` (maintainer, 2026-12-26) does part of it outside the decoder: `decodeTyped()` in
     `mecp_text.cpp` turns line breaks into spaces and drops trailing spaces and tabs for the readable/SOS path.
