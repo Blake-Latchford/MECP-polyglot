@@ -21,7 +21,7 @@ the client uses a shared codec where its language has one.
 |---|---|---|---|
 | MeshCore One (Swift) | ⚠️ `MECPConformanceTests` runs a vendored v1.4.1-era `tests.json` (`28a771d0`) in CI | ❌ copied by hand, no sync script; only Swift decoder | [#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) (v1.5.0 vectors, no review since 2026-12-23; now one release behind); can't send MECP (issue first) |
 | REM (TypeScript) | ⚠️ `mecp.conformance.test.mjs` fetches `tests.json` at tag `v1.5.0` in CI, no known failures; one release behind | ✅ pin is one tag constant; ❌ own TS decoder | Drop the B04 label; step 2 (send U04) after the next REM release; bump the pin to `v1.6.0` (schemaVersion 3, #102, #115) |
-| wadamesh (Lua) | ⚠️ `scripts/lua-harness/mecp-tests.json` vendored from `main` (2026-12-13); the repo has no CI | ❌ copied from `main`; on-device Lua, no shared codec possible | Harness adapter for app 1.2; `@0612:12pax` and #102's rule (both in v1.6.0); CI would need an issue first |
+| wadamesh (Lua) | ⚠️ `scripts/lua-harness/mecp-tests.json` vendored from `main` (2026-12-13); #1035 moves it to v1.6.0. The repo has no CI | ❌ copied by hand; on-device Lua, no shared codec possible | [#1035](https://github.com/ALLFATHER-BV/wadamesh/pull/1035) (MECP app 1.3 for v1.6.0, opened 2026-12-26, not tested on a device); harness adapter for app 1.2+; CI would need an issue first |
 | Meshcore-Solo (C++) | ❌ `test_mecp` has GPS cases hand-copied from polyglot's `decode-1.4.0.json`, not `tests.json`; CI runs it | ❌ no pin; own C++ `lib/mecp` | PR: vendor v1.6.0 `tests.json` into `test_mecp`, which brings #115 with it |
 | Reticulum-Community-Hub (Rust, TypeScript UI) | ❌ two hand-written Rust tests | ❌ no pin; own Rust and TS decoders | Rust harness adapter; PR running v1.6.0 `tests.json` like REM's #360; the fixes listed below |
 | MeshCore Companion (JavaScript) | ⚠️ `tools/check-mecp.js` in CI, on vendored v1.4.1 `tests.json` + `canonical.json` (2026-11-30, source commit not recorded) | ❌ manual copy; own JS decoder | Nothing documented; v1.6.0's `tests.json` is schemaVersion 3, which merges in `canonical.json` |
@@ -175,6 +175,7 @@ people (#102's rule, unreleased). The older `mecp-message-pattern` work is stash
 
 | Repo | PR | Title |
 |---|---|---|
+| ALLFATHER-BV/wadamesh | [#1035](https://github.com/ALLFATHER-BV/wadamesh/pull/1035) | apps: MECP 1.3, update to MECP v1.6.0 |
 | MeshCore-One/MeshCoreOne | [#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) | test: vendor mecp v1.5.0 freetext vectors |
 
 ## Open issues
