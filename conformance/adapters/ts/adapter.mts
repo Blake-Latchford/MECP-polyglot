@@ -44,7 +44,7 @@ const clients: Record<string, () => Promise<(s: string) => Rec>> = {
         valid: true, severity: d.severity, codes: d.codes, freetext: d.details === '' ? null : d.details,
         pax: x.pax, gps: x.coordinates && { lat: x.coordinates.latitude, lon: x.coordinates.longitude },
         timestamp: hhmm(x.timestamp), language: x.language, callsign: x.callsign,
-        reference: x.references[0]?.replace(/^#/, '') ?? null, duration: x.etaMinutes,
+        reference: x.reference?.id ?? null, duration: x.etaMinutes,
       };
     };
   },
