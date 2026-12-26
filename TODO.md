@@ -2,50 +2,51 @@
 
 Open work across MECP clients and the spec. Last updated 2026-12-26.
 
-The latest MECP release is [v1.5.0](https://github.com/mecp-org/MECP/releases/tag/v1.5.0) (`83f4a52`, 2026-12-05),
-which ships `tests.json` schemaVersion 2. Unreleased on `main` (`63e6b72`, 2026-12-26): schemaVersion 3
+The latest MECP release is [v1.6.0](https://github.com/mecp-org/MECP/releases/tag/v1.6.0) (`63e6b72`, 2026-12-26),
+with `freetext-conformance-v1.6.0.zip`. Over v1.5.0 (`83f4a52`, 2026-12-05) it ships `tests.json` schemaVersion 3
 ([#96](https://github.com/mecp-org/MECP/pull/96), [#101](https://github.com/mecp-org/MECP/pull/101)), #102's
-claimed-character rule, #115's §6.6 whitespace leniency, and vectors from #103, #104 and #110.
+claimed-character rule, #115's §6.6 whitespace leniency, and vectors from #103, #104 and #110 (162 cases).
 
 Polyglot and the harness are still on v1.4.1 and need a `tools/mecp_sync.py` sync before any
-client result below can be compared with 1.5.0.
+client result below can be compared with 1.6.0.
 
 ## Goal status
 
 Checked 2026-12-26 against each default branch. Not tracked: rinchen's (mecp-app, mesh-client) and
 RobertMTalbot's (meshcore-tak-bridge, meshcore-kotlin) projects. Goal 1: unit tests run MECP's
-`tests.json`, pinned to the latest release, in CI. Goal 2: a release update is a one-line pin bump, and
+`tests.json`, pinned to the latest release (v1.6.0), in CI. Goal 2: a release update is a one-line pin bump, and
 the client uses a shared codec where its language has one.
 
 | Client | 1. Vector tests | 2. Shared work | Pending |
 |---|---|---|---|
-| MeshCore One | ⚠️ `MECPConformanceTests` runs a vendored v1.4.1-era `tests.json` (`28a771d0`) in CI | ❌ copied by hand, no sync script; only Swift decoder | [#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) (v1.5.0 vectors, no review since 2026-12-23); can't send MECP (issue first) |
-| REM | ✅ `mecp.conformance.test.mjs` fetches `tests.json` at tag `v1.5.0` in CI, no known failures | ✅ pin is one tag constant; ❌ own TS decoder | Drop the B04 label; step 2 (send U04) after the next REM release; next MECP release's decode changes |
-| wadamesh | ⚠️ `scripts/lua-harness/mecp-tests.json` vendored from `main` (2026-12-13); the repo has no CI | ❌ copied from `main`; on-device Lua, no shared codec possible | Harness adapter for app 1.2; `@0612:12pax` and #102's rule after the next MECP release; CI would need an issue first |
-| Meshcore-Solo | ❌ `test_mecp` has GPS cases hand-copied from polyglot's `decode-1.4.0.json`, not `tests.json`; CI runs it | ❌ no pin; own C++ `lib/mecp` | PR: vendor v1.5.0 `tests.json` into `test_mecp`; #115 after the next MECP release |
-| Reticulum-Community-Hub | ❌ two hand-written Rust tests | ❌ no pin; own Rust and TS decoders | Rust harness adapter; PR running v1.5.0 `tests.json` like REM's #360; the fixes listed below |
-| MeshCore Companion | ⚠️ `tools/check-mecp.js` in CI, on vendored v1.4.1 `tests.json` + `canonical.json` (2026-11-30, source commit not recorded) | ❌ manual copy; own JS decoder | Nothing documented; at the next MECP release the vectors move to schemaVersion 3 |
+| MeshCore One | ⚠️ `MECPConformanceTests` runs a vendored v1.4.1-era `tests.json` (`28a771d0`) in CI | ❌ copied by hand, no sync script; only Swift decoder | [#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) (v1.5.0 vectors, no review since 2026-12-23; now one release behind); can't send MECP (issue first) |
+| REM | ⚠️ `mecp.conformance.test.mjs` fetches `tests.json` at tag `v1.5.0` in CI, no known failures; one release behind | ✅ pin is one tag constant; ❌ own TS decoder | Drop the B04 label; step 2 (send U04) after the next REM release; bump the pin to `v1.6.0` (schemaVersion 3, #102, #115) |
+| wadamesh | ⚠️ `scripts/lua-harness/mecp-tests.json` vendored from `main` (2026-12-13); the repo has no CI | ❌ copied from `main`; on-device Lua, no shared codec possible | Harness adapter for app 1.2; `@0612:12pax` and #102's rule (both in v1.6.0); CI would need an issue first |
+| Meshcore-Solo | ❌ `test_mecp` has GPS cases hand-copied from polyglot's `decode-1.4.0.json`, not `tests.json`; CI runs it | ❌ no pin; own C++ `lib/mecp` | PR: vendor v1.6.0 `tests.json` into `test_mecp`, which brings #115 with it |
+| Reticulum-Community-Hub | ❌ two hand-written Rust tests | ❌ no pin; own Rust and TS decoders | Rust harness adapter; PR running v1.6.0 `tests.json` like REM's #360; the fixes listed below |
+| MeshCore Companion | ⚠️ `tools/check-mecp.js` in CI, on vendored v1.4.1 `tests.json` + `canonical.json` (2026-11-30, source commit not recorded) | ❌ manual copy; own JS decoder | Nothing documented; v1.6.0's `tests.json` is schemaVersion 3, which merges in `canonical.json` |
 | SV8TTL LoRa Dash | ⚠️ `tests/mecp.cjs` in CI fetches `main` `75a8e3d`, and passes without running when offline | ⚠️ one-constant pin, but to `main`; own JS decoder | Pin to a release tag (issue: the owner merges only their own PRs) |
 | meshcore-open | n/a: no MECP support | n/a | [#659](https://github.com/zjs81/meshcore-open/issues/659), no activity since 2026-11-13; a shared Dart package (MECP-dart) is the route |
 
 Cross-client: MECP has no importable reference codec (`check-freetext.mjs` is CLI only); an issue proposing one
-for the JS clients is being drafted. Polyglot's codecs are on 1.4.0 and consumed by no client.
+for the JS clients is drafted, not posted. Polyglot's codecs are on 1.4.0 and consumed by no client.
 
 ## TODO
 
-- [ ] **Clients need the next MECP release's decode changes.** Both are merged on `main`, not in v1.5.0:
+- [ ] **Clients need v1.6.0's decode changes** (released 2026-12-26):
   - [#102](https://github.com/mecp-org/MECP/pull/102): the decimal and clock checks read claimed characters as
     spaces. wadamesh [#992](https://github.com/ALLFATHER-BV/wadamesh/pull/992) has a test for `@1430,4pax` that
     will change. RobertMTalbot noted the same for meshcore-kotlin, when it adopts claiming.
   - [#115](https://github.com/mecp-org/MECP/pull/115) (fixes [#111](https://github.com/mecp-org/MECP/issues/111),
     ADR 0008): decoders trim trailing §6.6 whitespace and read a run of it as one separator; encoders stay strict.
   - Every client that vendors or fetches `tests.json` moves to schemaVersion 3 at the same time.
-- [ ] **MECP #101 follow-up**, from [RobertMTalbot](https://github.com/mecp-org/MECP/pull/101#issuecomment-7677759997): a
-  `freetext/README.md` line that `main`'s manifest describes unreleased content. It says `protocolVersion` 1.5.0 with
-  `schemaVersion` 3, which no release has, so a sync script keyed on `protocolVersion` alone sees no change. Unblocked:
-  #101 merged 2026-12-26.
-- [ ] **Rules no MECP vector catches** (re-checked 2026-12-26 against `main` `63e6b72`, 162 cases; none is in
-  v1.5.0 either). Each vector passes the reference harness and catches its rule:
+- [ ] **MECP #101 follow-up**, from [RobertMTalbot](https://github.com/mecp-org/MECP/pull/101#issuecomment-7677759997): say in
+  `freetext/README.md` that `main`'s manifest can describe unreleased content, so a sync script keyed on
+  `protocolVersion` alone misses changes. It's now a live bug: v1.6.0's own
+  [`freetext/README.md` L30](https://github.com/mecp-org/MECP/blob/63e6b727374dd149203320c42ab0561a8962e329/freetext/README.md?plain=1#L30)
+  still says the latest tag is v1.5.0 and that schemaVersion 3 ships in the next cut-release. The fix should be
+  wording that doesn't need editing at each release.
+- [ ] **Rules no MECP vector catches** (re-checked 2026-12-26 against v1.6.0, `63e6b72`, 162 cases). Each vector passes the reference harness and catches its rule:
   - Envelope: a tab as the boundary before a value (`S01 note\t4pax` → pax 4); only one trailing line ending is
     stripped (`T05 damaged\n\n` → null; check it against #115 first).
   - GPS: longitude out of range alone (`0.0,180.0001` → none; the only vector, `95.0,200.0`, has both out);
@@ -69,7 +70,7 @@ for the JS clients is being drafted. Polyglot's codecs are on 1.4.0 and consumed
   [#64](https://github.com/MarekZegare4/MeshCore-Solo/pull/64) and [#66](https://github.com/MarekZegare4/MeshCore-Solo/pull/66);
   they aren't in the harness. [#87](https://github.com/MarekZegare4/MeshCore-Solo/pull/87) (merged 2026-12-23) made it pass
   120/120 of the v1.5.0 vectors for the fields it decodes (validity, severity, codes, GPS).
-  - [ ] After the next MECP release: follow #115. Trim trailing §6.6 whitespace (undoing #87's rejection of a trailing
+  - [ ] Follow #115 (in v1.6.0). Trim trailing §6.6 whitespace (undoing #87's rejection of a trailing
     space or tab) and read every §6.6 whitespace run between codes as one separator; two spaces after the codes are
     already accepted. `dev` `aa113532` (maintainer, 2026-12-26) does part of it outside the decoder: `decodeTyped()` in
     `mecp_text.cpp` turns line breaks into spaces and drops trailing spaces and tabs for the readable/SOS path.
@@ -82,7 +83,7 @@ for the JS clients is being drafted. Polyglot's codecs are on 1.4.0 and consumed
     shows the Rust result and falls back to its own severity, codes and details parse. Encoder:
     `ui/src/utils/mecp-compose.ts`. Tests: two hand-written cases in `src/tests.rs` and the two UI specs.
   - [ ] Add a Rust adapter to `conformance/` and run the harness.
-  - [ ] Open a PR that runs the v1.5.0 `tests.json` as a Rust test, like REM's #360.
+  - [ ] Open a PR that runs the v1.6.0 `tests.json` as a Rust test, like REM's #360.
   - [ ] Small fixes, one root cause each. From reading `mecp.rs`, not yet run:
     - Envelope: input is trimmed and split on any whitespace, so line breaks, runs of spaces and trailing
       whitespace are accepted; lowercase codes are uppercased.
