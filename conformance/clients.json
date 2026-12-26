@@ -142,6 +142,74 @@
         "--codes",
         "{clients}/MeshCoreOne/MC1Services/Sources/MC1Services/MECP/Languages"
       ]
+    },
+    {
+      "name": "meshcore-companion",
+      "description": "decode() in the PWA (pwa/static/mecp.js)",
+      "repo": "{clients}/meshcore-companion",
+      "upstream": "https://github.com/edleeman17/meshcore-companion",
+      "source": "pwa/static/mecp.js",
+      "build": [
+        "npm",
+        "install",
+        "--prefix",
+        "{root}/conformance/adapters/ts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cmd": [
+        "{root}/conformance/adapters/ts/node_modules/.bin/tsx",
+        "{root}/conformance/adapters/ts/adapter.mts",
+        "meshcore-companion",
+        "{clients}/meshcore-companion"
+      ],
+      "fields": "all",
+      "codes_cmd": [
+        "{root}/conformance/adapters/ts/node_modules/.bin/tsx",
+        "{root}/conformance/adapters/ts/adapter.mts",
+        "meshcore-companion",
+        "{clients}/meshcore-companion",
+        "--codes"
+      ]
+    },
+    {
+      "name": "lora-dash",
+      "description": "SV8TTL LoRa Dash mecpDecode() in the chat page (src/main/assets/mecp.js)",
+      "repo": "{clients}/SV8TTL-LoRa-Dash",
+      "upstream": "https://github.com/Antonis512/SV8TTL-LoRa-Dash",
+      "source": "src/main/assets/mecp.js",
+      "build": [
+        "npm",
+        "install",
+        "--prefix",
+        "{root}/conformance/adapters/ts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cmd": [
+        "{root}/conformance/adapters/ts/node_modules/.bin/tsx",
+        "{root}/conformance/adapters/ts/adapter.mts",
+        "lora-dash",
+        "{clients}/SV8TTL-LoRa-Dash"
+      ],
+      "fields": [
+        "severity",
+        "codes",
+        "pax",
+        "gps",
+        "timestamp",
+        "language",
+        "callsign",
+        "reference",
+        "duration"
+      ],
+      "codes_cmd": [
+        "{root}/conformance/adapters/ts/node_modules/.bin/tsx",
+        "{root}/conformance/adapters/ts/adapter.mts",
+        "lora-dash",
+        "{clients}/SV8TTL-LoRa-Dash",
+        "--codes"
+      ]
     }
   ]
 }

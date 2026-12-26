@@ -93,6 +93,8 @@ logic, because then the harness would be testing the adapter.
 |---|---|---|
 | mesh-client | [ts/adapter.mts](adapters/ts/adapter.mts) | `mecpMessages.ts` `tryParseMecp()` |
 | reticulum-mobile | [ts/adapter.mts](adapters/ts/adapter.mts) | `apps/mobile/src/utils/mecp.ts` `decodeMecpMessage()` |
+| meshcore-companion | [ts/adapter.mts](adapters/ts/adapter.mts) | `pwa/static/mecp.js` `decode()` |
+| lora-dash | [ts/adapter.mts](adapters/ts/adapter.mts) | `src/main/assets/mecp.js` `mecpDecode()`; its `freetext` is the text left after the conventions, so that field isn't compared |
 | meshcore-tak-bridge | [meshcore-tak-bridge/](adapters/meshcore-tak-bridge/) | `Mecp.parse()` |
 | wadamesh | [wadamesh/adapter.lua](adapters/wadamesh/adapter.lua) | `mecp.lua` local `decode()`, recovered from rendered text |
 | meshcore-one | [meshcore-one/](adapters/meshcore-one/) | `MECPDecode.decode()` and `MECPMessage`'s derived fields, compiled from the checkout in the `swift` Docker image |

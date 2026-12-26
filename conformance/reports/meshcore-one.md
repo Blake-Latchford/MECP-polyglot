@@ -5,7 +5,7 @@
 - Commit tested: `28a771d0e7` (2026-11-22)
 - Decoder: `MC1Services/Sources/MC1Services/MECP/MECPDecode.swift`
 - Fields compared: valid, severity, codes, freetext, pax, timestamp, duration (others not exposed by this client)
-- Vectors: `conformance/vectors/decode-1.4.1.json` plus mecp-org/MECP `freetext/tests.json` (256 cases), run 2026-11-22
+- Vectors: `conformance/vectors/decode-1.4.1.json` plus mecp-org/MECP `freetext/tests.json` (256 cases), run 2026-12-26
 - **Result: 255 pass, 1 fail, 0 error**
 - **Code table: 109/109**
 

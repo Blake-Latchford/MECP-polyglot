@@ -275,6 +275,16 @@ re-running needs a 1.2 adapter. `main` `9f365185` (2026-12-22) has no MECP chang
 
 ### Nothing to fix
 
+- **MeshCore Companion** ([edleeman17/meshcore-companion](https://github.com/edleeman17/meshcore-companion), `42ac3228`,
+  added and run 2026-12-26): 255/256, and all 120 codes. The one failure, `pax.after-decimal`, follows `main`, like MeshCore
+  One's. The harness covers the PWA's `pwa/static/mecp.js`; `bridge/app/mecp.py` only reads severity, codes and freetext for
+  push notifications and isn't run. Its own `tools/check-mecp.js` runs a vendored pre-schemaVersion-3 `docs/mecp/tests.json`
+  and `canonical.json`. Listed in the MECP README's known implementations. All six merged PRs are verdantran's.
+- **SV8TTL LoRa Dash** ([Antonis512/SV8TTL-LoRa-Dash](https://github.com/Antonis512/SV8TTL-LoRa-Dash), `c6faa803`,
+  added and run 2026-12-26): 255/256 (freetext not compared: the decoder returns the leftover text), and all 120 codes.
+  Same `pax.after-decimal` failure. The harness covers the chat page's `src/main/assets/mecp.js`; `src/main/java/Mecp.java`
+  separately reads severity, codes and the first GPS position for map marks and isn't run. `tests/mecp.cjs` runs MECP's
+  `tests.json` pinned at `main` `75a8e3d`. Listed in the MECP README. All 77 merged PRs are the owner's: issues, not PRs.
 - **mesh-client** (Colorado-Mesh/mesh-client, `6d8f329d8c`, re-run 2026-11-23): 256/256, and all 109 codes; `48e85239` (v6.11.1, 2026-11-25) has no MECP changes since. `3303cd62` (2026-11-26) deletes
   unused MECP engine exports (#1570); re-run there 2026-11-26: still 256/256 and 109/109. `1274794e` (v6.12.0, 2026-11-26) and `e5632711` (2026-11-28) have no MECP changes since. `dd5698a9` (2026-11-29) syncs the engine to MECP `main` (#1597); re-run there 2026-11-29: 255/256 and 109/109 (+11 unreleased codes). The one failure, `pax.after-decimal`, is the same deliberate `main` behaviour as MeshCore One's. `69af94a8` and `20f9b153` (2026-11-30) have no MECP changes since. Through `1dde31b2` (2026-12-02) only `canonical.json` and `docs/development/mecp.md` were added; no engine changes, and none through `30e88d35` (v6.14.0, 2026-12-03) or `975fb77b` (2026-12-04). `d33b696a` (2026-12-05, #1658) re-vendors MECP 1.5.0 and updates the decoder (reference normalisation, pax leading zeros, callsign segments); not re-run until the harness is on 1.5.0. Through `2b96843f` (2026-12-23) only alert, rebroadcast and inbound-routing changes in `lib/mecp` (#1696 and later). `0ee89923` (2026-12-24) has no MECP changes since; through `2352753a` (2026-12-26) only MECP settings UI (#1792).
 - **meshcore-tak-bridge** (Colorado-Mesh/meshcore-tak-bridge `08a3a4d`, meshcore-kotlin `0207e42`,
