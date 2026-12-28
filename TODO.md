@@ -144,7 +144,8 @@ it needs `MECPDecode+Duration.swift`. Its own test vendors the v1.4.1-era `tests
   - [ ] Claim order, 8 vectors ([#102](https://github.com/mecp-org/MECP/pull/102),
     [#121](https://github.com/mecp-org/MECP/pull/121)): a claimed timestamp, position or callsign still hides a
     following pax or duration (`@1430,4pax`, `@6:12:45min`, `~12:30pax`, `47.3769,8.5417,4pax`), and
-    `@6:30.5,8.5` reads as 06:30.
+    `@6:30.5,8.5` reads as 06:30. Fix drafted 2026-12-28 on `fix/mecp-claim-order` (uncommitted, worktree
+    `~/Projects/MeshCoreOne-claim-order`): 156/167 with it, the rest being the two whitespace items.
   - [ ] ADR 0008 separators, 5 vectors: a run of §6.6 whitespace (two spaces, tab, NBSP) after a code doesn't
     separate (`MECP/0/B01  help`, `MECP/0/B01\thelp`, `MECP/2/R03  45`, two spaces before R03).
   - [ ] ADR 0008 trailing whitespace, 6 vectors, plus vendoring v1.6.1 and schemaVersion 3. Fix drafted
