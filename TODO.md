@@ -15,8 +15,10 @@ client result below can be compared with 1.6.0.
 ## Goal status
 
 Checked 2026-12-28 against each default branch. Not tracked: rinchen's (mecp-app, mesh-client) and
-RobertMTalbot's (meshcore-tak-bridge, meshcore-kotlin) projects. Goal 1: unit tests run MECP's
-`tests.json`, pinned to the latest release (v1.6.0), in CI. Goal 2: a release update is a one-line pin bump, and
+RobertMTalbot's (meshcore-tak-bridge, meshcore-kotlin) projects. Goal 1: the client's decoder passes
+MECP's `tests.json` for the latest release (v1.6.1). Either it imports a codec whose publisher refuses to publish
+when the suite fails (`@mecp/mecp`: `cut-release.yml` runs `npm run validate`, including `check-freetext.mjs`, before
+`npm publish`), or its own CI runs the suite. Goal 2: a release update is a one-line pin bump, and
 the client uses a shared codec where its language has one.
 
 | Client | 1. Vector tests | 2. Shared work | Pending |
@@ -26,7 +28,7 @@ the client uses a shared codec where its language has one.
 | wadamesh (Lua) | ⚠️ `scripts/lua-harness/mecp-tests.json` is v1.6.0, vendored ([#1035](https://github.com/ALLFATHER-BV/wadamesh/pull/1035), merged 2026-12-28); the repo has no CI | ❌ copied by hand; on-device Lua, no shared codec possible | Harness adapter for app 1.2+; CI would need an issue first |
 | Meshcore-Solo (C++) | ✅ `test_mecp` runs v1.6.0 `tests.json`, vendored verbatim ([#91](https://github.com/MarekZegare4/MeshCore-Solo/pull/91), merged 2026-12-27), 162/162 in CI | ❌ vendored copy, no pin; own C++ `lib/mecp` | Nothing open |
 | Reticulum-Community-Hub (Rust, TypeScript UI) | ✅ `tests/mecp_conformance.rs` runs v1.6.0 `tests.json`, vendored verbatim ([#439](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/439), merged 2026-12-27), in CI; 67/162 known failures after #443 | ❌ vendored copy, no pin; own Rust and TS decoders | [#447](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/447) (timestamp range, 4 cases, opened 2026-12-28); Rust harness adapter; the fixes listed below |
-| MeshCore Companion (JavaScript) | ⚠️ `tools/check-mecp.js` in CI, on a vendored pre-schemaVersion-3 `tests.json` (109 cases, matches no release) + `canonical.json` | ❌ manual copy; own JS decoder | [#8](https://github.com/edleeman17/meshcore-companion/pull/8) (opened 2026-12-28) adopts `@mecp/mecp` 1.6.1 for the PWA, as edleeman17 agreed; it also drops `check-mecp.js` from CI, so goal 1 then needs the release `tests.json` run against the vendored copy |
+| MeshCore Companion (JavaScript) | ⚠️ `tools/check-mecp.js` in CI, on a vendored pre-schemaVersion-3 `tests.json` (109 cases, matches no release) + `canonical.json` | ❌ manual copy; own JS decoder | [#8](https://github.com/edleeman17/meshcore-companion/pull/8) (opened 2026-12-28) adopts `@mecp/mecp` 1.6.1 for the PWA, as edleeman17 agreed; that meets goal 1, so dropping `check-mecp.js` from CI is fine |
 | SV8TTL LoRa Dash (JavaScript; Java for map marks) | ⚠️ `tests/mecp.cjs` in CI fetches `main` `75a8e3d`, and passes without running when offline | ⚠️ one-constant pin, but to `main`; own JS decoder | 148/162 at v1.6.0, all 14 failures ADR 0008 whitespace; [#83](https://github.com/Antonis512/SV8TTL-LoRa-Dash/pull/83) (opened 2026-12-28) adopts `@mecp/mecp`, as Antonis512 agreed, though the owner has merged only their own PRs |
 | meshcore-open (Dart) | n/a: no MECP support | n/a | [#659](https://github.com/zjs81/meshcore-open/issues/659), no activity since 2026-11-13; a shared Dart package (MECP-dart) is the route |
 
@@ -117,7 +119,8 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
 - [ ] **Export the §6.6 duration form from `@mecp/mecp`.** `packages/mecp/mecp.js` has `canonicalDuration(minutes)`
   (`90` → `1h30min`) but doesn't export it, so Companion PR
   [#8](https://github.com/edleeman17/meshcore-companion/pull/8) keeps its own copy (`mecpDuration` in `app.js`)
-  to show an ETA. Propose exporting it and adding it to `mecp.d.ts`, then drop Companion's copy.
+  to show an ETA. Export proposed in [mecp-org/MECP#126](https://github.com/mecp-org/MECP/pull/126) (opened
+  2026-12-28); once it ships in a release, drop Companion's copy.
 
 ## Fixes by client
 
