@@ -23,7 +23,7 @@ the client uses a shared codec where its language has one.
 
 | Client | 1. Vector tests | 2. Shared work | Pending |
 |---|---|---|---|
-| MeshCore One (Swift) | ⚠️ `MECPConformanceTests` runs a vendored v1.4.1-era `tests.json` (`28a771d0`) in CI | ❌ copied by hand, no sync script; only Swift decoder | [#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) (v1.5.0 vectors, no review since 2026-12-23; now one release behind); can't send MECP (issue first) |
+| MeshCore One (Swift) | ⚠️ `MECPConformanceTests` runs a vendored v1.5.0 `tests.json` ([#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530), merged 2026-12-28), 120/120; its PR CI never ran (fork runs unapproved, `xcode-27` runners not acquired) | ❌ copied by hand, no sync script; only Swift decoder | Nothing open. Next: v1.6.1 vectors (schemaVersion 3), 158/167 on `dev` `d950ded2`; can't send MECP (issue first) |
 | REM (TypeScript) | ⚠️ `mecp.conformance.test.mjs` fetches `tests.json` at tag `v1.5.0` in CI; [#437](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/437) moves it to `v1.6.1`, 168/168 | ✅ pin is one tag constant; ⚠️ #437 decodes with `@mecp/mecp` 1.6.1, encoder still REM's own | [#437](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/437) (opened 2026-12-28); then drop the B04 label; encoder waits on [MECP#125](https://github.com/mecp-org/MECP/issues/125); step 2 (send U04) waits on phones updating |
 | wadamesh (Lua) | ⚠️ `scripts/lua-harness/mecp-tests.json` is v1.6.0, vendored ([#1035](https://github.com/ALLFATHER-BV/wadamesh/pull/1035), merged 2026-12-28); the repo has no CI | ❌ copied by hand; on-device Lua, no shared codec possible | Harness adapter for app 1.2+; CI would need an issue first |
 | Meshcore-Solo (C++) | ✅ `test_mecp` runs v1.6.0 `tests.json`, vendored verbatim ([#91](https://github.com/MarekZegare4/MeshCore-Solo/pull/91), merged 2026-12-27), 162/162 in CI | ❌ vendored copy, no pin; own C++ `lib/mecp` | Nothing open |
@@ -135,7 +135,13 @@ Every section of #494 is fixed (#495–#497 and the owner's `28a771d0`), release
 Last run 2026-12-12 at `dev` `dd013b15`: 255/256, and 120/120 of the v1.5.0 `tests.json` (validity, pax, timestamp
 and duration only); `dev` `ddcfdfb3` (2026-12-14) has no MECP changes since. Build the adapter from a `dev` checkout;
 it needs `MECPDecode+Duration.swift`. Its own test vendors the v1.4.1-era `tests.json`;
-[#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) (opened 2026-12-23) moves it to v1.5.0.
+[#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) (merged 2026-12-28) moved it to v1.5.0.
+
+- [ ] **v1.6.1 `tests.json`**: at `dev` `d950ded2` the suite stops at `supportedSchemaVersion = 2`; with that
+  raised to 3, 158/167 pass. 8 failures are claim order ([#102](https://github.com/mecp-org/MECP/pull/102),
+  [#121](https://github.com/mecp-org/MECP/pull/121)): a claimed timestamp, position or callsign still hides a
+  following pax or duration (`@1430,4pax`, `@6:12:45min`, `~12:30pax`, `47.3769,8.5417,4pax`), and
+  `@6:30.5,8.5` reads as 06:30. 1 is ADR 0008: `MECP/1/T05 ` (trailing space) doesn't decode.
 
 - The one failure, `pax.after-decimal` (`1.5pax`: 5 under v1.4.1), is deliberate. MC1 follows `main`,
   where a decimal fraction is not a person count. The vector goes stale at the next release.
@@ -206,7 +212,6 @@ people (#102's rule, unreleased). The older `mecp-message-pattern` work is stash
 | edleeman17/meshcore-companion | [#8](https://github.com/edleeman17/meshcore-companion/pull/8) | Use @mecp/mecp for MECP decode and encode |
 | FreeTAKTeam/reticulum_mobile_emergency_management | [#437](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/437) | feat(mecp): decode with the @mecp/mecp reference package |
 | mecp-org/MECP | [#120](https://github.com/mecp-org/MECP/pull/120) | feat: allow decoders that read only some conventions |
-| MeshCore-One/MeshCoreOne | [#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530) | test: vendor mecp v1.5.0 freetext vectors |
 
 ## Open issues
 
