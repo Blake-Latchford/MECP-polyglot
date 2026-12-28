@@ -116,11 +116,12 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
   sorting, number GPS rounding (`-0.0000001` → `0.0`), reference and callsign normalization (`Base_Camp`, `oe7abc`),
   refusals (no codes, duration without R03, `W1AW-9`, lat 91, over 200 bytes) and the `limit` argument. See
   `edleeman17/meshcore-companion` `2a19202:tools/check-mecp.js`.
-- [ ] **Export the §6.6 duration form from `@mecp/mecp`.** `packages/mecp/mecp.js` has `canonicalDuration(minutes)`
-  (`90` → `1h30min`) but doesn't export it, so Companion PR
-  [#8](https://github.com/edleeman17/meshcore-companion/pull/8) keeps its own copy (`mecpDuration` in `app.js`)
-  to show an ETA. Export proposed in [mecp-org/MECP#126](https://github.com/mecp-org/MECP/pull/126) (opened
-  2026-12-28); once it ships in a release, drop Companion's copy.
+- [ ] **Drop MeshCore Companion's own duration formatter.** Companion PR
+  [#8](https://github.com/edleeman17/meshcore-companion/pull/8) keeps its own copy (`mecpDuration` in `app.js`) to
+  show an ETA, because `@mecp/mecp` 1.6.1 doesn't export `canonicalDuration`.
+  [mecp-org/MECP#126](https://github.com/mecp-org/MECP/pull/126) (merged 2026-12-28, `5fbc82c`, unreleased) exports
+  it; it returns `null` unless `minutes` is a whole number, 1 or more. Once a release ships it, bump Companion's
+  `@mecp/mecp`, replace `mecpDuration` with `canonicalDuration` and delete the copy.
 
 ## Fixes by client
 
