@@ -24,7 +24,7 @@ the client uses a shared codec where its language has one.
 | Client | 1. Vector tests | 2. Shared work | Pending |
 |---|---|---|---|
 | MeshCore One (Swift) | ⚠️ `MECPConformanceTests` runs a vendored v1.5.0 `tests.json` ([#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530), merged 2026-12-28), 120/120; its PR CI never ran (fork runs unapproved, `xcode-27` runners not acquired) | ❌ copied by hand, no sync script; only Swift decoder | [#536](https://github.com/MeshCore-One/MeshCoreOne/pull/536) (claim order) merged 2026-12-28; v1.6.1 vectors (schemaVersion 3): 156/167 on `dev` `8e8f3167`; [#538](https://github.com/MeshCore-One/MeshCoreOne/pull/538) (ADR 0008 separators, draft, opened 2026-12-28), then the trailing-whitespace fix with v1.6.1 vendored; can't send MECP (issue first) |
-| REM (Rust) | ✅ decodes and encodes with the R3AKT `mecp` crate (git rev `4789a60`, [#443](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/443), merged 2026-12-28), which vendors v1.6.1 verbatim and runs all 167 cases in R3AKT CI; the TS decoder and its conformance test are gone | ✅ shared Rust crate with RCH; update is a rev bump (`Cargo.toml` + lock) | B04 stays as REM's own code: #443's `mecp_events.rs` test requires it in `mecpCodes.ts`, so the B04-label drop is moot; [MECP#125](https://github.com/mecp-org/MECP/issues/125) declined 2026-12-28, so household status stays app-local under ADR 0006; step 2 (send U04) waits on phones updating, and brothercorvo hasn't said when; idle |
+| REM (Rust) | ✅ decodes and encodes with the R3AKT `mecp` crate (git rev `4789a60`, [#443](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/443), merged 2026-12-28), which vendors v1.6.1 verbatim and runs all 167 cases in R3AKT CI; the TS decoder and its conformance test are gone | ✅ shared Rust crate with RCH; update is a rev bump (`Cargo.toml` + lock); ⚠️ `mecpCodes.ts` code table still hand-copied TS | B04 stays as REM's own code: #443's `mecp_events.rs` test requires it in `mecpCodes.ts`, so the B04-label drop is moot; [MECP#125](https://github.com/mecp-org/MECP/issues/125) declined 2026-12-28, so household status stays app-local under ADR 0006; **Suspended**: step 2 (send U04) waits on a REM release after 1.11.1 and on REM removing `mecpCodes.ts` |
 | wadamesh (Lua) | ⚠️ `scripts/lua-harness/mecp-tests.json` is v1.6.0, vendored ([#1035](https://github.com/ALLFATHER-BV/wadamesh/pull/1035), merged 2026-12-28); one release behind; app 1.3 passes all 167 v1.6.1 cases; the repo has no CI | ❌ copied by hand; on-device Lua, no shared codec possible | [#1043](https://github.com/ALLFATHER-BV/wadamesh/pull/1043) (v1.6.1 vectors, opened 2026-12-28); CI would need an issue first |
 | Meshcore-Solo (C++) | ⚠️ `test_mecp` runs v1.6.0 `tests.json`, vendored verbatim ([#91](https://github.com/MarekZegare4/MeshCore-Solo/pull/91), merged 2026-12-27), 162/162 in CI; one release behind: v1.6.1's 800-code oversize vector exceeds `kMaxCodes` (37) | ❌ vendored copy, no pin; own C++ `lib/mecp` | [#96](https://github.com/MarekZegare4/MeshCore-Solo/pull/96) (v1.6.1 vectors, caps the compared codes at `kMaxCodes`, opened 2026-12-28); [MECP#128](https://github.com/mecp-org/MECP/issues/128) closed 2026-12-28 by rinchen's [#130](https://github.com/mecp-org/MECP/pull/130) (unreleased), which drops that vector |
 | Reticulum-Community-Hub (Rust, TypeScript UI) | ✅ decodes with the R3AKT `mecp` crate (git rev `4789a60`, [#448](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/448), merged 2026-12-28), which vendors v1.6.1 verbatim and runs all 167 cases in R3AKT CI; RCH's own harness was removed | ✅ shared Rust crate with REM; update is a rev bump (`Cargo.toml` + lock); ⚠️ UI fallback decoder and encoder still TS | [#447](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/447) closed 2026-12-28 (superseded by #448); UI decoder/encoder move to Rust next (owner's plan); idle |
@@ -157,6 +157,10 @@ it needs `MECPDecode+Duration.swift`. Its own test vendors the v1.4.1-era `tests
 
 ### reticulum-mobile (FreeTAKTeam/reticulum_mobile_emergency_management): 254/256
 
+**Suspended** (2026-12-29) until both: a REM release after 1.11.1 (released 2026-12-29, includes #443), and REM
+removes its other MECP JS implementation, the hand-copied TS code table `apps/mobile/src/utils/mecpCodes.ts`.
+Step 2 below waits on that.
+
 Suspension (2026-12-28, until REM used the R3AKT crate) lifted 2026-12-29: [#443](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/443) (merged 2026-12-28, `main` `7aeaf443`) removed `mecpFreetext.ts`, `mecp.ts` and `mecp.conformance.test.mjs`; REM now decodes and encodes with the crate at rev `4789a60`, like RCH. The polyglot harness adapter drove the TS decoder, so the 254/256 below is historical.
 
 Re-run 2026-12-26 at `main` `ef271dbf` (includes #419–#423): 254/256, and all 120 codes plus B04. Its conformance
@@ -177,10 +181,10 @@ test downloads the v1.5.0 `tests.json` at test time, with no known failures
   - [x] Step 1: read both `U04 rem` and `B04`, keep sending `B04`.
     [#423](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/423) (merged 2026-12-26; #417 closed).
   - [x] ~~Drop B04 from the code table~~: moot. #443 keeps `{ code: "B04", label: "Household / community status" }` in
-    `mecpCodes.ts` as REM's own code, and its `mecp_events.rs` test requires it. The prepared worktree
-    (`reticulum-mobile-mecp-drop-b04-label`) can be removed.
+    `mecpCodes.ts` as REM's own code, and its `mecp_events.rs` test requires it.
   - [ ] Step 2, a later release: send `U04 rem`, keep reading `B04`. #423 shipped in 1.10.0 (and 1.10.1, `main` `a129134f`);
-    brothercorvo wants it "once phones have updated", so ask him when.
+    brothercorvo wants it "once phones have updated". Suspended (above) until a REM release after 1.11.1 and the removal
+    of `mecpCodes.ts`.
 
 ### wadamesh (ALLFATHER-BV/wadamesh): 187/256 at app 1.0
 
