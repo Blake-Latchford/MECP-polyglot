@@ -1,6 +1,6 @@
 # MECP work tracker
 
-Open work across MECP clients and the spec. Last updated 2026-12-28.
+Open work across MECP clients and the spec. Last updated 2026-12-29.
 
 The latest MECP release is [v1.6.1](https://github.com/mecp-org/MECP/releases/tag/v1.6.1) (`8aebc50`, 2026-12-28):
 no protocol change, it adds the `@mecp/mecp` npm package and #121's vectors. Before it,
@@ -14,7 +14,7 @@ client result below can be compared with 1.6.0.
 
 ## Goal status
 
-Checked 2026-12-28 (evening) against each default branch. Not tracked: rinchen's (mecp-app, mesh-client) and
+Checked 2026-12-29 against each default branch. Not tracked: rinchen's (mecp-app, mesh-client) and
 RobertMTalbot's (meshcore-tak-bridge, meshcore-kotlin) projects. Goal 1: the client's decoder passes
 MECP's `tests.json` for the latest release (v1.6.1). Either it imports a codec whose publisher refuses to publish
 when the suite fails (`@mecp/mecp`: `cut-release.yml` runs `npm run validate`, including `check-freetext.mjs`, before
@@ -23,16 +23,16 @@ the client uses a shared codec where its language has one.
 
 | Client | 1. Vector tests | 2. Shared work | Pending |
 |---|---|---|---|
-| MeshCore One (Swift) | ⚠️ `MECPConformanceTests` runs a vendored v1.5.0 `tests.json` ([#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530), merged 2026-12-28), 120/120; its PR CI never ran (fork runs unapproved, `xcode-27` runners not acquired) | ❌ copied by hand, no sync script; only Swift decoder | [#536](https://github.com/MeshCore-One/MeshCoreOne/pull/536) (claim order, ready for review 2026-12-28, no review yet). v1.6.1 vectors (schemaVersion 3): 148/167 on `dev` `d950ded2`, 156 with #536; can't send MECP (issue first) |
-| REM (TypeScript) | ⚠️ `mecp.conformance.test.mjs` fetches `tests.json` at tag `v1.5.0` in CI; [#437](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/437) moves it to `v1.6.1`, 168/168 | ✅ pin is one tag constant; ⚠️ #437 decodes and encodes events with `@mecp/mecp` 1.6.1; household status (B04) stays REM's own Rust | [#437](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/437) (opened 2026-12-28); then drop the B04 label; [MECP#125](https://github.com/mecp-org/MECP/issues/125) declined 2026-12-28 (200 bytes stays), so household status stays app-local under ADR 0006; step 2 (send U04) waits on phones updating |
+| MeshCore One (Swift) | ⚠️ `MECPConformanceTests` runs a vendored v1.5.0 `tests.json` ([#530](https://github.com/MeshCore-One/MeshCoreOne/pull/530), merged 2026-12-28), 120/120; its PR CI never ran (fork runs unapproved, `xcode-27` runners not acquired) | ❌ copied by hand, no sync script; only Swift decoder | [#536](https://github.com/MeshCore-One/MeshCoreOne/pull/536) (claim order) merged 2026-12-28; v1.6.1 vectors (schemaVersion 3): 156/167 on `dev` `8e8f3167`; [#538](https://github.com/MeshCore-One/MeshCoreOne/pull/538) (ADR 0008 separators, draft, opened 2026-12-28), then the trailing-whitespace fix with v1.6.1 vendored; can't send MECP (issue first) |
+| REM (Rust) | ✅ decodes and encodes with the R3AKT `mecp` crate (git rev `4789a60`, [#443](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/443), merged 2026-12-28), which vendors v1.6.1 verbatim and runs all 167 cases in R3AKT CI; the TS decoder and its conformance test are gone | ✅ shared Rust crate with RCH; update is a rev bump (`Cargo.toml` + lock) | B04 stays as REM's own code: #443's `mecp_events.rs` test requires it in `mecpCodes.ts`, so the B04-label drop is moot; [MECP#125](https://github.com/mecp-org/MECP/issues/125) declined 2026-12-28, so household status stays app-local under ADR 0006; step 2 (send U04) waits on phones updating, and brothercorvo hasn't said when; idle |
 | wadamesh (Lua) | ⚠️ `scripts/lua-harness/mecp-tests.json` is v1.6.0, vendored ([#1035](https://github.com/ALLFATHER-BV/wadamesh/pull/1035), merged 2026-12-28); one release behind; app 1.3 passes all 167 v1.6.1 cases; the repo has no CI | ❌ copied by hand; on-device Lua, no shared codec possible | [#1043](https://github.com/ALLFATHER-BV/wadamesh/pull/1043) (v1.6.1 vectors, opened 2026-12-28); CI would need an issue first |
-| Meshcore-Solo (C++) | ⚠️ `test_mecp` runs v1.6.0 `tests.json`, vendored verbatim ([#91](https://github.com/MarekZegare4/MeshCore-Solo/pull/91), merged 2026-12-27), 162/162 in CI; one release behind: v1.6.1's 800-code oversize vector exceeds `kMaxCodes` (37) | ❌ vendored copy, no pin; own C++ `lib/mecp` | v1.6.1 vectors proposal queued 2026-12-28 (caps the compared codes at `kMaxCodes`) |
-| Reticulum-Community-Hub (Rust, TypeScript UI) | ⚠️ `tests/mecp_conformance.rs` runs v1.6.0 `tests.json`, vendored verbatim ([#439](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/439), merged 2026-12-27), in CI; one release behind; 67/162 known failures after #443 | ❌ vendored copy, no pin; own Rust and TS decoders | [#447](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/447) (timestamp range, 4 cases, opened 2026-12-28); Rust harness adapter; the fixes listed below |
+| Meshcore-Solo (C++) | ⚠️ `test_mecp` runs v1.6.0 `tests.json`, vendored verbatim ([#91](https://github.com/MarekZegare4/MeshCore-Solo/pull/91), merged 2026-12-27), 162/162 in CI; one release behind: v1.6.1's 800-code oversize vector exceeds `kMaxCodes` (37) | ❌ vendored copy, no pin; own C++ `lib/mecp` | [#96](https://github.com/MarekZegare4/MeshCore-Solo/pull/96) (v1.6.1 vectors, caps the compared codes at `kMaxCodes`, opened 2026-12-28); [MECP#128](https://github.com/mecp-org/MECP/issues/128) closed 2026-12-28 by rinchen's [#130](https://github.com/mecp-org/MECP/pull/130) (unreleased), which drops that vector |
+| Reticulum-Community-Hub (Rust, TypeScript UI) | ✅ decodes with the R3AKT `mecp` crate (git rev `4789a60`, [#448](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/448), merged 2026-12-28), which vendors v1.6.1 verbatim and runs all 167 cases in R3AKT CI; RCH's own harness was removed | ✅ shared Rust crate with REM; update is a rev bump (`Cargo.toml` + lock); ⚠️ UI fallback decoder and encoder still TS | [#447](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/447) closed 2026-12-28 (superseded by #448); UI decoder/encoder move to Rust next (owner's plan); idle |
 | MeshCore Companion (JavaScript) | ⚠️ `tools/check-mecp.js` in CI, on a vendored pre-schemaVersion-3 `tests.json` (109 cases, matches no release) + `canonical.json` | ❌ manual copy; own JS decoder | [#8](https://github.com/edleeman17/meshcore-companion/pull/8) (opened 2026-12-28) adopts `@mecp/mecp` 1.6.1 for the PWA, as edleeman17 agreed; that meets goal 1, so dropping `check-mecp.js` from CI is fine |
-| SV8TTL LoRa Dash (JavaScript; Java for map marks) | ⚠️ `tests/mecp.cjs` in CI fetches `main` `75a8e3d`, and passes without running when offline | ⚠️ one-constant pin, but to `main`; own JS decoder | 148/162 at v1.6.0, all 14 failures ADR 0008 whitespace; [#83](https://github.com/Antonis512/SV8TTL-LoRa-Dash/pull/83) (opened 2026-12-28) adopts `@mecp/mecp`, as Antonis512 agreed, though the owner has merged only their own PRs |
+| SV8TTL LoRa Dash (JavaScript; Java for map marks) | ⚠️ `tests/mecp.cjs` in CI fetches `main` `75a8e3d`, and passes without running when offline | ⚠️ one-constant pin, but to `main`; own JS decoder | 148/162 at v1.6.0, all 14 failures ADR 0008 whitespace; [#83](https://github.com/Antonis512/SV8TTL-LoRa-Dash/pull/83) (opened 2026-12-28) adopts `@mecp/mecp`; Antonis512 2026-12-28: all 167 pass, but the package must load on WebViews older than Chrome 106 (`signDisplay: 'negative'`, regex `d` flag) before merging; [MECP#129](https://github.com/mecp-org/MECP/pull/129) merged 2026-12-28, unreleased; waits on a release; conflicts with #84–#86 since 2026-12-29, rebase queued (needs force-push) |
 | meshcore-open (Dart) | n/a: no MECP support | n/a | [#659](https://github.com/zjs81/meshcore-open/issues/659), no activity since 2026-11-13; a shared Dart package (MECP-dart) is the route |
 
-Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (published 2026-12-28, [#123](https://github.com/mecp-org/MECP/pull/123), closes [#119](https://github.com/mecp-org/MECP/issues/119)) is the non-normative JS reference decoder and encoder, with TypeScript types, in `packages/mecp/` and versioned with `protocolVersion`. Antonis512 (SV8TTL) and edleeman17 (MeshCore Companion) said on 2026-12-28 they'd replace their own decoders with it. Its `encode()` refuses more than 200 bytes, as §6.1 requires; [#125](https://github.com/mecp-org/MECP/issues/125) (a larger limit where the transport carries it) was declined 2026-12-28: 200 stays as a LoRa limit, and REM's 215-byte household status stays app-local. [#127](https://github.com/mecp-org/MECP/pull/127) (opened 2026-12-28) lets CommonJS consumers `require` the package. [#120](https://github.com/mecp-org/MECP/pull/120) (opened 2026-12-26) lets decoders read only some conventions; rinchen requested changes 2026-12-27; revised 2026-12-28 (rebased, `a98e393`), awaiting re-review. [#121](https://github.com/mecp-org/MECP/pull/121) (claim-order and preprocessing vectors) merged 2026-12-27, unreleased. Polyglot's codecs are on 1.4.0 and consumed by no client.
+Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (published 2026-12-28, [#123](https://github.com/mecp-org/MECP/pull/123), closes [#119](https://github.com/mecp-org/MECP/issues/119)) is the non-normative JS reference decoder and encoder, with TypeScript types, in `packages/mecp/` and versioned with `protocolVersion`. Antonis512 (SV8TTL) and edleeman17 (MeshCore Companion) said on 2026-12-28 they'd replace their own decoders with it. Its `encode()` refuses more than 200 bytes, as §6.1 requires; [#125](https://github.com/mecp-org/MECP/issues/125) (a larger limit where the transport carries it) was declined 2026-12-28: 200 stays as a LoRa limit, and REM's 215-byte household status stays app-local. [#127](https://github.com/mecp-org/MECP/pull/127) (CommonJS `require`) and [#129](https://github.com/mecp-org/MECP/pull/129) (WebViews older than Chrome 106, for SV8TTL) merged 2026-12-28, unreleased. The FreeTAKTeam R3AKT `mecp` crate ([R3AKT#30](https://github.com/FreeTAKTeam/R3AKT/pull/30), merged 2026-12-28) is the shared Rust codec: RCH ([#448](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/448)) and REM ([#443](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/443)) use it at rev `4789a60`. [#120](https://github.com/mecp-org/MECP/pull/120) (opened 2026-12-26) lets decoders read only some conventions; merged 2026-12-28, unreleased. [#128](https://github.com/mecp-org/MECP/issues/128) (800-code oversize vector) closed 2026-12-28 by rinchen's [#130](https://github.com/mecp-org/MECP/pull/130). [#121](https://github.com/mecp-org/MECP/pull/121) (claim-order and preprocessing vectors) merged 2026-12-27, unreleased. [#132](https://github.com/mecp-org/MECP/pull/132) (opened 2026-12-28) adds an emoji-before-claimed-timestamp vector (UTF-16 vs code-point claims, seen in SV8TTL); merged 2026-12-29 without its `eta 45min` vector, unreleased. [#133](https://github.com/mecp-org/MECP/issues/133) (rinchen, opened 2026-12-28): app designator `eta` swallows the duration after it; it re-adds that vector with `duration: 45`. Polyglot's codecs are on 1.4.0 and consumed by no client.
 
 ## TODO
 
@@ -48,7 +48,15 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
   `protocolVersion` alone misses changes. It's now a live bug: v1.6.0's own
   [`freetext/README.md` L30](https://github.com/mecp-org/MECP/blob/63e6b727374dd149203320c42ab0561a8962e329/freetext/README.md?plain=1#L30)
   still says the latest tag is v1.5.0 and that schemaVersion 3 ships in the next cut-release. The fix should be
-  wording that doesn't need editing at each release.
+  wording that doesn't need editing at each release. Held 2026-12-29 (Blake) with the schemaVersion 2 drop below:
+  rewording L30 removes the schemaVersion 2 note that clients still on it read, so the two ship together.
+- [ ] **Drop schemaVersion 2 from `freetext/README.md`**: held until MeshCore Companion and MeshCore One are on
+  schemaVersion 3 (2026-12-29: Companion vendors a 109-case suite plus `canonical.json`, waiting on
+  [#8](https://github.com/edleeman17/meshcore-companion/pull/8); MeshCore One `dev` vendors v1.5.0). Then remove
+  every schemaVersion 2 reference (`canonical.json`, the CI sketch's comments), and settle whether the sketch's
+  `VER=vX.Y.Z` should fetch the latest tag
+  (`curl -fsSL https://api.github.com/repos/mecp-org/MECP/releases/latest | jq -r .tag_name`) or stay a
+  deliberate pin, since L28 and L69 ask for deliberate upgrades and a `meaningChanges` review.
 - [ ] **Rules no MECP vector catches** (re-checked 2026-12-26 against v1.6.0, `63e6b72`, 162 cases). Each vector passes the reference harness and catches its rule:
   - Envelope: a tab as the boundary before a value (`S01 note\t4pax` → pax 4); only one trailing line ending is
     stripped (`T05 damaged\n\n` → null; check it against #115 first).
@@ -78,30 +86,14 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
     space or tab) and read every §6.6 whitespace run between codes as one separator; two spaces after the codes are
     already accepted. `dev` `aa113532` (maintainer, 2026-12-26) does part of it outside the decoder: `decodeTyped()` in
     `mecp_text.cpp` turns line breaks into spaces and drops trailing spaces and tabs for the readable/SOS path.
-- [ ] **Reticulum-Community-Hub has its own pre-1.2 MECP code and no vector tests**
-  ([FreeTAKTeam/Reticulum-Community-Hub](https://github.com/FreeTAKTeam/Reticulum-Community-Hub), read 2026-12-26 at
-  `main` `db885cc`; its MECP files are unchanged since `d5abe8b`, 2026-11-28). Same maintainer as REM (brothercorvo),
-  who merges outside PRs. The REM work it waited on has cleared. Fork Blake-Latchford/Reticulum-Community-Hub; the checkout is
-  `~/Projects/Reticulum-Community-Hub`.
-  - Decoders: `crates/r3akt-profile-rch/src/mecp.rs` `decode_mecp_message()`, and `ui/src/utils/mecp-display.ts`, which
-    shows the Rust result and falls back to its own severity, codes and details parse. Encoder:
-    `ui/src/utils/mecp-compose.ts`. Tests: two hand-written cases in `src/tests.rs` and the two UI specs.
-  - [ ] Add a Rust adapter to `conformance/` and run the harness.
-  - [ ] The TS UI fallback in `mecp-display.ts` could decode with `@mecp/mecp`, like REM's #437, once #437 merges.
-  - [x] Open a PR that runs the v1.6.0 `tests.json` as a Rust test, like REM's #360: [#439](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/439) (merged 2026-12-27),
-    `crates/r3akt-profile-rch/tests/mecp_conformance.rs`. Each fix removes its titles from `KNOWN_FAILURES`.
-  - [ ] Small fixes, one root cause each. From reading `mecp.rs`, not yet run:
-    - Envelope: input is trimmed and split on any whitespace, so line breaks, runs of spaces and trailing
-      whitespace are accepted; lowercase codes are uppercased.
-    - Code table: `U` and other unknown codes are kept since brothercorvo's [#443](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/443) (merged 2026-12-27);
-      M16–M20, S07, D05, T18–T20 and W07–W08 have no label; R03 still reads "ETA [minutes]".
-    - Freetext: `details` is the tokens rejoined with single spaces, values included, not the verbatim text.
-    - Values match only as whole tokens (no boundary class B), and the last match wins; references keep every
-      match, with `#` and case.
-    - GPS: no space allowed after the comma, and integers are read (`48,20`). Timestamp: `@HHMM` only, no range
-      check, last wins (proposal queued 2026-12-28 for the range check and first-wins). Language: 2–3 letters, no subtags. Callsign: not uppercased, no length check. Pax: `Npax` only, and
-      `0pax` is read. R03: a bare number, `Nm` or `Nmin` from any token; no `h`, `d`, `XhYmin` or `ETA` forms. No
-      app designator.
+- [x] **Reticulum-Community-Hub decodes MECP with the shared R3AKT `mecp` crate**: brothercorvo's
+  [#448](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/448) (merged 2026-12-28) replaced
+  `decode_mecp_message()` with [FreeTAKTeam/R3AKT#30](https://github.com/FreeTAKTeam/R3AKT/pull/30)'s crate (git rev
+  `4789a60`), which vendors v1.6.1's `spec/` verbatim and runs all 167 cases in R3AKT's `cargo test --workspace` CI.
+  #448 removed RCH's own `mecp_conformance.rs` and vendored vectors, so #439's harness and every fix listed here are
+  obsolete; [#447](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/447) closed 2026-12-28 for that reason.
+  Left: the UI fallback decoder (`ui/src/utils/mecp-display.ts`) and encoder (`mecp-compose.ts`), which #448 says
+  move to Rust next (owner's plan, nothing to prepare).
     - Encoder: one code, severity unchecked.
 - [ ] **meshcore-tak-bridge can't send MECP** (`main` `28e9276`, meshcore-kotlin `fcc7c93`, checked 2026-12-23).
   The README says "Sending MECP from ATAK is not built yet". `Mecp.kt` has no encoder, and `BridgeService`
@@ -148,32 +140,34 @@ it needs `MECPDecode+Duration.swift`. Its own test vendors the v1.4.1-era `tests
   raised to 3, 148/167 pass. (Its `#require` stops the loop at the first vector that doesn't decode, so count with
   that turned into `Issue.record` + `continue`.) Three small PRs; the vectors must land with the trailing-whitespace
   fix, because v1.5.0's "a trailing space is invalid" (`MECP/1/T05 `) is the only expectation v1.6.x reverses:
-  - [ ] Claim order, 8 vectors ([#102](https://github.com/mecp-org/MECP/pull/102),
+  - [x] Claim order, 8 vectors ([#102](https://github.com/mecp-org/MECP/pull/102),
     [#121](https://github.com/mecp-org/MECP/pull/121)): a claimed timestamp, position or callsign still hides a
     following pax or duration (`@1430,4pax`, `@6:12:45min`, `~12:30pax`, `47.3769,8.5417,4pax`), and
-    `@6:30.5,8.5` reads as 06:30. [MeshCoreOne#536](https://github.com/MeshCore-One/MeshCoreOne/pull/536) (draft, opened 2026-12-28,
-    `bc4e7ef9`): 156/167 with it, the rest being the two whitespace items.
+    `@6:30.5,8.5` reads as 06:30. [MeshCoreOne#536](https://github.com/MeshCore-One/MeshCoreOne/pull/536) (merged 2026-12-28, `8e8f3167`):
+    156/167 with it, the rest being the two whitespace items.
   - [ ] ADR 0008 separators, 5 vectors: a run of §6.6 whitespace (two spaces, tab, NBSP) after a code doesn't
     separate (`MECP/0/B01  help`, `MECP/0/B01\thelp`, `MECP/2/R03  45`, two spaces before R03).
+    [MeshCoreOne#538](https://github.com/MeshCore-One/MeshCoreOne/pull/538) (draft, opened 2026-12-28).
   - [ ] ADR 0008 trailing whitespace, 6 vectors, plus vendoring v1.6.1 and schemaVersion 3. Fix drafted
-    2026-12-28 on `fix/mecp-trailing-whitespace` (uncommitted).
+    2026-12-28 on `fix/mecp-trailing-whitespace` (uncommitted). Once v1.6.1 is vendored, the same PR deletes the
+    `MECPDecodeTests` cases copied from `tests.json` by #536, #538 and itself; tests the vectors don't cover stay.
 
 - The one failure, `pax.after-decimal` (`1.5pax`: 5 under v1.4.1), is deliberate. MC1 follows `main`,
   where a decimal fraction is not a person count. The vector goes stale at the next release.
 
 ### reticulum-mobile (FreeTAKTeam/reticulum_mobile_emergency_management): 254/256
 
+Suspension (2026-12-28, until REM used the R3AKT crate) lifted 2026-12-29: [#443](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/443) (merged 2026-12-28, `main` `7aeaf443`) removed `mecpFreetext.ts`, `mecp.ts` and `mecp.conformance.test.mjs`; REM now decodes and encodes with the crate at rev `4789a60`, like RCH. The polyglot harness adapter drove the TS decoder, so the 254/256 below is historical.
+
 Re-run 2026-12-26 at `main` `ef271dbf` (includes #419–#423): 254/256, and all 120 codes plus B04. Its conformance
 test downloads the v1.5.0 `tests.json` at test time, with no known failures
 ([#360](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/360),
 [#420](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/420)).
 
-- [ ] **Use `@mecp/mecp`**: [#437](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/437)
-  (opened 2026-12-28) replaces `mecpFreetext.ts` with the package's `decode()`, pins the conformance suite to `v1.6.1`
-  (168/168) and adds C09–C11 and R08–R10. REM keeps its compact-body fallback, spacing repair and warnings.
-  - [ ] Encoder: the event form's details have no size cap and accept tabs, so REM sends messages `encode()` refuses;
-    the household status (Rust `community.rs`) is 215 bytes in REM's tests. Waits on
-    [MECP#125](https://github.com/mecp-org/MECP/issues/125), then needs a form error and a disabled Send.
+- [x] **Shared codec**: [#437](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/437)
+  (`@mecp/mecp` in TS) closed 2026-12-28 as not planned: brothercorvo keeps protocol work in Rust, and REM will use the
+  R3AKT `mecp` crate ([R3AKT#30](https://github.com/FreeTAKTeam/R3AKT/pull/30)) through its native runtime. Done by the
+  owner in #443 (merged 2026-12-28), with the 200-byte encoder cap.
 - `env.no-prefix-compact`: `M01 P05 48.65,20.13` is read as `MECP/2/…` by `withPrefix()` in `mecp.ts`, a
   deliberate fallback. `pax.after-decimal` follows `main`, like MeshCore One's.
 - [ ] **Community status sends `MECP/2/B04 REMCS1:…`**, which isn't an MECP code
@@ -182,9 +176,9 @@ test downloads the v1.5.0 `tests.json` at test time, with no known failures
   `MECP/2/U04 rem #HH_… REMCS1:…`, in two steps because phones on 1.9.5 and older only accept B04:
   - [x] Step 1: read both `U04 rem` and `B04`, keep sending `B04`.
     [#423](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/423) (merged 2026-12-26; #417 closed).
-  - [ ] Drop B04 from the code table (`apps/mobile/src/utils/mecpCodes.ts`, "plus REM's own B04"). brothercorvo said on
-    #417 it can go in step 1, since the household card doesn't use the label; #423 left it. Proposal queued 2026-12-27;
-    it edits the same test lines as #437, so rebase it once #437 merges.
+  - [x] ~~Drop B04 from the code table~~: moot. #443 keeps `{ code: "B04", label: "Household / community status" }` in
+    `mecpCodes.ts` as REM's own code, and its `mecp_events.rs` test requires it. The prepared worktree
+    (`reticulum-mobile-mecp-drop-b04-label`) can be removed.
   - [ ] Step 2, a later release: send `U04 rem`, keep reading `B04`. #423 shipped in 1.10.0 (and 1.10.1, `main` `a129134f`);
     brothercorvo wants it "once phones have updated", so ask him when.
 
@@ -225,16 +219,14 @@ people (#102's rule, unreleased). The older `mecp-message-pattern` work is stash
 |---|---|---|
 | Antonis512/SV8TTL-LoRa-Dash | [#83](https://github.com/Antonis512/SV8TTL-LoRa-Dash/pull/83) | Use @mecp/mecp for MECP decoding and encoding |
 | edleeman17/meshcore-companion | [#8](https://github.com/edleeman17/meshcore-companion/pull/8) | Use @mecp/mecp for MECP decode and encode |
-| FreeTAKTeam/Reticulum-Community-Hub | [#447](https://github.com/FreeTAKTeam/Reticulum-Community-Hub/pull/447) | fix(mecp): skip out-of-range timestamps and keep the first valid one |
-| FreeTAKTeam/reticulum_mobile_emergency_management | [#437](https://github.com/FreeTAKTeam/reticulum_mobile_emergency_management/pull/437) | feat(mecp): decode and encode with the @mecp/mecp reference package |
-| mecp-org/MECP | [#120](https://github.com/mecp-org/MECP/pull/120) | feat: allow decoders that read only some conventions |
-| mecp-org/MECP | [#127](https://github.com/mecp-org/MECP/pull/127) | fix: let CommonJS consumers require @mecp/mecp |
-| MeshCore-One/MeshCoreOne | [#536](https://github.com/MeshCore-One/MeshCoreOne/pull/536) | fix: apply mecp 1.6.0 claim order |
+| ALLFATHER-BV/wadamesh | [#1043](https://github.com/ALLFATHER-BV/wadamesh/pull/1043) | apps: the Lua harness runs MECP v1.6.1's test vectors |
+| MeshCore-One/MeshCoreOne | [#538](https://github.com/MeshCore-One/MeshCoreOne/pull/538) | fix: accept mecp 1.6.1 whitespace separators (draft) |
+| MarekZegare4/MeshCore-Solo | [#96](https://github.com/MarekZegare4/MeshCore-Solo/pull/96) | test(mecp): Run the MECP v1.6.1 tests.json |
 
 ## Open issues
 
 | Repo | Issue | Title |
 |---|---|---|
-| mecp-org/MECP | [#122](https://github.com/mecp-org/MECP/issues/122) | Create mecp-org/MECP-dart |
+| mecp-org/MECP | [#133](https://github.com/mecp-org/MECP/issues/133) | [BUG] App designator `eta` swallows the duration after it |
 | mecp-org/MECP | [#14](https://github.com/mecp-org/MECP/issues/14) | [Sug] Centralised Coordination Conversations |
 | zjs81/meshcore-open | [#659](https://github.com/zjs81/meshcore-open/issues/659) | Feature Request: Add MECP Support |
