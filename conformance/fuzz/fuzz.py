@@ -353,6 +353,13 @@ def shrink(decs, jobs: list[dict]) -> None:
 
 # ---- loop ------------------------------------------------------------------------
 
+def shape(s: str) -> str:
+    """A shrunk input with each digit run, letter run and §6.6 non-space whitespace run collapsed,
+    so variants of one root cause (`@0:00:01min`, `@0:00:05min`) share a cluster."""
+    classes = ["9" if c.isdigit() else "a" if c.isascii() and c.isalpha()
+               else "_" if c in WHITESPACE and c != " " else c for c in s]
+    return "".join(c for i, c in enumerate(classes) if i == 0 or c not in "9a_" or c != classes[i - 1])
+
 def find(decs, inputs: list[str]):
     res = run_all(decs, inputs)
     hits = []
@@ -414,9 +421,10 @@ def main() -> None:
     _, hits = find(decs, known)
     vector_jobs = pick_jobs([{"input": s, "parent": i} for i, s in enumerate(known)], hits, 10 ** 6, rng)
     shrink(decs, vector_jobs)
-    covered = {(j["decoder"], j["field"], j["kind"], j["input"]): j["origin"]["input"] for j in vector_jobs}
+    covered = {(j["decoder"], j["field"], j["kind"], shape(j["input"])): j["origin"]["input"]
+               for j in vector_jobs}
 
-    found: dict[tuple, dict] = {}
+    clusters: dict[tuple, dict] = {}
     rounds = []
     for r in range(args.max_rounds):
         seed = args.seed * 1000 + r
@@ -426,31 +434,37 @@ def main() -> None:
         shrink(decs, jobs)
         new = 0
         for j in jobs:
-            key = (j["decoder"], j["field"], j["kind"], j["input"])
-            if key in found:
+            key = (j["decoder"], j["field"], j["kind"], shape(j["input"]))
+            if key in clusters:
+                c = clusters[key]
+                c["variants"] = sorted(set(c["variants"]) | {j["input"]}, key=rank)
                 continue
-            j["covered_by"] = covered.get(key) or (j["input"] if j["input"] in known else None)
-            j["round"] = r
-            found[key] = j
-            new += j["covered_by"] is None
+            covered_by = covered.get(key) or (j["input"] if j["input"] in known else None)
+            clusters[key] = {"decoder": key[0], "field": key[1], "kind": key[2], "shape": key[3],
+                             "variants": [j["input"]], "origin": j["origin"], "round": r,
+                             "covered_by": covered_by}
+            new += covered_by is None
         rounds.append({"round": r, "seed": seed, "mutants": len(cases), "departures": len(hits),
-                       "shrunk": len(jobs), "new": new})
+                       "shrunk": len(jobs), "new_clusters": new})
         print(json.dumps(rounds[-1]), flush=True)
+        write_result(args, decs, rounds, covered, clusters, outputs=False)
         if new == 0:
             break
+    write_result(args, decs, rounds, covered, clusters, outputs=True)
 
-    minimal = sorted({j["input"] for j in found.values()}, key=rank)
-    outputs = run_all(decs, minimal)
+
+def write_result(args, decs, rounds, covered, clusters, outputs: bool) -> None:
     result = {
         "seed": args.seed, "rounds": rounds, "decoders": {n: d["fields"] for n, d in decs.items()},
-        "covered_by_vectors": [{"decoder": d, "field": f, "kind": k, "minimal": m, "vector": v}
-                               for (d, f, k, m), v in covered.items()],
-        "departures": [{k: j[k] for k in ("decoder", "field", "kind", "input", "origin", "covered_by", "round")}
-                       for j in found.values()],
-        "outputs": {m: {n: outputs[n][i] for n in decs} for i, m in enumerate(minimal)},
+        "covered_by_vectors": [{"decoder": d, "field": f, "kind": k, "shape": sh, "vector": v}
+                               for (d, f, k, sh), v in covered.items()],
+        "clusters": list(clusters.values()),
     }
+    if outputs:
+        minimal = sorted({c["variants"][0] for c in clusters.values()}, key=rank)
+        res = run_all(decs, minimal)
+        result["outputs"] = {m: {n: res[n][i] for n in decs} for i, m in enumerate(minimal)}
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
-
 
 if __name__ == "__main__":
     main()
