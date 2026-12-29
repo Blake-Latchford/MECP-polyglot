@@ -1,0 +1,4746 @@
+{
+ "runs": [
+  {
+   "seed": 20261228,
+   "rounds": [
+    {
+     "round": 0,
+     "seed": 20261228000,
+     "mutants": 3000,
+     "departures": 1302,
+     "shrunk": 245,
+     "new": 42
+    },
+    {
+     "round": 1,
+     "seed": 20261228001,
+     "mutants": 3000,
+     "departures": 1300,
+     "shrunk": 229,
+     "new": 17
+    },
+    {
+     "round": 2,
+     "seed": 20261228002,
+     "mutants": 3000,
+     "departures": 1283,
+     "shrunk": 267,
+     "new": 19
+    },
+    {
+     "round": 3,
+     "seed": 20261228003,
+     "mutants": 3000,
+     "departures": 1248,
+     "shrunk": 234,
+     "new": 18
+    },
+    {
+     "round": 4,
+     "seed": 20261228004,
+     "mutants": 3000,
+     "departures": 1390,
+     "shrunk": 231,
+     "new": 13
+    },
+    {
+     "round": 5,
+     "seed": 20261228005,
+     "mutants": 3000,
+     "departures": 1228,
+     "shrunk": 239,
+     "new": 20
+    },
+    {
+     "round": 6,
+     "seed": 20261228006,
+     "mutants": 3000,
+     "departures": 1322,
+     "shrunk": 248,
+     "new": 15
+    },
+    {
+     "round": 7,
+     "seed": 20261228007,
+     "mutants": 3000,
+     "departures": 1353,
+     "shrunk": 243,
+     "new": 10
+    },
+    {
+     "round": 8,
+     "seed": 20261228008,
+     "mutants": 3000,
+     "departures": 1341,
+     "shrunk": 220,
+     "new": 9
+    },
+    {
+     "round": 9,
+     "seed": 20261228009,
+     "mutants": 3000,
+     "departures": 1323,
+     "shrunk": 236,
+     "new": 9
+    },
+    {
+     "round": 10,
+     "seed": 20261228010,
+     "mutants": 3000,
+     "departures": 1331,
+     "shrunk": 236,
+     "new": 6
+    },
+    {
+     "round": 11,
+     "seed": 20261228011,
+     "mutants": 3000,
+     "departures": 1318,
+     "shrunk": 240,
+     "new": 10
+    },
+    {
+     "round": 12,
+     "seed": 20261228012,
+     "mutants": 3000,
+     "departures": 1231,
+     "shrunk": 241,
+     "new": 4
+    },
+    {
+     "round": 13,
+     "seed": 20261228013,
+     "mutants": 3000,
+     "departures": 1316,
+     "shrunk": 260,
+     "new": 11
+    },
+    {
+     "round": 14,
+     "seed": 20261228014,
+     "mutants": 3000,
+     "departures": 1339,
+     "shrunk": 249,
+     "new": 11
+    },
+    {
+     "round": 15,
+     "seed": 20261228015,
+     "mutants": 3000,
+     "departures": 1430,
+     "shrunk": 259,
+     "new": 7
+    },
+    {
+     "round": 16,
+     "seed": 20261228016,
+     "mutants": 3000,
+     "departures": 1359,
+     "shrunk": 220,
+     "new": 4
+    },
+    {
+     "round": 17,
+     "seed": 20261228017,
+     "mutants": 3000,
+     "departures": 1371,
+     "shrunk": 248,
+     "new": 1
+    },
+    {
+     "round": 18,
+     "seed": 20261228018,
+     "mutants": 3000,
+     "departures": 1408,
+     "shrunk": 229,
+     "new": 3
+    },
+    {
+     "round": 19,
+     "seed": 20261228019,
+     "mutants": 3000,
+     "departures": 1335,
+     "shrunk": 265,
+     "new": 7
+    }
+   ]
+  },
+  {
+   "seed": 20261229,
+   "rounds": [
+    {
+     "round": 0,
+     "seed": 20261229000,
+     "mutants": 3000,
+     "departures": 1331,
+     "shrunk": 245,
+     "new_clusters": 28
+    },
+    {
+     "round": 1,
+     "seed": 20261229001,
+     "mutants": 3000,
+     "departures": 1365,
+     "shrunk": 262,
+     "new_clusters": 24
+    },
+    {
+     "round": 2,
+     "seed": 20261229002,
+     "mutants": 3000,
+     "departures": 1294,
+     "shrunk": 255,
+     "new_clusters": 12
+    },
+    {
+     "round": 3,
+     "seed": 20261229003,
+     "mutants": 3000,
+     "departures": 1189,
+     "shrunk": 223,
+     "new_clusters": 4
+    },
+    {
+     "round": 4,
+     "seed": 20261229004,
+     "mutants": 3000,
+     "departures": 1409,
+     "shrunk": 244,
+     "new_clusters": 8
+    },
+    {
+     "round": 5,
+     "seed": 20261229005,
+     "mutants": 3000,
+     "departures": 1343,
+     "shrunk": 257,
+     "new_clusters": 12
+    },
+    {
+     "round": 6,
+     "seed": 20261229006,
+     "mutants": 3000,
+     "departures": 1330,
+     "shrunk": 256,
+     "new_clusters": 9
+    }
+   ]
+  }
+ ],
+ "snapshots": {
+  "reticulum_mobile_emergency_management": "7aeaf443",
+  "wadamesh": "e57e55f6",
+  "MeshCoreOne": "8e8f3167",
+  "meshcore-companion": "2a19202c",
+  "SV8TTL-LoRa-Dash": "a103e65b",
+  "mesh-client": "b6a3cdab",
+  "meshcore-tak-bridge": "8a760312",
+  "meshcore-kotlin": "c33f875c",
+  "mecp-dart": "bc61b371",
+  "mecp reference": "v1.6.1 8aebc50",
+  "mecp main for labelling": "a3cd0de",
+  "r3akt": "4789a60"
+ },
+ "decoder_fields": {
+  "reference": [
+   "valid",
+   "severity",
+   "codes",
+   "appDesignator",
+   "pax",
+   "gps",
+   "timestamp",
+   "language",
+   "callsign",
+   "reference",
+   "duration"
+  ],
+  "r3akt": [
+   "valid",
+   "severity",
+   "codes",
+   "appDesignator",
+   "pax",
+   "gps",
+   "timestamp",
+   "language",
+   "callsign",
+   "reference",
+   "duration"
+  ],
+  "mecp-dart": [
+   "valid",
+   "severity",
+   "codes",
+   "appDesignator",
+   "pax",
+   "gps",
+   "timestamp",
+   "language",
+   "callsign",
+   "reference",
+   "duration"
+  ],
+  "mesh-client": [
+   "valid",
+   "severity",
+   "codes",
+   "pax",
+   "gps",
+   "timestamp",
+   "language",
+   "callsign",
+   "reference",
+   "duration"
+  ],
+  "meshcore-tak-bridge": [
+   "valid",
+   "severity",
+   "codes",
+   "pax",
+   "gps",
+   "timestamp",
+   "language",
+   "callsign",
+   "reference",
+   "duration"
+  ],
+  "wadamesh": [
+   "valid",
+   "severity",
+   "codes",
+   "pax",
+   "gps",
+   "timestamp"
+  ],
+  "meshcore-one": [
+   "valid",
+   "severity",
+   "codes",
+   "pax",
+   "timestamp",
+   "duration"
+  ],
+  "meshcore-companion": [
+   "valid",
+   "severity",
+   "codes",
+   "pax",
+   "gps",
+   "timestamp",
+   "language",
+   "callsign",
+   "reference",
+   "duration"
+  ],
+  "lora-dash": [
+   "valid",
+   "severity",
+   "codes",
+   "pax",
+   "gps",
+   "timestamp",
+   "language",
+   "callsign",
+   "reference",
+   "duration"
+  ]
+ },
+ "clusters": [
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  9",
+   "variants": [
+    "MECP/0/A00 A00  0"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05 R03  x 45.5 min 　",
+    "parent": 149,
+    "chain": [
+     "duration",
+     "trailing"
+    ],
+    "seed": 20261229000,
+    "index": 2726
+   },
+   "round": 0,
+   "covered_by": "MECP/2/L01 R03  45",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  .",
+   "variants": [
+    "MECP/0/A00 A00  ."
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03  -1.00090, +0.0 45 @000",
+    "parent": 163,
+    "chain": [
+     "gps",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2499
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_",
+   "variants": [
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00　"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05 x  @zh_CN 179.5000 −1.00500599009900990,",
+    "parent": 151,
+    "chain": [
+     "gps",
+     "order"
+    ],
+    "seed": 20261229000,
+    "index": 1411
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01 T05 x",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_9",
+   "variants": [
+    "MECP/0/A00 A00\t0"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05 \t\t  x",
+    "parent": 149,
+    "chain": [
+     "separator",
+     "order"
+    ],
+    "seed": 20261229000,
+    "index": 2768
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01 T05\tx",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 _a9",
+   "variants": [
+    "MECP/0/A00  A00"
+   ],
+   "origin": {
+    "input": "MECP/1/M01  T05 x @9900Z",
+    "parent": 152,
+    "chain": [
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 1690
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01  T05 x",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 _9",
+   "variants": [
+    "MECP/0/R03  1",
+    "MECP/0/R03 　1"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 　45: on the way€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
+    "parent": 60,
+    "chain": [
+     "length",
+     "length"
+    ],
+    "seed": 20261229000,
+    "index": 620
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9_9",
+   "variants": [
+    "MECP/0/A00 R03\t1",
+    "MECP/0/A00 R03 1",
+    "MECP/0/A00 R03 1",
+    "MECP/0/A00 R03　1",
+    "MECP/0/R03 A00 1",
+    "MECP/0/R03 A00 1"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03 　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　 45",
+    "parent": 163,
+    "chain": [
+     "length"
+    ],
+    "seed": 20261229000,
+    "index": 123
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9  9",
+   "variants": [
+    "MECP/0/A00 R03  1",
+    "MECP/0/R03 A00  1"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03  45 45 0.5 ,179.00900",
+    "parent": 163,
+    "chain": [
+     "order",
+     "gps"
+    ],
+    "seed": 20261229000,
+    "index": 1530
+   },
+   "round": 0,
+   "covered_by": "MECP/2/L01 R03  45",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "valid",
+   "kind": "rejects",
+   "shape": "a/9/a9 ",
+   "variants": [
+    "MECP/0/A00 "
+   ],
+   "origin": {
+    "input": "MECP/1/S01 R03 @14:30,4pax 1000000000000 h\t",
+    "parent": 47,
+    "chain": [
+     "duration",
+     "trailing"
+    ],
+    "seed": 20261229000,
+    "index": 105
+   },
+   "round": 0,
+   "covered_by": "MECP/0/B01 help",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "valid",
+   "kind": "rejects",
+   "shape": "a/9/a9_",
+   "variants": [
+    "MECP/0/A00\t"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 48h﻿\t",
+    "parent": 96,
+    "chain": [
+     "order",
+     "trailing"
+    ],
+    "seed": 20261229000,
+    "index": 728
+   },
+   "round": 0,
+   "covered_by": "MECP/0/M01\tM07",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "mecp-dart",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9",
+   "variants": [
+    "MECP/0/R03 3000000000",
+    "MECP/0/R03 10000000000"
+   ],
+   "origin": {
+    "input": "MECP/3/R03 L06 @2460 @1400 @1530 010000000000000000000000min",
+    "parent": 0,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 2885
+   },
+   "round": 0,
+   "covered_by": "MECP/2/R03 99999999999999999999999min",
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "mecp-dart",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9a",
+   "variants": [
+    "MECP/0/R03 10000000d",
+    "MECP/0/R03 40000000h",
+    "MECP/0/R03 100000000h"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 r03 M01 @02359  T05 x eta 10000000000000000000000Min 59 h",
+    "parent": 152,
+    "chain": [
+     "duration",
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2813
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "mecp-dart",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 9a",
+   "variants": [
+    "MECP/0/A00 R03 10000000d",
+    "MECP/0/A00 R03 100000000H",
+    "MECP/0/A00 R03 100000000h"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 R03 @14:30,4pax 1000000000000 h\t",
+    "parent": 47,
+    "chain": [
+     "duration",
+     "trailing"
+    ],
+    "seed": 20261229000,
+    "index": 105
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "callsign",
+   "kind": "invents",
+   "shape": "a/9/a9 ~/",
+   "variants": [
+    "MECP/0/A00 ~/"
+   ],
+   "origin": {
+    "input": "MECP/3/R03 L20 ~A//B 99h30",
+    "parent": 86,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 943
+   },
+   "round": 0,
+   "covered_by": "MECP/3/L20 ~A//B",
+   "cause": "H callsign slash segments"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "callsign",
+   "kind": "invents",
+   "shape": "a/9/a9 9 ~/",
+   "variants": [
+    "MECP/0/A00 0 ~/"
+   ],
+   "origin": {
+    "input": "MECP/3/L20 @9960 ~/OK1ABC",
+    "parent": 84,
+    "chain": [
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 1485
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "H callsign slash segments"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  9",
+   "variants": [
+    "MECP/0/A00 A00  0"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03  1h75\"45",
+    "parent": 163,
+    "chain": [
+     "duration",
+     "separator"
+    ],
+    "seed": 20261229000,
+    "index": 2169
+   },
+   "round": 0,
+   "covered_by": "MECP/2/L01 R03  45",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_",
+   "variants": [
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00　"
+   ],
+   "origin": {
+    "input": "MECP/1/T05 T05　R03 1hour damaged\r\n",
+    "parent": 135,
+    "chain": [
+     "duration",
+     "separator"
+    ],
+    "seed": 20261229000,
+    "index": 2746
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01 T05 x",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 _a9",
+   "variants": [
+    "MECP/0/A00  A00"
+   ],
+   "origin": {
+    "input": "MECP/1/M01  T05 x @9900Z",
+    "parent": 152,
+    "chain": [
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 1690
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01  T05 x",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_9",
+   "variants": [
+    "MECP/0/A00 A00\t0"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05\tx﻿\r\n",
+    "parent": 150,
+    "chain": [
+     "trailing",
+     "trailing"
+    ],
+    "seed": 20261229000,
+    "index": 1402
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01 T05\tx",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 @9:9:9a 9a",
+   "variants": [
+    "MECP/0/R03 @0:00:05min 1min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 @6:12:45min eta 10000000000000000000000MIN 45min",
+    "parent": 46,
+    "chain": [
+     "duration",
+     "order"
+    ],
+    "seed": 20261229000,
+    "index": 417
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 @9,9a 9a",
+   "variants": [
+    "MECP/0/R03 @000,1min 1h",
+    "MECP/0/R03 @000,1min 2min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 @1430,45min @0299Z 2h",
+    "parent": 45,
+    "chain": [
+     "order",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2779
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 9:9a",
+   "variants": [
+    "MECP/0/R03 1:001pAx"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 14:304pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax",
+    "parent": 56,
+    "chain": [
+     "length"
+    ],
+    "seed": 20261229000,
+    "index": 1025
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9,9a",
+   "variants": [
+    "MECP/0/U00 R03 a0,1min"
+   ],
+   "origin": {
+    "input": "MECP/2/U00 R03 pppaapppappppaaapappappaappappapp @1430,45min　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+    "parent": 45,
+    "chain": [
+     "length",
+     "user-code"
+    ],
+    "seed": 20261229000,
+    "index": 2249
+   },
+   "round": 0,
+   "covered_by": "MECP/2/R03 U04 rem2,45min",
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 _9",
+   "variants": [
+    "MECP/0/R03  1",
+    "MECP/0/R03 　1"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 　45: on the way€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
+    "parent": 60,
+    "chain": [
+     "length",
+     "length"
+    ],
+    "seed": 20261229000,
+    "index": 620
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 @9,9a",
+   "variants": [
+    "MECP/0/R03 @000,1min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 @1430,45min need",
+    "parent": 45,
+    "chain": [
+     "order"
+    ],
+    "seed": 20261229000,
+    "index": 831
+   },
+   "round": 0,
+   "covered_by": "MECP/2/R03 @es-419,45min",
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9  9",
+   "variants": [
+    "MECP/0/A00 R03  1",
+    "MECP/0/R03 A00  1"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03  45 45 0.5 ,179.00900",
+    "parent": 163,
+    "chain": [
+     "order",
+     "gps"
+    ],
+    "seed": 20261229000,
+    "index": 1530
+   },
+   "round": 0,
+   "covered_by": "MECP/2/L01 R03  45",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 @9:9:9a #",
+   "variants": [
+    "MECP/0/R03 @0:00:01min #"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 @6:12:45min #_hut",
+    "parent": 46,
+    "chain": [
+     "order",
+     "order"
+    ],
+    "seed": 20261229000,
+    "index": 2418
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 9 @9:9:9a",
+   "variants": [
+    "MECP/0/R03 0 @0:00:01min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé@@0060 @6:12:45min",
+    "parent": 46,
+    "chain": [
+     "timestamp",
+     "length"
+    ],
+    "seed": 20261229000,
+    "index": 2949
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 @9,9a",
+   "variants": [
+    "MECP/0/A00 R03 @000,1min"
+   ],
+   "origin": {
+    "input": "MECP/2/U99 R03 @1430,45min",
+    "parent": 45,
+    "chain": [
+     "user-code",
+     "separator"
+    ],
+    "seed": 20261229000,
+    "index": 107
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "differs",
+   "shape": "a/9/a9 9.9a 9a 9",
+   "variants": [
+    "MECP/0/A00 0.01pAx 4pAx 0"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 2.05pax eta 120hr4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pa",
+    "parent": 64,
+    "chain": [
+     "duration",
+     "length"
+    ],
+    "seed": 20261229000,
+    "index": 927
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "invents",
+   "shape": "a/9/a9 9.9a",
+   "variants": [
+    "MECP/0/A00 0.01PAX",
+    "MECP/0/A00 0.01pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 0-MIN @25.60 8.05417 pax",
+    "parent": 66,
+    "chain": [
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2343
+   },
+   "round": 0,
+   "covered_by": "MECP/1/S01 8.05417 pax",
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "invents",
+   "shape": "a/9/a9 9:9a",
+   "variants": [
+    "MECP/0/A00 0:01pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 r03 @29600 14:05 pax ETA10000000000000000000000Min",
+    "parent": 65,
+    "chain": [
+     "timestamp",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 652
+   },
+   "round": 0,
+   "covered_by": "MECP/1/S01 14:05 pax",
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 @9,9a",
+   "variants": [
+    "MECP/0/A00 @000,1pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 R03 1:05h 23:05h @14:30,4pax",
+    "parent": 47,
+    "chain": [
+     "duration",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 653
+   },
+   "round": 0,
+   "covered_by": "MECP/1/S01 @1430,4pax",
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 9.9,9.9,9a",
+   "variants": [
+    "MECP/0/A00 0.0,0.0,1pAx"
+   ],
+   "origin": {
+    "input": "MECP/0/M01 45-m 47.3769,8.5417,4pax",
+    "parent": 49,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 1102
+   },
+   "round": 0,
+   "covered_by": "MECP/0/M01 47.3769,8.5417,4pax",
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 @9:9:9a",
+   "variants": [
+    "MECP/0/A00 @0:00:10pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/U99 S01 c//a/c:/c::bac:/ac:accc/b/aa:ca 89.050090050,181.90009059909990555909 1:30h @6:12:12pax",
+    "parent": 44,
+    "chain": [
+     "gps",
+     "user-code",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 2194
+   },
+   "round": 0,
+   "covered_by": "MECP/1/S01 @6:12:12pax",
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 @9:9:9a 9",
+   "variants": [
+    "MECP/0/A00 @0:00:10pAx 0"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 pax -0.0;1.50000909500909900 @6:12:12pax 4 45min",
+    "parent": 106,
+    "chain": [
+     "gps",
+     "order"
+    ],
+    "seed": 20261229000,
+    "index": 2128
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 ~9:9a",
+   "variants": [
+    "MECP/0/A00 ~0:10pAx"
+   ],
+   "origin": {
+    "input": "MECP/3/L20 ~12:30pax -0.95095, 179.05009",
+    "parent": 48,
+    "chain": [
+     "gps"
+    ],
+    "seed": 20261229000,
+    "index": 2796
+   },
+   "round": 0,
+   "covered_by": "MECP/3/L20 ~12:30pax",
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 #9:9a 9",
+   "variants": [
+    "MECP/0/A00 #0:10pAx 0"
+   ],
+   "origin": {
+    "input": "MECP/2/C08 #base-camp, @6:12:12pax @29:00",
+    "parent": 8,
+    "chain": [
+     "order",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2783
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 9 @9:9:9a",
+   "variants": [
+    "MECP/0/A00 0 @0:00:10pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 S01 x x x x x x x x x x x x x x x x x x x x x x x x x ETA 60H x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x @29600 @6:12:12pax",
+    "parent": 44,
+    "chain": [
+     "timestamp",
+     "length",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 1915
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "reference",
+   "kind": "differs",
+   "shape": "a/9/a9 #9--9",
+   "variants": [
+    "MECP/0/A00 #0--0"
+   ],
+   "origin": {
+    "input": "MECP/2/C08 @00044 #day--2",
+    "parent": 12,
+    "chain": [
+     "order",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2522
+   },
+   "round": 0,
+   "covered_by": "MECP/2/C08 #day--2",
+   "cause": "G reference separators"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "reference",
+   "kind": "differs",
+   "shape": "a/9/a9 #_ #9",
+   "variants": [
+    "MECP/0/A00 #_ #0"
+   ],
+   "origin": {
+    "input": "MECP/2/C08 #hut_ #hut、ok @25:59",
+    "parent": 14,
+    "chain": [
+     "timestamp",
+     "order"
+    ],
+    "seed": 20261229000,
+    "index": 1244
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "G reference separators"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "reference",
+   "kind": "invents",
+   "shape": "a/9/a9 #_",
+   "variants": [
+    "MECP/0/A00 #_"
+   ],
+   "origin": {
+    "input": "MECP/2/C08 r03 ETA59 #hut_",
+    "parent": 14,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 1291
+   },
+   "round": 0,
+   "covered_by": "MECP/2/C08 #_hut",
+   "cause": "G reference separators"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "reference",
+   "kind": "invents",
+   "shape": "a/9/a9 9 #_",
+   "variants": [
+    "MECP/0/A00 0 #_"
+   ],
+   "origin": {
+    "input": "MECP/2/C08 R03 1440,5min #_hut",
+    "parent": 13,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 2816
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "G reference separators"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "valid",
+   "kind": "rejects",
+   "shape": "a/9/a9 ",
+   "variants": [
+    "MECP/0/A00 "
+   ],
+   "origin": {
+    "input": "MECP/0/U04 U04 z b help 99:05h ",
+    "parent": 154,
+    "chain": [
+     "duration",
+     "user-code",
+     "user-code"
+    ],
+    "seed": 20261229000,
+    "index": 1476
+   },
+   "round": 0,
+   "covered_by": "MECP/1/T05 help ",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "valid",
+   "kind": "rejects",
+   "shape": "a/9/a9_",
+   "variants": [
+    "MECP/0/A00\t"
+   ],
+   "origin": {
+    "input": "MECP/3/L06\t\t95.0,200.0 47.3,8.5éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+    "parent": 68,
+    "chain": [
+     "length",
+     "separator"
+    ],
+    "seed": 20261229000,
+    "index": 2975
+   },
+   "round": 0,
+   "covered_by": "MECP/1/T05 damaged\t",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  9",
+   "variants": [
+    "MECP/0/A00 A00  0"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 C08                                                                                                                                          60,5days                                  #hut　ok ETA30day",
+    "parent": 15,
+    "chain": [
+     "duration",
+     "length",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 2987
+   },
+   "round": 0,
+   "covered_by": "MECP/2/L01 R03  45",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_",
+   "variants": [
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00 ",
+    "MECP/0/A00 A00　"
+   ],
+   "origin": {
+    "input": "MECP/1/T05 T05　R03 1hour damaged\r\n",
+    "parent": 135,
+    "chain": [
+     "duration",
+     "separator"
+    ],
+    "seed": 20261229000,
+    "index": 2746
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01 T05 x",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  .",
+   "variants": [
+    "MECP/0/A00 A00  ."
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03  -1.00090, +0.0 45 @000",
+    "parent": 163,
+    "chain": [
+     "gps",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2499
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_9",
+   "variants": [
+    "MECP/0/A00 A00\t0"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05 \t\t  x",
+    "parent": 149,
+    "chain": [
+     "separator",
+     "order"
+    ],
+    "seed": 20261229000,
+    "index": 2768
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01 T05\tx",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 _a9",
+   "variants": [
+    "MECP/0/A00  A00"
+   ],
+   "origin": {
+    "input": "MECP/1/M01  T05 x @9900Z",
+    "parent": 152,
+    "chain": [
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 1690
+   },
+   "round": 0,
+   "covered_by": "MECP/1/M01  T05 x",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9",
+   "variants": [
+    "MECP/0/R03 10000000000000001"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 r03 M01 @02359  T05 x eta 10000000000000000000000Min 59 h",
+    "parent": 152,
+    "chain": [
+     "duration",
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2813
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 9",
+   "variants": [
+    "MECP/0/R03 10000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/3/R03 L06 @2460 @1400 @1530 010000000000000000000000min",
+    "parent": 0,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 2885
+   },
+   "round": 0,
+   "covered_by": "MECP/2/R03 99999999999999999999999min",
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 9a",
+   "variants": [
+    "MECP/0/R03 10000000000000000D",
+    "MECP/0/R03 10000000000000000d"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 r03 S01 @14:30 ETA  10000000000000000000000MIN pax 99999,5d",
+    "parent": 37,
+    "chain": [
+     "duration",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 366
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9_9",
+   "variants": [
+    "MECP/0/A00 R03\t1",
+    "MECP/0/A00 R03 1",
+    "MECP/0/A00 R03 1",
+    "MECP/0/A00 R03　1",
+    "MECP/0/R03 A00 1",
+    "MECP/0/R03 A00 1"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03 　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　 45",
+    "parent": 163,
+    "chain": [
+     "length"
+    ],
+    "seed": 20261229000,
+    "index": 123
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 _9",
+   "variants": [
+    "MECP/0/R03  1",
+    "MECP/0/R03 　1"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 　45: on the way€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
+    "parent": 60,
+    "chain": [
+     "length",
+     "length"
+    ],
+    "seed": 20261229000,
+    "index": 620
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9  9",
+   "variants": [
+    "MECP/0/A00 R03  1",
+    "MECP/0/R03 A00  1"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03  45 45 0.5 ,179.00900",
+    "parent": 163,
+    "chain": [
+     "order",
+     "gps"
+    ],
+    "seed": 20261229000,
+    "index": 1530
+   },
+   "round": 0,
+   "covered_by": "MECP/2/L01 R03  45",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "valid",
+   "kind": "rejects",
+   "shape": "a/9/a9 ",
+   "variants": [
+    "MECP/0/A00 "
+   ],
+   "origin": {
+    "input": "MECP/1/T05 R03 damaged 120 h 91.599905000, +181.009090 60h ",
+    "parent": 159,
+    "chain": [
+     "duration",
+     "duration",
+     "gps"
+    ],
+    "seed": 20261229000,
+    "index": 2498
+   },
+   "round": 0,
+   "covered_by": "MECP/1/T05 help ",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "valid",
+   "kind": "rejects",
+   "shape": "a/9/a9_",
+   "variants": [
+    "MECP/0/A00\t"
+   ],
+   "origin": {
+    "input": "MECP/1/M01\tT05\tx",
+    "parent": 150,
+    "chain": [
+     "separator"
+    ],
+    "seed": 20261229000,
+    "index": 2679
+   },
+   "round": 0,
+   "covered_by": "MECP/1/T05 damaged\t",
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9a 9a",
+   "variants": [
+    "MECP/0/R03 100000000H 1h",
+    "MECP/0/R03 10000000D 1min",
+    "MECP/0/R03 10000000000MIN 1h",
+    "MECP/0/R03 10000000000Min 1h",
+    "MECP/0/R03 9000000000min 1min",
+    "MECP/0/R03 10000000000min 1min"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 r03 M01 @02359  T05 x eta 10000000000000000000000Min 59 h",
+    "parent": 152,
+    "chain": [
+     "duration",
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229000,
+    "index": 2813
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 9a",
+   "variants": [
+    "MECP/0/R03 10000000d",
+    "MECP/0/R03 40000000h",
+    "MECP/0/R03 100000000h"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 r03 S01 @14:30 ETA  10000000000000000000000MIN pax 99999,5d",
+    "parent": 37,
+    "chain": [
+     "duration",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 366
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 9",
+   "variants": [
+    "MECP/0/R03 3000000000",
+    "MECP/0/R03 10000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 10000000000000000000000h 45 4pax",
+    "parent": 107,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 2257
+   },
+   "round": 0,
+   "covered_by": "MECP/2/R03 99999999999999999999999min",
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 9a",
+   "variants": [
+    "MECP/0/A00 R03 10000000d",
+    "MECP/0/A00 R03 100000000H",
+    "MECP/0/A00 R03 100000000h"
+   ],
+   "origin": {
+    "input": "MECP/0/M01 R03  2pax 48.652,20.1305 trapped ETA10000000000000000000000h",
+    "parent": 40,
+    "chain": [
+     "separator",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 2864
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "r3akt",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9",
+   "variants": [
+    "MECP/0/R03 10000000000000001",
+    "MECP/0/R03 40000000000000000000",
+    "MECP/0/R03 100000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 r03 S01 @14:30 ETA  10000000000000000000000MIN pax 99999,5d",
+    "parent": 37,
+    "chain": [
+     "duration",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 366
+   },
+   "round": 0,
+   "covered_by": "MECP/2/R03 99999999999999999999999min",
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "r3akt",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 9",
+   "variants": [
+    "MECP/0/A00 R03 10000000000000001",
+    "MECP/0/A00 R03 30000000000000000000",
+    "MECP/0/A00 R03 100000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/0/M01 R03  2pax 48.652,20.1305 trapped ETA10000000000000000000000h",
+    "parent": 40,
+    "chain": [
+     "separator",
+     "duration"
+    ],
+    "seed": 20261229000,
+    "index": 2864
+   },
+   "round": 0,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "invents",
+   "shape": "a/9/a9 a9 a 9a",
+   "variants": [
+    "MECP/0/R03 U00 eta 1h",
+    "MECP/0/R03 U00 eta 1Min"
+   ],
+   "origin": {
+    "input": "MECP/0/R03 U02 eta 090Min 1day 4\n",
+    "parent": 148,
+    "chain": [
+     "duration",
+     "duration",
+     "trailing"
+    ],
+    "seed": 20261229001,
+    "index": 1626
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "A searches masked text (designator overlap)"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "invents",
+   "shape": "a/9/a9 a9 a 9a 9",
+   "variants": [
+    "MECP/0/U00 R03 eta 1d 0"
+   ],
+   "origin": {
+    "input": "MECP/2/U00 R03 eta 15d CACAC019BA190CA1BCA90AABC9110000AA1ACCB9 U100 üüüüüüüüüüüüéééüüüüééüéééüüüüüüééüüééüüü 1.25d",
+    "parent": 121,
+    "chain": [
+     "user-code",
+     "user-code",
+     "duration"
+    ],
+    "seed": 20261229001,
+    "index": 2253
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "A searches masked text (designator overlap)"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9  9",
+   "variants": [
+    "MECP/0/A00 A00 R03  1"
+   ],
+   "origin": {
+    "input": "MECP/0/M01 B01 R03  need @2460 99h 30min help",
+    "parent": 156,
+    "chain": [
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229001,
+    "index": 1312
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "mecp-dart",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_9",
+   "variants": [
+    "MECP/0/A00 R03\t10000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/T05 R03 \t\tmeet@1430 010000000000000000000000MIN",
+    "parent": 6,
+    "chain": [
+     "separator",
+     "duration",
+     "order"
+    ],
+    "seed": 20261229001,
+    "index": 2628
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "mecp-dart",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9",
+   "variants": [
+    "MECP/0/R03 ETA10000000000",
+    "MECP/0/R03 etA10000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 eta 1000000000000 14:30\n",
+    "parent": 56,
+    "chain": [
+     "trailing",
+     "duration"
+    ],
+    "seed": 20261229001,
+    "index": 46
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "mecp-dart",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 9",
+   "variants": [
+    "MECP/0/A00 R03 10000000000",
+    "MECP/0/R03 A00 10000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/U01 U01 R03 ééüéüéééüüüéüéüéüüüüéééééüüüéüü a- ETA10000000000000000000000Min @14:30min",
+    "parent": 54,
+    "chain": [
+     "user-code",
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229001,
+    "index": 940
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "callsign",
+   "kind": "invents",
+   "shape": "a/9/a9 ~/ +",
+   "variants": [
+    "MECP/0/A00 ~/ +"
+   ],
+   "origin": {
+    "input": "MECP/3/L20 ~OK1ABC/ +0.000090099009, 181.0009 #base-camp,",
+    "parent": 85,
+    "chain": [
+     "gps",
+     "order"
+    ],
+    "seed": 20261229001,
+    "index": 1643
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "H callsign slash segments"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 @9:9:9a 9a 9",
+   "variants": [
+    "MECP/0/R03 @0:00:01min 1h 0"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 @6:12:45min 24h 59min",
+    "parent": 46,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229001,
+    "index": 2801
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9  9",
+   "variants": [
+    "MECP/0/A00 A00 R03  1"
+   ],
+   "origin": {
+    "input": "MECP/0/M01 B01 R03  need @2460 99h 30min help",
+    "parent": 156,
+    "chain": [
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229001,
+    "index": 1312
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 @9:9:9a",
+   "variants": [
+    "MECP/0/R03 @0:00:01min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 @6:12:45min",
+    "parent": 46,
+    "chain": [
+     "order"
+    ],
+    "seed": 20261229001,
+    "index": 1231
+   },
+   "round": 1,
+   "covered_by": "MECP/2/R03 @6:12:45min",
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9_9",
+   "variants": [
+    "MECP/0/A00 R03\t1",
+    "MECP/0/A00 R03 1",
+    "MECP/0/A00 R03 1",
+    "MECP/0/A00 R03　1",
+    "MECP/0/R03 A00 1",
+    "MECP/0/R03 A00 1"
+   ],
+   "origin": {
+    "input": "MECP/2/T05 R03 \t\tmeet@1430 010000000000000000000000MIN",
+    "parent": 6,
+    "chain": [
+     "separator",
+     "duration",
+     "order"
+    ],
+    "seed": 20261229001,
+    "index": 2628
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "differs",
+   "shape": "a/9/a9 @9,9a 9a 9",
+   "variants": [
+    "MECP/0/A00 @000,1pAx 5pAx 0"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 @1430,4pax 4﻿pax 5pax 2pax",
+    "parent": 34,
+    "chain": [
+     "order",
+     "order"
+    ],
+    "seed": 20261229001,
+    "index": 2423
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 - @9:9:9a",
+   "variants": [
+    "MECP/0/A00 - @0:00:10pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 -1.0050000，-181. @6:12:12pax @2399 ﻿",
+    "parent": 44,
+    "chain": [
+     "trailing",
+     "timestamp",
+     "gps"
+    ],
+    "seed": 20261229001,
+    "index": 381
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9,9a",
+   "variants": [
+    "MECP/0/U00 A00 a0,1pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/U99 S01 r03 ap ETA @02460 0min @1430,4pax",
+    "parent": 43,
+    "chain": [
+     "user-code",
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229001,
+    "index": 124
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9 9a",
+   "variants": [
+    "MECP/0/R03 1 10000000000000000000MIN",
+    "MECP/0/R03 1 10000000000000000000min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 14 10000000000000000000000MIN @9907",
+    "parent": 58,
+    "chain": [
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229001,
+    "index": 228
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9a 9a",
+   "variants": [
+    "MECP/0/R03 10000000000000000000min 1min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 ETA  10000000000000000000000 min 45min",
+    "parent": 94,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229001,
+    "index": 1233
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 9a",
+   "variants": [
+    "MECP/0/R03 ETA1 10000000000000000d"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 ETA 4 ETA  @00050 10000000000000000000000d pax",
+    "parent": 104,
+    "chain": [
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229001,
+    "index": 2496
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9  9",
+   "variants": [
+    "MECP/0/A00 A00 R03  1"
+   ],
+   "origin": {
+    "input": "MECP/0/M01 B01 R03  need @2460 99h 30min help",
+    "parent": 156,
+    "chain": [
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229001,
+    "index": 1312
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 9",
+   "variants": [
+    "MECP/0/A00 R03 10000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/U01 U01 R03 ééüéüéééüüüéüéüéüüüüéééééüüüéüü a- ETA10000000000000000000000Min @14:30min",
+    "parent": 54,
+    "chain": [
+     "user-code",
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229001,
+    "index": 940
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 9a",
+   "variants": [
+    "MECP/0/R03 ETA1 10000000d"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 ETA 4 ETA  @00050 10000000000000000000000d pax",
+    "parent": 104,
+    "chain": [
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229001,
+    "index": 2496
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9 9a",
+   "variants": [
+    "MECP/0/R03 1 10000000d",
+    "MECP/0/R03 1 10000000000MIN",
+    "MECP/0/R03 1 10000000000min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 14 10000000000000000000000MIN @9907",
+    "parent": 58,
+    "chain": [
+     "duration",
+     "timestamp"
+    ],
+    "seed": 20261229001,
+    "index": 228
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 9",
+   "variants": [
+    "MECP/0/A00 R03 10000000000",
+    "MECP/0/R03 A00 10000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/U04 R03 eta 45 1000000000000 min",
+    "parent": 67,
+    "chain": [
+     "duration"
+    ],
+    "seed": 20261229001,
+    "index": 1009
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9_9",
+   "variants": [
+    "MECP/0/A00 R03\t10000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/T05 R03 \t\tmeet@1430 010000000000000000000000MIN",
+    "parent": 6,
+    "chain": [
+     "separator",
+     "duration",
+     "order"
+    ],
+    "seed": 20261229001,
+    "index": 2628
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9",
+   "variants": [
+    "MECP/0/R03 ETA10000000000",
+    "MECP/0/R03 etA10000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 eta 1000000000000 14:30\n",
+    "parent": 56,
+    "chain": [
+     "trailing",
+     "duration"
+    ],
+    "seed": 20261229001,
+    "index": 46
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "r3akt",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 a9 a9",
+   "variants": [
+    "MECP/0/A00 A00 R03 ETA100000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/U01 U01 R03 ééüéüéééüüüéüéüéüüüüéééééüüüéüü a- ETA10000000000000000000000Min @14:30min",
+    "parent": 54,
+    "chain": [
+     "user-code",
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229001,
+    "index": 940
+   },
+   "round": 1,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  +",
+   "variants": [
+    "MECP/0/A00 A00  +"
+   ],
+   "origin": {
+    "input": "MECP/0/M01 B01  help +91.5,+73.95509900 need",
+    "parent": 156,
+    "chain": [
+     "gps",
+     "order"
+    ],
+    "seed": 20261229002,
+    "index": 2762
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 😀😀 9.9,9.9 9a",
+   "variants": [
+    "MECP/0/R03 😀😀 0.0,0.0 1H"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 S01 4pax\u000bwater😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 1.09590900099990090090, 152.909059009000 ETA5H",
+    "parent": 28,
+    "chain": [
+     "length",
+     "gps",
+     "duration"
+    ],
+    "seed": 20261229002,
+    "index": 2641
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "B UTF-16 vs code-point index"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 😀😀 @9 9a",
+   "variants": [
+    "MECP/0/A00 😀😀 @000 1pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀10.9, 145.9050 @6:12:12pax 1440,5H",
+    "parent": 44,
+    "chain": [
+     "gps",
+     "duration",
+     "length"
+    ],
+    "seed": 20261229002,
+    "index": 1527
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "B UTF-16 vs code-point index"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "callsign",
+   "kind": "invents",
+   "shape": "a/9/a9 9_~/",
+   "variants": [
+    "MECP/0/A00 0\t~/"
+   ],
+   "origin": {
+    "input": "MECP/3/L20 U01 damaged\t ~/OK1ABC",
+    "parent": 84,
+    "chain": [
+     "user-code",
+     "order"
+    ],
+    "seed": 20261229002,
+    "index": 669
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "H callsign slash segments"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  ,",
+   "variants": [
+    "MECP/0/A00 A00  ,"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05  2,5hrs x −91.0009590,−180.90990959595050009",
+    "parent": 149,
+    "chain": [
+     "gps",
+     "duration"
+    ],
+    "seed": 20261229002,
+    "index": 757
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 @9:9:9a -",
+   "variants": [
+    "MECP/0/R03 @0:00:01min -"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 @6:12:45min -90.0999900，+0179.90990000009995009009",
+    "parent": 46,
+    "chain": [
+     "gps"
+    ],
+    "seed": 20261229002,
+    "index": 2633
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 @9:9:9a 9",
+   "variants": [
+    "MECP/0/R03 @0:00:01min 0"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 @160 　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　@6:12:45min 48.1,﻿2.3",
+    "parent": 46,
+    "chain": [
+     "order",
+     "length",
+     "timestamp"
+    ],
+    "seed": 20261229002,
+    "index": 1550
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "differs",
+   "shape": "a/9/a9 9:9a 9a",
+   "variants": [
+    "MECP/0/A00 0:01pAx 4pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 @6:12:12pax (4pax)",
+    "parent": 44,
+    "chain": [
+     "order"
+    ],
+    "seed": 20261229002,
+    "index": 360
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "invents",
+   "shape": "a/9/a9 9,9a",
+   "variants": [
+    "MECP/0/A00 0,01pAx"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 ETA 4 61.900099000,  143.00990509 pax",
+    "parent": 104,
+    "chain": [
+     "gps"
+    ],
+    "seed": 20261229002,
+    "index": 1974
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "reference",
+   "kind": "differs",
+   "shape": "a/9/a9 9_#9--9",
+   "variants": [
+    "MECP/0/A00 0\t#0--0"
+   ],
+   "origin": {
+    "input": "MECP/1/T05 damaged\t #day--2",
+    "parent": 158,
+    "chain": [
+     "order"
+    ],
+    "seed": 20261229002,
+    "index": 2683
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "G reference separators"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  +",
+   "variants": [
+    "MECP/0/A00 A00  +"
+   ],
+   "origin": {
+    "input": "MECP/0/M01 B01  help +91.5,+73.95509900 need",
+    "parent": 156,
+    "chain": [
+     "gps",
+     "order"
+    ],
+    "seed": 20261229002,
+    "index": 2762
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 9a 9",
+   "variants": [
+    "MECP/0/R03 10000000000000000d 0"
+   ],
+   "origin": {
+    "input": "MECP/1/R03 S01 @06:30 eta 10000000000000000000000d 3paxmore 1h75",
+    "parent": 22,
+    "chain": [
+     "duration",
+     "order",
+     "duration"
+    ],
+    "seed": 20261229002,
+    "index": 1447
+   },
+   "round": 2,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "invents",
+   "shape": "a/9/a9 a9 a9 a 9a",
+   "variants": [
+    "MECP/0/U00 A00 R03 eta 1h"
+   ],
+   "origin": {
+    "input": "MECP/1/U04 S01 R03 eta 30 h appppappppappapppapppapapapppppp 4pax\u000bwater",
+    "parent": 28,
+    "chain": [
+     "user-code",
+     "duration"
+    ],
+    "seed": 20261229003,
+    "index": 692
+   },
+   "round": 3,
+   "covered_by": null,
+   "cause": "A searches masked text (designator overlap)"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9.9,9.9,9a 9a",
+   "variants": [
+    "MECP/0/R03 0.0,0.0,1min 2MIN"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 1.0999,+1.990005909009 @1430,45min 24H5MIN",
+    "parent": 45,
+    "chain": [
+     "gps",
+     "duration"
+    ],
+    "seed": 20261229003,
+    "index": 184
+   },
+   "round": 3,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "misses",
+   "shape": "a/9/a9 a9:9a",
+   "variants": [
+    "MECP/0/U00 a0:10pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/U01 ybyazzyyabycyxczyzxzzyayzcaabycza @6:12:12pax",
+    "parent": 44,
+    "chain": [
+     "user-code"
+    ],
+    "seed": 20261229003,
+    "index": 855
+   },
+   "round": 3,
+   "covered_by": "MECP/2/U04 rem12:30pax",
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "reference",
+   "kind": "invents",
+   "shape": "a/9/a9 - #_",
+   "variants": [
+    "MECP/0/A00 - #_"
+   ],
+   "origin": {
+    "input": "MECP/2/C08 -0.9,  −1. #_hut　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+    "parent": 13,
+    "chain": [
+     "length",
+     "gps"
+    ],
+    "seed": 20261229003,
+    "index": 2991
+   },
+   "round": 3,
+   "covered_by": null,
+   "cause": "G reference separators"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  -",
+   "variants": [
+    "MECP/0/A00 A00  -"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05  x -1.009990099550, 129.9550099",
+    "parent": 149,
+    "chain": [
+     "gps"
+    ],
+    "seed": 20261229003,
+    "index": 2282
+   },
+   "round": 3,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  -",
+   "variants": [
+    "MECP/0/A00 A00  -"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03  45 -0.0,−000.9",
+    "parent": 163,
+    "chain": [
+     "gps"
+    ],
+    "seed": 20261229004,
+    "index": 1343
+   },
+   "round": 4,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 _a9 +",
+   "variants": [
+    "MECP/0/A00  A00 +"
+   ],
+   "origin": {
+    "input": "MECP/1/M01  T05 +01.009090909000,  113.0005090 x",
+    "parent": 152,
+    "chain": [
+     "gps"
+    ],
+    "seed": 20261229004,
+    "index": 2424
+   },
+   "round": 4,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  -",
+   "variants": [
+    "MECP/0/A00 A00  -"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 R03  45 -0.0,−000.9",
+    "parent": 163,
+    "chain": [
+     "gps"
+    ],
+    "seed": 20261229004,
+    "index": 1343
+   },
+   "round": 4,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 _a9 \u000b",
+   "variants": [
+    "MECP/0/A00  A00 \u000b"
+   ],
+   "origin": {
+    "input": "MECP/1/M01  T05 x\u000b\n",
+    "parent": 152,
+    "chain": [
+     "trailing"
+    ],
+    "seed": 20261229004,
+    "index": 2679
+   },
+   "round": 4,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 _a9 \u000b",
+   "variants": [
+    "MECP/0/A00  A00 \u000b"
+   ],
+   "origin": {
+    "input": "MECP/1/M01  T05 x\u000b\n",
+    "parent": 152,
+    "chain": [
+     "trailing"
+    ],
+    "seed": 20261229004,
+    "index": 2679
+   },
+   "round": 4,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9",
+   "variants": [
+    "MECP/0/A00 R03 ETA10000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/C08 R03 ETA 10000000000000000000000d (#tag) -90.090900990999，−01.00990990909900599",
+    "parent": 9,
+    "chain": [
+     "duration",
+     "gps"
+    ],
+    "seed": 20261229004,
+    "index": 380
+   },
+   "round": 4,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "r3akt",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9",
+   "variants": [
+    "MECP/0/R03 ETA100000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 99:05 4 ETA10000000000000000000000 min pax 45min",
+    "parent": 106,
+    "chain": [
+     "duration",
+     "duration"
+    ],
+    "seed": 20261229004,
+    "index": 2936
+   },
+   "round": 4,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "r3akt",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 a9",
+   "variants": [
+    "MECP/0/A00 R03 ETA100000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/C08 R03 ETA 10000000000000000000000d (#tag) -90.090900990999，−01.00990990909900599",
+    "parent": 9,
+    "chain": [
+     "duration",
+     "gps"
+    ],
+    "seed": 20261229004,
+    "index": 380
+   },
+   "round": 4,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  \u000b",
+   "variants": [
+    "MECP/0/A00 A00  \u000b"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05  x\u000b﻿",
+    "parent": 149,
+    "chain": [
+     "trailing"
+    ],
+    "seed": 20261229005,
+    "index": 2132
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9  a9",
+   "variants": [
+    "MECP/0/A00 A00 R03  ETA1"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 U01 R03  ETA 10000000000000000000000MIN 45",
+    "parent": 163,
+    "chain": [
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229005,
+    "index": 2963
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  \u000b",
+   "variants": [
+    "MECP/0/A00 A00  \u000b"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05  x\u000b﻿",
+    "parent": 149,
+    "chain": [
+     "trailing"
+    ],
+    "seed": 20261229005,
+    "index": 2132
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 @9,9a 9a",
+   "variants": [
+    "MECP/0/A00 R03 @000,4min 1MIN"
+   ],
+   "origin": {
+    "input": "MECP/2/U04 R03 B001091BAB1C1AA0B091BABACCC110C @1430,45min ETA  1000000000000MIN",
+    "parent": 45,
+    "chain": [
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229005,
+    "index": 1317
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9  a9",
+   "variants": [
+    "MECP/0/A00 A00 R03  ETA1"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 U01 R03  ETA 10000000000000000000000MIN 45",
+    "parent": 163,
+    "chain": [
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229005,
+    "index": 2963
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9:9a",
+   "variants": [
+    "MECP/0/R03 ETA1:001pAx"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 ETA 14:304pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4",
+    "parent": 57,
+    "chain": [
+     "length"
+    ],
+    "seed": 20261229005,
+    "index": 2023
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "differs",
+   "shape": "a/9/a9 ~9:9a 9a",
+   "variants": [
+    "MECP/0/A00 ~0:10pAx 1pAx"
+   ],
+   "origin": {
+    "input": "MECP/3/L20 ~12:30pax 1.05900;181.9 1.05pax",
+    "parent": 48,
+    "chain": [
+     "order",
+     "gps",
+     "order"
+    ],
+    "seed": 20261229005,
+    "index": 1446
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "differs",
+   "shape": "a/9/a9 9.9a 9a",
+   "variants": [
+    "MECP/0/A00 0.01pAx 4pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 2.05pax 47.3769,8.5417,4pax",
+    "parent": 64,
+    "chain": [
+     "order"
+    ],
+    "seed": 20261229005,
+    "index": 1817
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  \u000b",
+   "variants": [
+    "MECP/0/A00 A00  \u000b"
+   ],
+   "origin": {
+    "input": "MECP/1/M01 T05  x\u000b﻿",
+    "parent": 149,
+    "chain": [
+     "trailing"
+    ],
+    "seed": 20261229005,
+    "index": 2132
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 a9 a9  a9",
+   "variants": [
+    "MECP/0/A00 A00 R03  ETA1"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 U01 R03  ETA 10000000000000000000000MIN 45",
+    "parent": 163,
+    "chain": [
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229005,
+    "index": 2963
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-tak-bridge",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 9a 9a",
+   "variants": [
+    "MECP/0/A00 R03 100000000h 1min"
+   ],
+   "origin": {
+    "input": "MECP/3/U01 R03 L06 üéüééüüé eta 1000000000000h 45min",
+    "parent": 101,
+    "chain": [
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229005,
+    "index": 1646
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "r3akt",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 a9 a9 9",
+   "variants": [
+    "MECP/0/A00 A00 R03 100000000000000000000"
+   ],
+   "origin": {
+    "input": "MECP/2/L01 U01 R03  ETA 10000000000000000000000MIN 45",
+    "parent": 163,
+    "chain": [
+     "duration",
+     "user-code"
+    ],
+    "seed": 20261229005,
+    "index": 2963
+   },
+   "round": 5,
+   "covered_by": null,
+   "cause": "F oversized number"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9  #",
+   "variants": [
+    "MECP/0/A00 A00  #"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 C08  #hut_ eta 60min",
+    "parent": 14,
+    "chain": [
+     "order",
+     "separator",
+     "duration"
+    ],
+    "seed": 20261229006,
+    "index": 72
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "lora-dash",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_,",
+   "variants": [
+    "MECP/0/A00 A00\t,"
+   ],
+   "origin": {
+    "input": "MECP/2/U99 R03 \t2,5h",
+    "parent": 119,
+    "chain": [
+     "separator",
+     "user-code"
+    ],
+    "seed": 20261229006,
+    "index": 481
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "callsign",
+   "kind": "differs",
+   "shape": "a/9/a9 ~/ ~9",
+   "variants": [
+    "MECP/0/A00 ~/ ~0"
+   ],
+   "origin": {
+    "input": "MECP/3/L20 ~OK1ABC/ ~12:30pax",
+    "parent": 85,
+    "chain": [
+     "order"
+    ],
+    "seed": 20261229006,
+    "index": 959
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "H callsign slash segments"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_,",
+   "variants": [
+    "MECP/0/A00 A00\t,"
+   ],
+   "origin": {
+    "input": "MECP/2/U99 R03 \t2,5h",
+    "parent": 119,
+    "chain": [
+     "separator",
+     "user-code"
+    ],
+    "seed": 20261229006,
+    "index": 481
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "differs",
+   "shape": "a/9/a9 9 @9:9:9a",
+   "variants": [
+    "MECP/0/R03 1 @0:00:05min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 1000000000000 @6:12:45min +01.009000 ,-0.990900909",
+    "parent": 46,
+    "chain": [
+     "duration",
+     "gps"
+    ],
+    "seed": 20261229006,
+    "index": 603
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "duration",
+   "kind": "misses",
+   "shape": "a/9/a9 - @9:9:9a",
+   "variants": [
+    "MECP/0/R03 - @0:00:01min"
+   ],
+   "origin": {
+    "input": "MECP/2/R03 -89.00990055;1.9900909 @6:12:45min",
+    "parent": 46,
+    "chain": [
+     "gps"
+    ],
+    "seed": 20261229006,
+    "index": 2363
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "differs",
+   "shape": "a/9/a9 9 ~9:9a 9a",
+   "variants": [
+    "MECP/0/A00 0 ~0:10pAx 1pAx"
+   ],
+   "origin": {
+    "input": "MECP/3/R03 L20 r03 0:75h ~12:30pax 0-hrs4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4pax 4",
+    "parent": 48,
+    "chain": [
+     "duration",
+     "duration",
+     "length"
+    ],
+    "seed": 20261229006,
+    "index": 27
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "D leading-zero decimal/clock pax"
+  },
+  {
+   "decoder": "meshcore-companion",
+   "field": "pax",
+   "kind": "differs",
+   "shape": "a/9/a9 @9:9:9a 9a",
+   "variants": [
+    "MECP/0/A00 @0:00:10pAx 1pAx"
+   ],
+   "origin": {
+    "input": "MECP/1/S01 @6:12:12pax 2pax  @2959",
+    "parent": 44,
+    "chain": [
+     "separator",
+     "timestamp",
+     "order"
+    ],
+    "seed": 20261229006,
+    "index": 606
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "C claimed chars not read as spaces"
+  },
+  {
+   "decoder": "meshcore-one",
+   "field": "codes",
+   "kind": "differs",
+   "shape": "a/9/a9 a9_,",
+   "variants": [
+    "MECP/0/A00 A00\t,"
+   ],
+   "origin": {
+    "input": "MECP/2/U99 R03 \t2,5h",
+    "parent": 119,
+    "chain": [
+     "separator",
+     "user-code"
+    ],
+    "seed": 20261229006,
+    "index": 481
+   },
+   "round": 6,
+   "covered_by": null,
+   "cause": "E §6.6 whitespace runs / trailing strip"
+  }
+ ],
+ "representative_outputs": {
+  "MECP/2/U04 R03 eta 45min": {
+   "reference@main": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "appDesignator": "eta",
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "appDesignator": "eta",
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "appDesignator": "eta",
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "appDesignator": "eta",
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "pax": null,
+    "timestamp": null,
+    "duration": null
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 2,
+    "codes": [
+     "U04",
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": 45
+   }
+  },
+  "MECP/1/S01 😀😀 @1430 4pax": {
+   "reference@main": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "appDesignator": null,
+    "pax": 4,
+    "gps": null,
+    "timestamp": "14:30",
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "appDesignator": null,
+    "pax": 4,
+    "gps": null,
+    "timestamp": "14:30",
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "appDesignator": null,
+    "pax": 4,
+    "gps": null,
+    "timestamp": "14:30",
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "appDesignator": null,
+    "pax": 4,
+    "gps": null,
+    "timestamp": "14:30",
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "pax": 4,
+    "gps": null,
+    "timestamp": "14:30",
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "pax": 4,
+    "gps": null,
+    "timestamp": "14:30",
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "pax": 4,
+    "gps": null,
+    "timestamp": "14:30"
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "pax": 4,
+    "timestamp": "14:30",
+    "duration": null
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "pax": 4,
+    "gps": null,
+    "timestamp": "14:30",
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 1,
+    "codes": [
+     "S01"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": "14:30",
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   }
+  },
+  "MECP/0/A00 #0,1pAx": {
+   "reference@main": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": 1,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "0",
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": 1,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "0",
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": 1,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "0",
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": 1,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "0",
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 1,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "0",
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 1,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "0",
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 1,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "timestamp": null,
+    "duration": null
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "0",
+    "duration": null
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 1,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "0",
+    "duration": null
+   }
+  },
+  "MECP/0/A00 0.01pAx": {
+   "reference@main": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "timestamp": null,
+    "duration": null
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 1,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   }
+  },
+  "MECP/0/A00 A00　": {
+   "reference@main": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00",
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00",
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00",
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00",
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00",
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00",
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00",
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "timestamp": null,
+    "duration": null
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   }
+  },
+  "MECP/0/A00 ": {
+   "reference@main": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": false
+   },
+   "meshcore-companion": {
+    "valid": false
+   },
+   "lora-dash": {
+    "valid": false
+   }
+  },
+  "MECP/0/R03 4000000d": {
+   "reference@main": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": 2147483647
+   },
+   "reference": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": 5760000000
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": 5760000000
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": 2147483647
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": 5760000000
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "pax": null,
+    "timestamp": null,
+    "duration": 5760000000
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": 5760000000
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "R03"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": 5760000000
+   }
+  },
+  "MECP/0/A00 9000000000pAx": {
+   "reference@main": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": 2147483647,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": 9000000000,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": 9000000000,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": 2147483647,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 9000000000,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 9000000000,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 9000000000,
+    "timestamp": null,
+    "duration": null
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 9000000000,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": 9000000000,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   }
+  },
+  "MECP/0/A00 #_": {
+   "reference@main": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "timestamp": null,
+    "duration": null
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": "-",
+    "duration": null
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   }
+  },
+  "MECP/0/A00 ~/": {
+   "reference@main": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "reference": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "r3akt": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mecp-dart": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "appDesignator": null,
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "mesh-client": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "meshcore-tak-bridge": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   },
+   "wadamesh": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null
+   },
+   "meshcore-one": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "timestamp": null,
+    "duration": null
+   },
+   "meshcore-companion": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": "/",
+    "reference": null,
+    "duration": null
+   },
+   "lora-dash": {
+    "valid": true,
+    "severity": 0,
+    "codes": [
+     "A00"
+    ],
+    "pax": null,
+    "gps": null,
+    "timestamp": null,
+    "language": null,
+    "callsign": null,
+    "reference": null,
+    "duration": null
+   }
+  }
+ }
+}
