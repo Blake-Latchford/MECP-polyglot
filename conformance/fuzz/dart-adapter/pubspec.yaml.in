@@ -1,0 +1,7 @@
+name: mecp_adapter
+publish_to: none
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  mecp:
+    path: "@MECP_DART@"

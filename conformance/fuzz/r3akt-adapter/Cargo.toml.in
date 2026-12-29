@@ -1,0 +1,11 @@
+[package]
+name = "mecp-adapter-r3akt"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+mecp = { path = "@R3AKT@/packages/mecp" }
+serde_json = "1"
