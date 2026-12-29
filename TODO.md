@@ -122,6 +122,13 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
   [mecp-org/MECP#126](https://github.com/mecp-org/MECP/pull/126) (merged 2026-12-28, `5fbc82c`, unreleased) exports
   it; it returns `null` unless `minutes` is a whole number, 1 or more. Once a release ships it, bump Companion's
   `@mecp/mecp`, replace `mecpDuration` with `canonicalDuration` and delete the copy.
+- [ ] **mecp-dart: ship the cap edit with the next release's vectors.** mecp-dart caps a person count and a duration
+  at 2147483647, as [mecp-org/MECP#131](https://github.com/mecp-org/MECP/pull/131) requires (§6.1 rule 10, merged
+  2026-12-29, `a3cd0de`, unreleased). v1.6.1 says a duration has no upper bound, so against the release it is out
+  (`R03 4000000d` decodes as 2147483647, not 5760000000). Held uncommitted in `~/Projects/mecp-dart`: the comment on
+  `_clampInt` cites rule 10 and `_intMax` is renamed `_cap`. When a release includes #131, re-vendor `tests.json`
+  and `manifest.json`, set `mecpVersion`, commit the edit with them, and delete the local "clamps a number too large
+  for 32 bits" tests, which the upstream vectors then cover. Then every decoder still on v1.6.1's unbounded rule is out.
 
 ## Fixes by client
 
