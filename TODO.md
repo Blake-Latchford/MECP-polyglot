@@ -144,7 +144,7 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
 - [ ] **mecp-cpp: open points from the 2026-12-31 review** (`main` `de7c2a5`, `~/Projects/mecp-c`). Coordinates now
   name their unit (`de7c2a5`).
   - [x] A mismatched `MECP_CONVENTIONS` wrote past a smaller caller `Message`. It now fails to link: the level names
-    an inline namespace, e.g. `mecp::through_gps` (uncommitted in `~/Projects/mecp-c`).
+    an inline namespace, e.g. `mecp::through_gps` (`a1f1c64`).
   - [ ] The encoder moves conventions out of the tail: `set_tail("at 48.1,20.2")` encodes `48.1,20.2 at`, and `R03`
     with `set_tail("5 people")` encodes `5min people`. Consider refusing a tail that holds a convention.
   - [ ] Since `af67263` only tags compile under the board frameworks; build one board on each push.
