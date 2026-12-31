@@ -141,6 +141,30 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
   (`mecp-package` branch, uncommitted): past 200 bytes the compose screen has no line, so its send bar says "Pick a
   severity and at least one code." instead of the red `N / max bytes` count RobertMTalbot's own encoder gave
   (`mecp-compose` `d9267111`). Add the length to `EncodeException`, release, then show the count from it.
+- [ ] **mecp-cpp: open points from the 2026-12-31 review** (`main` `de7c2a5`, `~/Projects/mecp-c`). Coordinates now
+  name their unit (`de7c2a5`).
+  - [ ] README L55 and `mecp.h` L18-25 say a mismatched `MECP_CONVENTIONS` misreads the message; `Message`'s size
+    differs per level, so the library writes past a smaller caller object. Say memory corruption.
+  - [ ] The encoder moves conventions out of the tail: `set_tail("at 48.1,20.2")` encodes `48.1,20.2 at`, and `R03`
+    with `set_tail("5 people")` encodes `5min people`. Consider refusing a tail that holds a convention.
+  - [ ] Since `af67263` only tags compile under the board frameworks; build one board on each push.
+  - [ ] The string setters refuse what the decoder folds: callsign `ab1cd`, language `DE`, reference `Base_Camp`.
+    A tab or double space in the tail is `forbidden_character`, though the round trip would collapse it.
+  - [ ] A setter's failure sticks with no reset, and wins over the "first field in canonical order" report.
+  - [ ] `Message m = {};` doesn't compile: `explicit Message() = default` (`mecp.h` L136).
+  - [ ] Decode only takes a NUL-terminated string; expose `MessageWriter::decode`'s pointer-and-length form.
+    `mecp.h` L5-6 still says text is passed as a pointer and a byte length.
+  - [ ] `Latitude::microdegrees(48.652)` compiles and cuts to 48 µdeg; a wider integer wraps into `int32_t`
+    unchecked. Only `-Wconversion` warns, which the board builds don't use.
+  - [ ] API shape: `Message::decode` is static with an out-parameter, `Builder::encode` a member, `is_message` free.
+    `Code` has no `==` or to-text.
+  - [ ] README `## Memory` (L77) gives no numbers: state `sizeof(Message)` and encode stack, or drop the claim.
+  - [ ] `library.json` `"platforms": "*"` would list AVR, which likely lacks `<array>`/`<chrono>` (untested).
+  - [ ] publish.yml checks the tag against `library.json` but not README L20's `#v0.0.1` pin.
+  - [ ] Odd wrap in the `Builder` comment (`mecp.h` L262-267).
+  - [ ] No differential vectors in the repo: the fuzz target checks only that canonical output is stable. Check in a
+    fixed set compared against `@mecp/mecp`.
+  - [ ] `make test` stops at the first failing level (`|| exit 1`, Makefile L65).
 - [ ] **Open an MECP issue on where and how emergency messages are sent**, as promised with RobertMTalbot in
   [tmacinc/MeshCore-TEAM#91](https://github.com/tmacinc/MeshCore-TEAM/issues/91) (closed 2026-12-30). tmacinc's
   position: MECP adds nothing to TEAM, whose users already know each other, unless MECP also says how SOS messages
