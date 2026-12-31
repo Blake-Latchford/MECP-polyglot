@@ -143,8 +143,8 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
   (`mecp-compose` `d9267111`). Add the length to `EncodeException`, release, then show the count from it.
 - [ ] **mecp-cpp: open points from the 2026-12-31 review** (`main` `de7c2a5`, `~/Projects/mecp-c`). Coordinates now
   name their unit (`de7c2a5`).
-  - [ ] README L55 and `mecp.h` L18-25 say a mismatched `MECP_CONVENTIONS` misreads the message; `Message`'s size
-    differs per level, so the library writes past a smaller caller object. Say memory corruption.
+  - [x] A mismatched `MECP_CONVENTIONS` wrote past a smaller caller `Message`. It now fails to link: the level names
+    an inline namespace, e.g. `mecp::through_gps` (uncommitted in `~/Projects/mecp-c`).
   - [ ] The encoder moves conventions out of the tail: `set_tail("at 48.1,20.2")` encodes `48.1,20.2 at`, and `R03`
     with `set_tail("5 people")` encodes `5min people`. Consider refusing a tail that holds a convention.
   - [ ] Since `af67263` only tags compile under the board frameworks; build one board on each push.
