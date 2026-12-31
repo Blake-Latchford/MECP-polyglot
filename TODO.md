@@ -136,6 +136,11 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
   `_clampInt` cites rule 10 and `_intMax` is renamed `_cap`. When a release includes #131, re-vendor `tests.json`
   and `manifest.json`, set `mecpVersion`, commit the edit with them, and delete the local "clamps a number too large
   for 32 bits" tests, which the upstream vectors then cover. Then every decoder still on v1.6.1's unbounded rule is out.
+- [ ] **mecp-dart: say how long a refused line is.** Past its buffer size (at most 200) `encode` throws
+  `EncodeException(EncodeFailure.tooLong, ...)` with the length only in the message text. meshcore-open-tak needs it
+  (`mecp-package` branch, uncommitted): past 200 bytes the compose screen has no line, so its send bar says "Pick a
+  severity and at least one code." instead of the red `N / max bytes` count RobertMTalbot's own encoder gave
+  (`mecp-compose` `d9267111`). Add the length to `EncodeException`, release, then show the count from it.
 - [ ] **Open an MECP issue on where and how emergency messages are sent**, as promised with RobertMTalbot in
   [tmacinc/MeshCore-TEAM#91](https://github.com/tmacinc/MeshCore-TEAM/issues/91) (closed 2026-12-30). tmacinc's
   position: MECP adds nothing to TEAM, whose users already know each other, unless MECP also says how SOS messages
