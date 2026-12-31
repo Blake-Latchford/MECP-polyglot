@@ -162,8 +162,8 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
   - [ ] `library.json` `"platforms": "*"` would list AVR, which likely lacks `<array>`/`<chrono>` (untested).
   - [ ] publish.yml checks the tag against `library.json` but not README L20's `#v0.0.1` pin.
   - [ ] Odd wrap in the `Builder` comment (`mecp.h` L262-267).
-  - [ ] No differential vectors in the repo: since `d33ee77` the fuzz target checks only that decode agrees with
-    `is_message`, under the sanitizers. Check in a fixed set compared against `@mecp/mecp`.
+  - [ ] No differential vectors in the repo: the fuzz target checks encoder output only for self-consistency
+    (`026a75e`). Check in a fixed set compared against `@mecp/mecp`.
   - [ ] `make test` stops at the first failing level (`|| exit 1`, Makefile L65).
 - [ ] **Open an MECP issue on where and how emergency messages are sent**, as promised with RobertMTalbot in
   [tmacinc/MeshCore-TEAM#91](https://github.com/tmacinc/MeshCore-TEAM/issues/91) (closed 2026-12-30). tmacinc's
