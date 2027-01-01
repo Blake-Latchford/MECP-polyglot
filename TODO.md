@@ -287,10 +287,13 @@ Steps:
   the implementation still departs, asking `oracle.mjs` for every candidate's answer. Remove `fuzz.py`'s Python
   generator and shrinker. Done: every departure grouped by (implementation, field or encode, how it departs).
   In progress 2027-01-01: `fuzz.py` replays both files, shrinks each departure with `generators.mjs shrink`
-  (fast-check, 27 rounds for mecp-cpp's 266 departures) and groups them: encode by the fields the shrunk case still
-  needs. `cpp-adapter/` decodes and encodes with a snapshot of mecp-cpp `main`: 10 groups. Next: a mecp-dart encode
-  mode, snapshots and builds for the other decoders.
-  `reference-adapter.mjs` is now unused; it is outside this list, so deleting it waits for Blake.
+  (fast-check) and groups them, encode by the fields the shrunk case still needs. Against snapshots of each client's
+  upstream default branch (MeshCore One `dev`): 9 decoders and 2 encoders (mecp-cpp, mecp-dart), 1017 departures,
+  30 shrink rounds, 41 groups. mesh-client needed `@mecp/mecp` installed in its snapshot, and the 1.6.1 package
+  can't be required from CommonJS (#127, unreleased), so the scratch copy got #127's exports.
+  Blocked on Blake: the R3AKT crate and LoRa Dash's `mecp.js` also encode, but their encode modes belong in
+  `r3akt-adapter/src/main.rs` and `adapters/ts/adapter.mts`, outside this list; `reference-adapter.mjs` is unused
+  and also outside it.
 - [ ] **Report and propose**: `conformance/fuzz/reports/<date>.md` in the style of `reports/2026-12-28.md`. For
   each new group, a contrib-cycle proposal against the client with a minimal input and the reference's answer,
   framed as what the client decodes or encodes differently. Never name §6.6 collapse or canonical form as the cause
