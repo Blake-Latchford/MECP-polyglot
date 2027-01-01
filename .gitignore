@@ -12,3 +12,4 @@ conformance/adapters/meshcore-tak-bridge/build/
 conformance/adapters/meshcore-tak-bridge/.gradle/
 conformance/adapters/meshcore-tak-bridge/.kotlin/
 conformance/adapters/meshcore-one/build/
+conformance/fuzz/.cache/

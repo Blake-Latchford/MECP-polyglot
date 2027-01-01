@@ -227,11 +227,13 @@ Outputs, generated and not committed (reproducible from `--seed` and the release
 
 Steps:
 
-- [ ] **Fetch and annotate** (`oracle.mjs`): fetch the release and package into the cache, checking versions;
+- [x] **Fetch and annotate** (`oracle.mjs`): fetch the release and package into the cache, checking versions;
   annotate inputs (a directory of one file per input, or JSON Lines of strings) into `decode.jsonl` and fields into
   `encode.jsonl`. Done: every release `tests.json` case reproduces field for field through the decode path, the
   encode path gives each case's `canonical` wherever reference `encode()` accepts it, and `decode.jsonl` validates
   against the release `schema.json` with ajv in strict mode.
+  2027-01-01: `node oracle.mjs check` on v1.6.1: all 167 decode as released; encode gives 149 canonical forms,
+  1 differing only in the GPS token (the encode path formats `expect.gps` numbers, freetext/README.md), refuses 8.
 - [ ] **Decode generator** (`mutators.mjs`): port `fuzz.py`'s mutators to JS by code point (no lone surrogates):
   separators, trailing whitespace, claim order, GPS, timestamp, duration, user codes, length. Add pax leading zeros
   and the cap (#69, #75, #131), callsign and reference separators (#68, #76, #84), language subtags (#110), a
