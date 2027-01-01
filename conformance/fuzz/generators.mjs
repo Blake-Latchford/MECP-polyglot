@@ -1,16 +1,17 @@
-// fast-check arbitraries for MECP decode inputs, built from the latest release: its tests.json
-// inputs, its patterns.json decode patterns and limits, and its codec's maxMessageBytes. The
-// expected answer comes from oracle.mjs. Integer widths (2^31, 2^53, 2^63, 2^64) are probes,
+// fast-check arbitraries for MECP decode inputs and encode fields, built from the latest release:
+// its tests.json cases, its patterns.json decode and encode patterns and limits, and its codec's
+// maxMessageBytes. The expected answer comes from oracle.mjs. Integer widths (2^31, 2^53, 2^63, 2^64) are probes,
 // not limits.
 //
-//   node generators.mjs decode [--count N] [--seed S] [--out FILE]
+//   node generators.mjs decode|encode [--count N] [--seed S] [--out FILE]
 //
-// Prints how many cases of each kind decode as MECP messages, and how often each convention
-// decodes.
+// decode prints how many cases of each kind decode as MECP messages and how often each
+// convention decodes; encode prints, per field, how many cases changing only that field the
+// reference encoder accepts or refuses.
 import * as fc from 'fast-check';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { decodeCase, fetchRelease } from './oracle.mjs';
+import { decodeCase, encodeCase, fetchRelease } from './oracle.mjs';
 
 // §6.6 whitespace, §6.1 rule 4 boundaries, and characters that are neither.
 const WHITESPACE = ['\t', ' ', '\u00a0', '\u1680', '\u2000', '\u2005', '\u200a', '\u202f', '\u205f', '\u3000'];
@@ -159,14 +160,129 @@ export function decodeArbitrary(release) {
   );
 }
 
+/** Group 1 of strings matching a release encode pattern: a value encode() takes for that field. */
+function encodedValue(source) {
+  const pattern = anchored(source);
+  return fc.stringMatching(pattern).map((token) => pattern.exec(token)[1]);
+}
+
+/** Per-field arbitraries of {message, expect} changes; values keep each field's JSON type. */
+function fieldChanges(release) {
+  const { patterns, tests } = release;
+  const maxBytes = release.codec.maxMessageBytes;
+  const scope = patterns.duration.scope;
+  const letter = patterns.appDesignator.scopeCategory;
+  const seedCodes = [...new Set(tests.flatMap((test) => test.message?.codes ?? []))];
+  const code = fc.oneof(fc.constantFrom(...seedCodes), fc.stringMatching(/^[A-Z][0-9]{2}$/));
+  const words = [...new Set(tests.flatMap((test) => (test.message?.freetext ?? '').split(' ')).filter(Boolean))];
+  const { lat, lon } = patterns.gps.limits;
+  const { maxLength } = patterns.callsign.limits;
+  const paxCap = patterns.pax.limits.cap;
+  const { minMinutes, capMinutes } = patterns.duration.limits;
+  const withCode = (fields, wanted, present) => {
+    const codes = fields.message.codes.filter((item) => item !== wanted && !(wanted === `${letter}04` && item.startsWith(letter)));
+    const next = present ? [...codes, wanted] : codes.length ? codes : [seedCodes[0]];
+    return { ...fields, message: { ...fields.message, codes: next } };
+  };
+  const message = (name, arbitrary) => arbitrary.map((value) => (fields) => ({ ...fields, message: { ...fields.message, [name]: value } }));
+  const expect = (name, arbitrary) => arbitrary.map((value) => (fields) => ({ ...fields, expect: { ...fields.expect, [name]: value } }));
+  const coordinate = ({ min, max }) => fc.oneof(fc.constantFrom(min, max, min - 1e-6, max + 1e-6, 0, 48.8566125,
+    48.85661249999999, 1 / 3, -0.0000005, max - 0.0000005), fc.double({ min: min - 1, max: max + 1, noNaN: true }));
+  const freetextForms = fc.oneof(
+    fc.constant(''),
+    fc.array(fc.constantFrom(...words), { minLength: 1, maxLength: 5 }).map((items) => items.join(' ')),
+    fc.tuple(fc.constantFrom(...words), fc.constantFrom('\n', '\r', '\r\n', '\u2028', '\u2029', '\u0085', '\f', '\ufeff', '\t'),
+      fc.constantFrom(...words)).map((parts) => parts.join('')),
+    fc.tuple(fc.constantFrom(' ', ''), fc.constantFrom(...words), fc.constantFrom(' ', '')).map((parts) => parts.join('')),
+    fc.tuple(fc.constantFrom('I75', 'B01', 'M01', 'B52', 'U04', 'i75', 'I-75'), fc.constantFrom(...words))
+      .map((parts) => parts.join(' ')),
+    fc.tuple(fc.constantFrom('4pax', '48.1,2.3', '@0630', '@de', '~OK1ABC', '#hut', '45min', 'rem', '5 people'),
+      fc.constantFrom(...words)).map((parts) => parts.join(' ')),
+    fc.tuple(fc.constantFrom(...words), fc.constantFrom(...EMOJI, ...WHITESPACE)).map(([item, extra]) => `${item} ${extra}x`),
+  );
+  return {
+    severity: message('severity', fc.oneof({ weight: 4, arbitrary: fc.integer({ min: 0, max: 3 }) },
+      { weight: 1, arbitrary: fc.constantFrom(-1, 4, 9) })),
+    codes: message('codes', fc.oneof(
+      fc.array(code, { minLength: 1, maxLength: 4 }),
+      fc.constant([]),
+      fc.array(code, { minLength: 37, maxLength: 60 }),
+      fc.tuple(fc.array(code, { minLength: 1, maxLength: 3 }), fc.constantFrom('a01', 'A1', 'A001', 'AA1', '01A', 'A0\u0661', ''))
+        .map(([codes, bad]) => [...codes, bad]),
+      code.map((item) => [item, item]),
+    )),
+    freetext: message('freetext', freetextForms),
+    appDesignator: fc.tuple(fc.oneof(encodedValue(patterns.appDesignator.encode),
+      fc.constantFrom('eta', 'REM', '1ab', 'a_b', 'a'.repeat(32), 'a'.repeat(33), '')), fc.boolean())
+      .map(([value, scoped]) => (fields) => withCode({ ...fields, expect: { ...fields.expect, appDesignator: value } }, `${letter}04`, scoped)),
+    gps: expect('gps', fc.record({ lat: coordinate(lat), lon: coordinate(lon) })),
+    timestamp: expect('timestamp', fc.oneof(encodedValue(patterns.timestamp.encode).chain((value) =>
+      fc.constantFrom(value, `${value.slice(0, 2)}:${value.slice(2)}`, `@${value}`)),
+    fc.constantFrom('24:00', '23:60', '2400', '12:5', '6:30', 'x', ''))),
+    language: expect('language', fc.oneof(encodedValue(patterns.language.encode).chain((value) =>
+      fc.constantFrom(value, value.toUpperCase(), value.replaceAll('-', '_'), `@${value}`)),
+    fc.constantFrom('e', 'zh-W', 'abcd', 'en-abcdefghi', 'en-', 'en--us', ''))),
+    callsign: expect('callsign', fc.oneof(encodedValue(patterns.callsign.encode).chain((value) =>
+      fc.constantFrom(value, value.toLowerCase(), `~${value}`)),
+    fc.constantFrom('A'.repeat(maxLength), 'A'.repeat(maxLength + 1), `${'A'.repeat(maxLength - 2)}/B`, 'A//B', '/A', 'A/',
+      'A\u00c9', 'A-1', ''))),
+    reference: expect('reference', fc.oneof(encodedValue(patterns.reference.encode).chain((value) =>
+      fc.constantFrom(value, value.toUpperCase().replaceAll('-', '_'), `#${value}`)),
+    fc.constantFrom('_x', 'x-', 'a--b', 'a__b', 'A B', 'a.b', '\u00e9', ''))),
+    pax: expect('pax', fc.oneof(fc.integer({ min: 1, max: 1000 }),
+      fc.constantFrom(0, -1, 1.5, 2 ** 31 - 1, 2 ** 31, 2 ** 53, ...(paxCap ? [paxCap, paxCap + 1] : [])))),
+    duration: fc.tuple(fc.oneof(fc.integer({ min: minMinutes, max: 10000 }),
+      fc.constantFrom(minMinutes - 1, 1.5, -5, 2 ** 31 - 1, 2 ** 31, 2 ** 53, ...(capMinutes ? [capMinutes, capMinutes + 1] : []))),
+    fc.boolean()).map(([value, scoped]) => (fields) => withCode({ ...fields, expect: { ...fields.expect, duration: value } }, scope, scoped)),
+    limit: fc.tuple(fc.integer({ min: -1, max: 1 }), fc.constantFrom('a', 'x y', '\u00e9', '\u20ac')).map(([offset, fill]) => (fields) => {
+      const base = release.codec.encode({ ...fields.message, ...fields.expect, freetext: '' }, 1e6);
+      const room = base.ok ? maxBytes + offset - base.bytes - 1 : maxBytes;
+      return { ...fields, message: { ...fields.message, freetext: room > 0 ? padToBytes('', fill, room) : 'x' } };
+    }),
+  };
+}
+
+export function encodeArbitrary(release) {
+  const seeds = release.tests.filter((test) => test.message).map(({ message, expect }) => ({ message, expect }));
+  const changes = fieldChanges(release);
+  const change = fc.oneof(...Object.entries(changes).map(([name, arbitrary]) => arbitrary.map((apply) => ({ name, apply }))));
+  return fc.tuple(fc.constantFrom(...seeds), fc.array(change, { minLength: 1, maxLength: 3 })).map(([seed, steps]) => ({
+    kind: steps.map((step) => step.name).join('+'),
+    fields: steps.reduce((fields, step) => step.apply(fields), seed),
+  }));
+}
+
 function option(argv, name, fallback) {
   const index = argv.indexOf(name);
   return index === -1 ? fallback : argv[index + 1];
 }
 
+function writeRecords(records, out) {
+  const text = records.join('\n') + '\n';
+  if (out) writeFileSync(out, text);
+  else process.stdout.write(text);
+}
+
+async function encodeMain(release, count, seed, out) {
+  const samples = await fc.sample(encodeArbitrary(release), { numRuns: count, seed });
+  const byField = {};
+  let accepted = 0;
+  const records = samples.map(({ kind, fields }, index) => {
+    const record = encodeCase(release.codec, { title: `generated: ${kind} #${index}`, ...fields });
+    const outcome = record.canonical === null ? 'refused' : 'accepted';
+    if (outcome === 'accepted') accepted++;
+    if (!kind.includes('+')) (byField[kind] ??= { accepted: 0, refused: 0 })[outcome]++;
+    return JSON.stringify(record);
+  });
+  writeRecords(records, out);
+  console.error(`${release.tag}: ${count} encode cases, seed ${seed}; ${accepted} accepted`);
+  console.error('  cases changing one field:');
+  for (const [name, tally] of Object.entries(byField)) console.error(`  ${name}: ${tally.accepted} accepted, ${tally.refused} refused`);
+}
+
 async function main(argv) {
-  if (argv[0] !== 'decode') {
-    console.error('usage: node generators.mjs decode [--count N] [--seed S] [--out FILE]');
+  if (argv[0] !== 'decode' && argv[0] !== 'encode') {
+    console.error('usage: node generators.mjs decode|encode [--count N] [--seed S] [--out FILE]');
     process.exitCode = 2;
     return;
   }
@@ -174,6 +290,10 @@ async function main(argv) {
   const seed = Number(option(argv, '--seed', 1));
   const out = option(argv, '--out', null);
   const release = await fetchRelease();
+  if (argv[0] === 'encode') {
+    await encodeMain(release, count, seed, out);
+    return;
+  }
   const samples = await fc.sample(decodeArbitrary(release), { numRuns: count, seed });
   const byKind = {};
   const byConvention = Object.fromEntries(release.patterns.decodeOrder.map((name) => [name, 0]));
@@ -188,9 +308,7 @@ async function main(argv) {
     }
     return JSON.stringify(record);
   });
-  const text = records.join('\n') + '\n';
-  if (out) writeFileSync(out, text);
-  else process.stdout.write(text);
+  writeRecords(records, out);
   console.error(`${release.tag}: ${count} decode cases, seed ${seed}; ${valid} MECP messages`);
   for (const [kind, { valid: yes, invalid }] of Object.entries(byKind)) console.error(`  ${kind}: ${yes} valid, ${invalid} invalid`);
   for (const [name, decoded] of Object.entries(byConvention)) console.error(`  ${name} decodes in ${decoded} of ${valid} messages`);

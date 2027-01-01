@@ -251,12 +251,15 @@ Steps:
   2027-01-01: `node generators.mjs decode --count 20000 --seed 1` (2 s): 13436 MECP messages, 6564 not; every kind
   (built, seeded, limit, long) gives both; each convention decodes in 397 (appDesignator) to 2918 (pax) of them;
   all 20000 pass `schema.json`, none with a surrogate. `mutators.mjs` deleted.
-- [ ] **Encode generator** (`generators.mjs`): a `{message, expect}` arbitrary from the release's values: seeds are
+- [x] **Encode generator** (`generators.mjs`): a `{message, expect}` arbitrary from the release's values: seeds are
   each case's `message` and `expect`; field values come from `fc.stringMatching` over the encode patterns plus near
   misses, limits, severity, code count and shape, freetext with line breaks, U+FEFF, tabs, a leading or trailing
   space, a code-shaped first token and conventions typed into it, a duration without `R03`, a designator without a
   `U` code, and 199–201 UTF-8 bytes. Values keep their JSON type. Done: accepted and refused cases for every field.
   The hand-written version it replaces: `635ec88`.
+  2027-01-01: `node generators.mjs encode --count 20000 --seed 1` (0.5 s): of cases changing one field, all 11
+  fields plus the byte-limit change are accepted and refused, each mostly for its own reason; byte-limit cases land
+  on 199–201 bytes (197–198 when a 3-byte fill can't hit it); no generated number serialises as `null`.
 - [ ] **Select with Jazzer.js** (`target.mjs`): fuzz functions `fuzzDecode` (bytes as UTF-8 text; invalid UTF-8 is
   ignored) and `fuzzEncode` (bytes to fields through `FuzzedDataProvider`, picking from value lists the encode
   generator draws with a fixed seed, so a corpus file maps back to its fields). Instrument only the release's
