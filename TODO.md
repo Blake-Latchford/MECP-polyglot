@@ -182,6 +182,91 @@ Cross-client: [`@mecp/mecp`](https://www.npmjs.com/package/@mecp/mecp) 1.6.1 (pu
   leaves when and where to send to clients: [ADR 0005 L76](https://github.com/mecp-org/MECP/blob/8aebc5095e9a31f60a6afa7d6e4316dbc3f32b85/docs/adr/0005-beacon-semantics-vs-client.md?plain=1#L76)
   suggests "dedicated or opt-in emergency channels where available".
 
+## JS-oracle fuzzing
+
+Plan agreed with Blake 2027-01-01. Generate MECP cases whose expected answers come from the `@mecp/mecp` reference,
+for decode and encode, find where other implementations depart from it, and turn each departure into a proposal for
+Blake. A loop works this section: each iteration takes the first unchecked step, checks its "done" with commands,
+commits and pushes polyglot, then ticks the step with a one-line note of any blocker.
+
+Fixed decisions:
+
+- The reference is the answer. A departure is a client departure by default; it may be a JS bug, but a human
+  reviewer decides that.
+- Source is the latest official release only: the tag from `gh release view --repo mecp-org/MECP --json tagName`,
+  its `freetext-conformance-vX.Y.Z.zip` (or `tests.json`, `patterns.json`, `schema.json`, `manifest.json` at
+  `https://raw.githubusercontent.com/mecp-org/MECP/vX.Y.Z/freetext/`), and `npm pack @mecp/mecp@<protocolVersion>`.
+  Never `main`, a local MECP checkout, or a client's vendored copy. Refuse unless `manifest.schemaVersion` is 3 and
+  the package's `protocolVersion` equals the manifest's. Today: v1.6.1, `@mecp/mecp@1.6.1`.
+- No round-trip or idempotence checks: each case's expected value is the reference's output.
+- Cases are chosen by coverage of the reference, not libFuzzer (which helps only C/C++).
+- No vendoring into client repos before the tool is merged into mecp-org/MECP.
+- Out of scope: the mecp-cpp Builder fuzz target, and bytes that aren't valid UTF-8.
+
+Deferred (don't act or ask): Blake's question on [MECP#137](https://github.com/mecp-org/MECP/issues/137) (may an
+encoder emit conventions typed into freetext?); record such cases with the reference's answer. Where the tool lives
+upstream is decided at the last step.
+
+The loop may, alone: create and edit `conformance/fuzz/oracle.mjs`, `conformance/fuzz/mutators.mjs`,
+`conformance/fuzz/cpp-adapter/`, `conformance/fuzz/dart-adapter/`, `conformance/fuzz/fuzz.py` and
+`conformance/fuzz/reports/`; add a cache path to `.gitignore`; edit this section; commit and push polyglot with its
+own messages (`git commit` and `git push` as separate calls); use `git archive` snapshots of clients in the session
+scratchpad and Docker builds. Anything else needs Blake: other repos, any issue, PR or comment, or another file.
+Client findings go to contrib-cycle proposals, one open item per target. Stop and ask Blake when a deferred decision
+blocks, the release's `schemaVersion` or case shape changes, a step needs something outside this list, or the last
+step is reached.
+
+Outputs, generated and not committed (reproducible from `--seed` and the release tag), as JSON Lines:
+
+- `decode.jsonl`: each line a valid schemaVersion 3 case `{title, input, expect, message, canonical}`, from
+  `decode(input)`'s `conventions`, `message` and `canonical` (all three `null` when not an MECP message); `title` is
+  `generated: <mutator chain> #<n>`.
+- `encode.jsonl`: each line `{title, message, expect, canonical}`, where `canonical` is
+  `encode({...message, ...expect})`'s `text` when `ok`, else `null`. An implementation passes on that exact text, or
+  by refusing anywhere (setter, constructor or encode).
+
+Steps:
+
+- [ ] **Fetch and annotate** (`oracle.mjs`): fetch the release and package into the cache, checking versions;
+  annotate inputs (a directory of one file per input, or JSON Lines of strings) into `decode.jsonl` and fields into
+  `encode.jsonl`. Done: every release `tests.json` case reproduces field for field through the decode path, the
+  encode path gives each case's `canonical` wherever reference `encode()` accepts it, and `decode.jsonl` validates
+  against the release `schema.json` with ajv in strict mode.
+- [ ] **Decode generator** (`mutators.mjs`): port `fuzz.py`'s mutators to JS by code point (no lone surrogates):
+  separators, trailing whitespace, claim order, GPS, timestamp, duration, user codes, length. Add pax leading zeros
+  and the cap (#69, #75, #131), callsign and reference separators (#68, #76, #84), language subtags (#110), a
+  code-shaped first freetext token (#137), an emoji before a claim (#132), the `eta` designator (#133), long code
+  runs (#128) and inputs over 200 bytes. Seeds: release `tests.json` inputs; boundary values from release
+  `patterns.json` `limits`, not hard-coded. Done: each mutator yields at least one valid and one invalid case.
+- [ ] **Encode generator**: seeds are each release case's `message` and `expect`. Mutate values at and past the
+  `patterns.json` limits; severity; code count and shape; timestamp, language, callsign and reference forms; freetext
+  with line breaks, U+FEFF, tabs, a leading or trailing space, a code-shaped first token, conventions typed into it;
+  a duration without `R03`; a designator without a `U` code; 199–201 UTF-8 bytes. Done: accepted and refused cases
+  for every field.
+- [ ] **Select by reference coverage**: `node:inspector` `Profiler.startPreciseCoverage({callCount: true, detailed:
+  true})`, `takePreciseCoverage` after each case. Features: covered `mecp.js` blocks with bucketed counts, plus an
+  output signature (valid or not, which conventions decoded; for encode, accepted or the refusal message), since V8
+  doesn't see inside regexes. Keep a case that adds a feature and mutate from the kept pool; stop after 3 rounds of
+  50k cases with no new feature. Done: both files in the low thousands, with seed and feature counts in the report.
+  Baseline (2027-01-01, a cruder generator): 0.24 ms per case under coverage; 20k blind decode inputs kept 68 cases
+  and 250 block features.
+- [ ] **Replay** (`fuzz.py` becomes the replayer): decode through the existing adapters (reference, r3akt,
+  mecp-dart, mesh-client, meshcore-tak-bridge, wadamesh, meshcore-one, meshcore-companion, lora-dash) plus a new
+  mecp-cpp adapter; encode through encode modes of the mecp-cpp and mecp-dart adapters and any other client with an
+  encoder. Compare with the expected values, normalised as `fuzz.py` does; shrink each departure (delete characters
+  for decode cases; drop fields or shorten freetext for encode cases), asking `oracle.mjs` for every shrunk
+  candidate's answer. Remove `fuzz.py`'s Python generator once the JS one replaces it. Done: every departure grouped
+  by (implementation, field or encode, how it departs).
+- [ ] **Report and propose**: `conformance/fuzz/reports/<date>.md` in the style of `reports/2026-12-28.md`. For
+  each new group, a contrib-cycle proposal against the client with a minimal input and the reference's answer,
+  framed as what the client decodes or encodes differently. Never name §6.6 collapse or canonical form as the cause
+  (MECP#111, ADR 0008). Done: proposals queued and the report pushed.
+- [ ] **Upstream** (stop for Blake): Blake picks where the tool lives in mecp-org/MECP (`check-freetext.mjs
+  --decode`, the [#58](https://github.com/mecp-org/MECP/pull/58) precedent, or a bin in `@mecp/mecp`). After it
+  merges, clients vendor the files: seeds for mecp-cpp's libFuzzer, a replay test in mecp-dart.
+
+On a new MECP release, rerun the steps from fetch through report against it.
+
 ## Fixes by client
 
 Failing vectors from the [conformance harness](conformance/reports/SUMMARY.md), grouped by root cause the way
