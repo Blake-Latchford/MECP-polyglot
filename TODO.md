@@ -234,12 +234,15 @@ Steps:
   against the release `schema.json` with ajv in strict mode.
   2027-01-01: `node oracle.mjs check` on v1.6.1: all 167 decode as released; encode gives 149 canonical forms,
   1 differing only in the GPS token (the encode path formats `expect.gps` numbers, freetext/README.md), refuses 8.
-- [ ] **Decode generator** (`mutators.mjs`): port `fuzz.py`'s mutators to JS by code point (no lone surrogates):
+- [x] **Decode generator** (`mutators.mjs`): port `fuzz.py`'s mutators to JS by code point (no lone surrogates):
   separators, trailing whitespace, claim order, GPS, timestamp, duration, user codes, length. Add pax leading zeros
   and the cap (#69, #75, #131), callsign and reference separators (#68, #76, #84), language subtags (#110), a
   code-shaped first freetext token (#137), an emoji before a claim (#132), the `eta` designator (#133), long code
   runs (#128) and inputs over 200 bytes. Seeds: release `tests.json` inputs; boundary values from release
   `patterns.json` `limits`, not hard-coded. Done: each mutator yields at least one valid and one invalid case.
+  2027-01-01: `node mutators.mjs decode --count 20000 --seed 1 --max-chain 1`: all 17 mutators yield both; 20000
+  records pass `schema.json`, none with a surrogate. v1.6.1 `patterns.json` has no pax or duration cap (#131 is
+  later), so those use `limits.cap`/`capMinutes` when present plus integer-width probes.
 - [ ] **Encode generator**: seeds are each release case's `message` and `expect`. Mutate values at and past the
   `patterns.json` limits; severity; code count and shape; timestamp, language, callsign and reference forms; freetext
   with line breaks, U+FEFF, tabs, a leading or trailing space, a code-shaped first token, conventions typed into it;
