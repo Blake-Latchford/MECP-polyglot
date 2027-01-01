@@ -238,7 +238,7 @@ Steps:
   against the release `schema.json` with ajv in strict mode.
   2027-01-01: `node oracle.mjs check` on v1.6.1: all 167 decode as released; encode gives 149 canonical forms,
   1 differing only in the GPS token (the encode path formats `expect.gps` numbers, freetext/README.md), refuses 8.
-- [ ] **Decode generator** (`generators.mjs`, fast-check; replaces `mutators.mjs`, which is deleted): arbitraries
+- [x] **Decode generator** (`generators.mjs`, fast-check; replaces `mutators.mjs`, which is deleted): arbitraries
   built from the release: each convention's decode patterns through `fc.stringMatching`, boundary values from
   `patterns.json` `limits` (plus integer-width probes while a release has no pax or duration cap), and the bug
   classes: pax leading zeros and the cap (#69, #75, #131), callsign and reference separators (#68, #76, #84), language
@@ -248,6 +248,9 @@ Steps:
   run reproducible. Done: every convention decodes in some cases and not in others, both valid and invalid messages
   occur, the output passes `schema.json`, and no input has a lone surrogate. The hand-written version it replaces
   (`550ca80`) had 17 mutators over the same classes.
+  2027-01-01: `node generators.mjs decode --count 20000 --seed 1` (2 s): 13436 MECP messages, 6564 not; every kind
+  (built, seeded, limit, long) gives both; each convention decodes in 397 (appDesignator) to 2918 (pax) of them;
+  all 20000 pass `schema.json`, none with a surrogate. `mutators.mjs` deleted.
 - [ ] **Encode generator** (`generators.mjs`): a `{message, expect}` arbitrary from the release's values: seeds are
   each case's `message` and `expect`; field values come from `fc.stringMatching` over the encode patterns plus near
   misses, limits, severity, code count and shape, freetext with line breaks, U+FEFF, tabs, a leading or trailing
