@@ -1,14 +1,16 @@
-// Decode-case generator: mutates the latest release's tests.json inputs and takes the
-// expected answer from oracle.mjs. Mutation works on code points, so no lone surrogate is
-// produced. Boundary values come from the release's patterns.json limits and the codec's
-// maxMessageBytes; integer widths (2^31, 2^53, 2^63, 2^64) are probes, not limits.
+// Case generator: mutates the latest release's tests.json inputs (decode) or each case's
+// message and expect (encode), and takes the expected answer from oracle.mjs. Mutation works
+// on code points, so no lone surrogate is produced. Boundary values come from the release's
+// patterns.json limits and the codec's maxMessageBytes; integer widths (2^31, 2^53, 2^63,
+// 2^64) are probes, not limits.
 //
-//   node mutators.mjs decode [--count N] [--seed S] [--max-chain K] [--out FILE]
+//   node mutators.mjs decode|encode [--count N] [--seed S] [--max-chain K] [--out FILE]
 //
-// Prints, for each mutator, how many cases containing it are MECP messages and how many aren't.
+// Prints, for each mutator, how many cases containing it decode as MECP messages or not
+// (decode), or are accepted or refused by the reference encoder (encode).
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { decodeCase, fetchRelease } from './oracle.mjs';
+import { decodeCase, encodeCase, fetchRelease } from './oracle.mjs';
 
 /** mulberry32: small, seedable, and the same on every Node. */
 export function randomSource(seed) {
@@ -262,14 +264,162 @@ export function mutateDecode(random, input, context, maxChain = 3) {
   return { input: text, chain };
 }
 
+// Encode mutators change one field of {message, expect} and keep each field's JSON type, so
+// typed implementations can read every case; out-of-range values stay in-type.
+function setExpect(fields, name, value) {
+  return { ...fields, expect: { ...fields.expect, [name]: value } };
+}
+
+function setMessage(fields, name, value) {
+  return { ...fields, message: { ...fields.message, [name]: value } };
+}
+
+function randomCode(random) {
+  return `${random.pick(Array.from('ABCDLMPRSTUXZ'))}${digits(random, 2)}`;
+}
+
+const encodeSeverity = (random, fields) => setMessage(fields, 'severity', random.pick([0, 1, 2, 3, -1, 4, 9]));
+
+function encodeCodes(random, fields) {
+  const codes = fields.message.codes;
+  const form = random.pick(['none', 'one', 'many', 'duplicate', 'shape', 'unsorted']);
+  const value = {
+    none: [],
+    one: [randomCode(random)],
+    many: Array.from({ length: random.pick([37, 38, 48, 49, 50, 60]) }, () => randomCode(random)),
+    duplicate: codes.length ? [...codes, codes[0]] : ['A01', 'A01'],
+    shape: [...codes, random.pick(['a01', 'A1', 'A001', 'AA1', '01A', 'A0\u0661', ''])],
+    unsorted: [...codes, 'Z99', 'A01'],
+  }[form];
+  return setMessage(fields, 'codes', value);
+}
+
+function encodeFreetext(random, fields, context) {
+  const freetext = fields.message.freetext;
+  const form = random.pick(['break', 'bom', 'tab', 'lead', 'trail', 'code', 'convention', 'bytes', 'unicode']);
+  if (form === 'bytes') {
+    const target = context.maxBytes + random.pick([-1, 0, 1]);
+    const base = context.codec.encode({ ...fields.message, ...fields.expect, freetext: '' }, 1e6);
+    if (!base.ok) return setMessage(fields, 'freetext', padToBytes(freetext || 'x', random.pick(['a', '\u00e9']), target));
+    const room = target - base.bytes - 1;
+    return setMessage(fields, 'freetext', room > 0 ? padToBytes('', random.pick(['a', 'x y', '\u00e9', '\u20ac']), room) : 'x');
+  }
+  const value = {
+    break: `${freetext || 'a'}${random.pick(['\n', '\r', '\r\n', '\u2028', '\u2029', '\u0085', '\f'])}b`,
+    bom: random.pick([`\ufeff${freetext || 'a'}`, `${freetext || 'a'}\ufeff`, 'a\ufeffb']),
+    tab: `${freetext || 'a'}\tb`,
+    lead: ` ${freetext || 'a'}`,
+    trail: `${freetext || 'a'} `,
+    code: `${random.pick(['I75', 'B01', 'M01', 'B52', 'U04'])} ${freetext || 'blocked'}`,
+    convention: [random.pick(['4pax', '48.1,2.3', '@0630', '@de', '~OK1ABC', '#hut', '45min', 'rem', '5 people']), freetext]
+      .filter(Boolean).join(' '),
+    unicode: `${freetext || 'a'} ${random.pick(EMOJI)} ${random.pick(WHITESPACE)}x`,
+  }[form];
+  return setMessage(fields, 'freetext', value);
+}
+
+function encodeAppDesignator(random, fields, context) {
+  const letter = context.patterns.appDesignator.scopeCategory;
+  const value = random.pick(['rem', 'eta', 'REM', '1ab', 'a_b', 'a-b', 'a', 'a'.repeat(32), 'a'.repeat(33), '']);
+  const withScope = random.chance(0.7);
+  const codes = fields.message.codes.filter((code) => !code.startsWith(letter));
+  return setExpect(setMessage(fields, 'codes', withScope ? [...codes, `${letter}04`] : codes.length ? codes : ['A01']),
+    'appDesignator', value);
+}
+
+function encodeGps(random, fields, context) {
+  const { lat, lon } = context.patterns.gps.limits;
+  const value = (limit) => random.pick([limit.min, limit.max, limit.min - 1e-6, limit.max + 1e-6, 0,
+    48.8566125, 48.85661249999999, 1 / 3, -0.0000005, limit.max - 0.0000005]);
+  return setExpect(fields, 'gps', { lat: value(lat), lon: value(lon) });
+}
+
+const encodeTimestamp = (random, fields) => setExpect(fields, 'timestamp', random.pick(['06:30', '0630', '@0630',
+  '6:30', '24:00', '23:59', '23:60', '00:00', '2400', '12:5', 'x', '']));
+
+const encodeLanguage = (random, fields) => setExpect(fields, 'language', random.pick(['de', 'DE', 'de_AT', '@de',
+  'e', 'zh-W', 'zh-TW', 'es-419', 'yue', 'abcd', 'en-abcdefghi', 'en-', 'en--us', '']));
+
+function encodeCallsign(random, fields, context) {
+  const { maxLength } = context.patterns.callsign.limits;
+  return setExpect(fields, 'callsign', random.pick(['ok1abc', '~OK1ABC', 'A'.repeat(maxLength), 'A'.repeat(maxLength + 1),
+    `${'A'.repeat(maxLength - 2)}/B`, 'A//B', '/A', 'A/', 'A\u00c9', 'A-1', '']));
+}
+
+const encodeReference = (random, fields) => setExpect(fields, 'reference', random.pick(['Base_Camp', '#hut', '_x',
+  'x-', 'a--b', 'a__b', 'A B', 'a.b', '\u00e9', '']));
+
+function encodePax(random, fields, context) {
+  const { cap } = context.patterns.pax.limits;
+  return setExpect(fields, 'pax', random.pick([0, 1, 2, -1, 1.5, 2 ** 31 - 1, 2 ** 31, 2 ** 53, ...(cap ? [cap, cap + 1] : [])]));
+}
+
+function encodeDuration(random, fields, context) {
+  const { minMinutes, capMinutes } = context.patterns.duration.limits;
+  const scope = context.patterns.duration.scope;
+  const value = random.pick([minMinutes - 1, minMinutes, 45, 90, 1440, 1.5, -5, 2 ** 31 - 1, 2 ** 31, 2 ** 53,
+    ...(capMinutes ? [capMinutes, capMinutes + 1] : [])]);
+  const codes = fields.message.codes.filter((code) => code !== scope);
+  const withScope = random.chance(0.7);
+  return setExpect(setMessage(fields, 'codes', withScope ? [...codes, scope] : codes.length ? codes : ['A01']),
+    'duration', value);
+}
+
+export const ENCODE_MUTATORS = { severity: encodeSeverity, codes: encodeCodes, freetext: encodeFreetext,
+  appDesignator: encodeAppDesignator, gps: encodeGps, timestamp: encodeTimestamp, language: encodeLanguage,
+  callsign: encodeCallsign, reference: encodeReference, pax: encodePax, duration: encodeDuration };
+
+export function encodeContext(release) {
+  return { seeds: release.tests.filter((test) => test.message).map(({ message, expect }) => ({ message, expect })),
+    patterns: release.patterns, maxBytes: release.codec.maxMessageBytes, codec: release.codec };
+}
+
+/** One mutant of fields ({message, expect}): {fields, chain}. */
+export function mutateEncode(random, fields, context, maxChain = 3) {
+  const names = Object.keys(ENCODE_MUTATORS);
+  const steps = 1 + random.int(maxChain);
+  const chain = [];
+  let mutant = fields;
+  for (let step = 0; step < steps; step++) {
+    const name = random.pick(names);
+    mutant = ENCODE_MUTATORS[name](random, mutant, context);
+    chain.push(name);
+  }
+  return { fields: mutant, chain };
+}
+
 function option(argv, name, fallback) {
   const index = argv.indexOf(name);
   return index === -1 ? fallback : argv[index + 1];
 }
 
+const KINDS = {
+  decode: {
+    mutators: DECODE_MUTATORS,
+    context: decodeContext,
+    outcomes: ['valid', 'invalid'],
+    make(random, context, release, maxChain, title) {
+      const { input, chain } = mutateDecode(random, random.pick(context.seeds), context, maxChain);
+      const record = decodeCase(release.codec, input, title(chain));
+      return { record, chain, outcome: record.expect ? 'valid' : 'invalid' };
+    },
+  },
+  encode: {
+    mutators: ENCODE_MUTATORS,
+    context: encodeContext,
+    outcomes: ['accepted', 'refused'],
+    make(random, context, release, maxChain, title) {
+      const { fields, chain } = mutateEncode(random, random.pick(context.seeds), context, maxChain);
+      const record = encodeCase(release.codec, { title: title(chain), ...fields });
+      return { record, chain, outcome: record.canonical === null ? 'refused' : 'accepted' };
+    },
+  },
+};
+
 async function main(argv) {
-  if (argv[0] !== 'decode') {
-    console.error('usage: node mutators.mjs decode [--count N] [--seed S] [--max-chain K] [--out FILE]');
+  const kind = KINDS[argv[0]];
+  if (!kind) {
+    console.error('usage: node mutators.mjs decode|encode [--count N] [--seed S] [--max-chain K] [--out FILE]');
     process.exitCode = 2;
     return;
   }
@@ -278,21 +428,24 @@ async function main(argv) {
   const maxChain = Number(option(argv, '--max-chain', 3));
   const out = option(argv, '--out', null);
   const release = await fetchRelease();
-  const context = decodeContext(release);
+  const context = kind.context(release);
   const random = randomSource(seed);
-  const tally = Object.fromEntries(Object.keys(DECODE_MUTATORS).map((name) => [name, { valid: 0, invalid: 0 }]));
+  const tally = Object.fromEntries(Object.keys(kind.mutators).map((name) =>
+    [name, Object.fromEntries(kind.outcomes.map((outcome) => [outcome, 0]))]));
   const records = [];
   for (let index = 0; index < count; index++) {
-    const { input, chain } = mutateDecode(random, random.pick(context.seeds), context, maxChain);
-    const record = decodeCase(release.codec, input, `generated: ${chain.join('+')} #${index}`);
-    for (const name of new Set(chain)) tally[name][record.expect ? 'valid' : 'invalid']++;
+    const { record, chain, outcome } = kind.make(random, context, release, maxChain,
+      (names) => `generated: ${names.join('+')} #${index}`);
+    for (const name of new Set(chain)) tally[name][outcome]++;
     records.push(JSON.stringify(record));
   }
   const text = records.join('\n') + '\n';
   if (out) writeFileSync(out, text);
   else process.stdout.write(text);
-  console.error(`${release.tag}: ${count} decode cases, seed ${seed}`);
-  for (const [name, { valid, invalid }] of Object.entries(tally)) console.error(`  ${name}: ${valid} valid, ${invalid} invalid`);
+  console.error(`${release.tag}: ${count} ${argv[0]} cases, seed ${seed}`);
+  for (const [name, counts] of Object.entries(tally)) {
+    console.error(`  ${name}: ${kind.outcomes.map((outcome) => `${counts[outcome]} ${outcome}`).join(', ')}`);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main(process.argv.slice(2));

@@ -243,11 +243,13 @@ Steps:
   2027-01-01: `node mutators.mjs decode --count 20000 --seed 1 --max-chain 1`: all 17 mutators yield both; 20000
   records pass `schema.json`, none with a surrogate. v1.6.1 `patterns.json` has no pax or duration cap (#131 is
   later), so those use `limits.cap`/`capMinutes` when present plus integer-width probes.
-- [ ] **Encode generator**: seeds are each release case's `message` and `expect`. Mutate values at and past the
+- [x] **Encode generator**: seeds are each release case's `message` and `expect`. Mutate values at and past the
   `patterns.json` limits; severity; code count and shape; timestamp, language, callsign and reference forms; freetext
   with line breaks, U+FEFF, tabs, a leading or trailing space, a code-shaped first token, conventions typed into it;
   a duration without `R03`; a designator without a `U` code; 199–201 UTF-8 bytes. Done: accepted and refused cases
   for every field.
+  2027-01-01: `node mutators.mjs encode --count 20000 --seed 1 --max-chain 1`: all 11 fields accepted and refused,
+  each mostly for its own reason; byte-limit cases land on 199, 200 and 201 bytes. Values keep their JSON type.
 - [ ] **Select by reference coverage**: `node:inspector` `Profiler.startPreciseCoverage({callCount: true, detailed:
   true})`, `takePreciseCoverage` after each case. Features: covered `mecp.js` blocks with bucketed counts, plus an
   output signature (valid or not, which conventions decoded; for encode, accepted or the refusal message), since V8
