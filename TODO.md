@@ -286,6 +286,10 @@ Steps:
   (`fc.string({unit: 'binary'})` shrinks a corpus input without context; the encode arbitrary shrinks fields) while
   the implementation still departs, asking `oracle.mjs` for every candidate's answer. Remove `fuzz.py`'s Python
   generator and shrinker. Done: every departure grouped by (implementation, field or encode, how it departs).
+  In progress 2027-01-01: `fuzz.py` replays both files and `cpp-adapter/` decodes and encodes with a snapshot of
+  mecp-cpp `main`; the Python generator and shrinker are gone. Next: fast-check shrinking (encode groups stay one
+  per changed-field list until then), a mecp-dart encode mode, snapshots and builds for the other decoders.
+  `reference-adapter.mjs` is now unused; it is outside this list, so deleting it waits for Blake.
 - [ ] **Report and propose**: `conformance/fuzz/reports/<date>.md` in the style of `reports/2026-12-28.md`. For
   each new group, a contrib-cycle proposal against the client with a minimal input and the reference's answer,
   framed as what the client decodes or encodes differently. Never name §6.6 collapse or canonical form as the cause
