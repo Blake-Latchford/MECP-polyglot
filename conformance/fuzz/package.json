@@ -1,0 +1,12 @@
+{
+  "name": "mecp-polyglot-fuzz",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@jazzer.js/core": "4.0.0",
+    "fast-check": "5.0.1"
+  }
+}

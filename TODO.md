@@ -199,7 +199,9 @@ Fixed decisions:
   Never `main`, a local MECP checkout, or a client's vendored copy. Refuse unless `manifest.schemaVersion` is 3 and
   the package's `protocolVersion` equals the manifest's. Today: v1.6.1, `@mecp/mecp@1.6.1`.
 - No round-trip or idempotence checks: each case's expected value is the reference's output.
-- Cases are chosen by coverage of the reference, not libFuzzer (which helps only C/C++).
+- Cases are chosen by coverage of the reference `mecp.js`, through Jazzer.js (libFuzzer in Node), never by a
+  client's coverage. Generation and shrinking use fast-check. Both are dev dependencies pinned in
+  `conformance/fuzz/package-lock.json` (Blake, 2027-01-01: don't reinvent what maintained npm packages do).
 - No vendoring into client repos before the tool is merged into mecp-org/MECP.
 - Out of scope: the mecp-cpp Builder fuzz target, and bytes that aren't valid UTF-8.
 
@@ -207,20 +209,22 @@ Deferred (don't act or ask): Blake's question on [MECP#137](https://github.com/m
 encoder emit conventions typed into freetext?); record such cases with the reference's answer. Where the tool lives
 upstream is decided at the last step.
 
-The loop may, alone: create and edit `conformance/fuzz/oracle.mjs`, `conformance/fuzz/mutators.mjs`,
+The loop may, alone: create and edit `conformance/fuzz/oracle.mjs`, `conformance/fuzz/generators.mjs`,
+`conformance/fuzz/target.mjs`, `conformance/fuzz/package.json`, `conformance/fuzz/package-lock.json`,
 `conformance/fuzz/cpp-adapter/`, `conformance/fuzz/dart-adapter/`, `conformance/fuzz/fuzz.py` and
-`conformance/fuzz/reports/`; add a cache path to `.gitignore`; edit this section; commit and push polyglot with its
-own messages (`git commit` and `git push` as separate calls); use `git archive` snapshots of clients in the session
-scratchpad and Docker builds. Anything else needs Blake: other repos, any issue, PR or comment, or another file.
-Client findings go to contrib-cycle proposals, one open item per target. Stop and ask Blake when a deferred decision
-blocks, the release's `schemaVersion` or case shape changes, a step needs something outside this list, or the last
-step is reached.
+`conformance/fuzz/reports/`; delete `conformance/fuzz/mutators.mjs` once `generators.mjs` replaces it; add the
+fuzz directory's cache and `node_modules/` to `.gitignore`; add or update npm dev dependencies for this work; edit
+this section; commit and push polyglot with its own messages (`git commit` and `git push` as separate calls); use
+`git archive` snapshots of clients in the session scratchpad and Docker builds. Anything else needs Blake: other
+repos, any issue, PR or comment, or another file. Client findings go to contrib-cycle proposals, one open item per
+target. Stop and ask Blake when a deferred decision blocks, the release's `schemaVersion` or case shape changes, a
+step needs something outside this list, or the last step is reached.
 
 Outputs, generated and not committed (reproducible from `--seed` and the release tag), as JSON Lines:
 
 - `decode.jsonl`: each line a valid schemaVersion 3 case `{title, input, expect, message, canonical}`, from
-  `decode(input)`'s `conventions`, `message` and `canonical` (all three `null` when not an MECP message); `title` is
-  `generated: <mutator chain> #<n>`.
+  `decode(input)`'s `conventions`, `message` and `canonical` (all three `null` when not an MECP message); `title`
+  starts with `generated:` and names the generator or corpus file.
 - `encode.jsonl`: each line `{title, message, expect, canonical}`, where `canonical` is
   `encode({...message, ...expect})`'s `text` when `ok`, else `null`. An implementation passes on that exact text, or
   by refusing anywhere (setter, constructor or encode).
@@ -234,36 +238,40 @@ Steps:
   against the release `schema.json` with ajv in strict mode.
   2027-01-01: `node oracle.mjs check` on v1.6.1: all 167 decode as released; encode gives 149 canonical forms,
   1 differing only in the GPS token (the encode path formats `expect.gps` numbers, freetext/README.md), refuses 8.
-- [x] **Decode generator** (`mutators.mjs`): port `fuzz.py`'s mutators to JS by code point (no lone surrogates):
-  separators, trailing whitespace, claim order, GPS, timestamp, duration, user codes, length. Add pax leading zeros
-  and the cap (#69, #75, #131), callsign and reference separators (#68, #76, #84), language subtags (#110), a
-  code-shaped first freetext token (#137), an emoji before a claim (#132), the `eta` designator (#133), long code
-  runs (#128) and inputs over 200 bytes. Seeds: release `tests.json` inputs; boundary values from release
-  `patterns.json` `limits`, not hard-coded. Done: each mutator yields at least one valid and one invalid case.
-  2027-01-01: `node mutators.mjs decode --count 20000 --seed 1 --max-chain 1`: all 17 mutators yield both; 20000
-  records pass `schema.json`, none with a surrogate. v1.6.1 `patterns.json` has no pax or duration cap (#131 is
-  later), so those use `limits.cap`/`capMinutes` when present plus integer-width probes.
-- [x] **Encode generator**: seeds are each release case's `message` and `expect`. Mutate values at and past the
-  `patterns.json` limits; severity; code count and shape; timestamp, language, callsign and reference forms; freetext
-  with line breaks, U+FEFF, tabs, a leading or trailing space, a code-shaped first token, conventions typed into it;
-  a duration without `R03`; a designator without a `U` code; 199–201 UTF-8 bytes. Done: accepted and refused cases
-  for every field.
-  2027-01-01: `node mutators.mjs encode --count 20000 --seed 1 --max-chain 1`: all 11 fields accepted and refused,
-  each mostly for its own reason; byte-limit cases land on 199, 200 and 201 bytes. Values keep their JSON type.
-- [ ] **Select by reference coverage**: `node:inspector` `Profiler.startPreciseCoverage({callCount: true, detailed:
-  true})`, `takePreciseCoverage` after each case. Features: covered `mecp.js` blocks with bucketed counts, plus an
-  output signature (valid or not, which conventions decoded; for encode, accepted or the refusal message), since V8
-  doesn't see inside regexes. Keep a case that adds a feature and mutate from the kept pool; stop after 3 rounds of
-  50k cases with no new feature. Done: both files in the low thousands, with seed and feature counts in the report.
-  Baseline (2027-01-01, a cruder generator): 0.24 ms per case under coverage; 20k blind decode inputs kept 68 cases
-  and 250 block features.
+- [ ] **Decode generator** (`generators.mjs`, fast-check; replaces `mutators.mjs`, which is deleted): arbitraries
+  built from the release: each convention's decode patterns through `fc.stringMatching`, boundary values from
+  `patterns.json` `limits` (plus integer-width probes while a release has no pax or duration cap), and the bug
+  classes: pax leading zeros and the cap (#69, #75, #131), callsign and reference separators (#68, #76, #84), language
+  subtags (#110), a code-shaped first freetext token (#137), an emoji before a claim (#132), the `eta` designator
+  (#133), long code runs (#128), input over 200 bytes, §6.6 whitespace, §6.1 rule 4 boundaries and other separators,
+  trailing whitespace and line endings. Messages combine these with the release `tests.json` inputs; `--seed` makes a
+  run reproducible. Done: every convention decodes in some cases and not in others, both valid and invalid messages
+  occur, the output passes `schema.json`, and no input has a lone surrogate. The hand-written version it replaces
+  (`550ca80`) had 17 mutators over the same classes.
+- [ ] **Encode generator** (`generators.mjs`): a `{message, expect}` arbitrary from the release's values: seeds are
+  each case's `message` and `expect`; field values come from `fc.stringMatching` over the encode patterns plus near
+  misses, limits, severity, code count and shape, freetext with line breaks, U+FEFF, tabs, a leading or trailing
+  space, a code-shaped first token and conventions typed into it, a duration without `R03`, a designator without a
+  `U` code, and 199–201 UTF-8 bytes. Values keep their JSON type. Done: accepted and refused cases for every field.
+  The hand-written version it replaces: `635ec88`.
+- [ ] **Select with Jazzer.js** (`target.mjs`): fuzz functions `fuzzDecode` (bytes as UTF-8 text; invalid UTF-8 is
+  ignored) and `fuzzEncode` (bytes to fields through `FuzzedDataProvider`, picking from value lists the encode
+  generator draws with a fixed seed, so a corpus file maps back to its fields). Instrument only the release's
+  `mecp.js` (`--includes`). Each reports its output signature through `exploreState` with `-use_value_profile=1`:
+  valid or not and which conventions decoded; for encode, the conventions encoded and whether at the byte limit, or
+  the refusal message. Seeds: the release cases plus generator output; a dictionary of tokens from the release's
+  patterns. Run in fixed-length chunks until 3 chunks add no feature, then `-merge=1` into a minimal corpus and
+  annotate it with `oracle.mjs`. Done: both files written, with seed, run time and feature counts in the report.
+  Baseline from the hand-written selection (2027-01-01, not committed): decode kept 382 cases with 838 features from
+  544k cases; encode 509 cases with 580 features after 26 rounds, stopped at the switch. Jazzer.js ran about 9,700
+  decode cases/s against v1.6.1.
 - [ ] **Replay** (`fuzz.py` becomes the replayer): decode through the existing adapters (reference, r3akt,
   mecp-dart, mesh-client, meshcore-tak-bridge, wadamesh, meshcore-one, meshcore-companion, lora-dash) plus a new
   mecp-cpp adapter; encode through encode modes of the mecp-cpp and mecp-dart adapters and any other client with an
-  encoder. Compare with the expected values, normalised as `fuzz.py` does; shrink each departure (delete characters
-  for decode cases; drop fields or shorten freetext for encode cases), asking `oracle.mjs` for every shrunk
-  candidate's answer. Remove `fuzz.py`'s Python generator once the JS one replaces it. Done: every departure grouped
-  by (implementation, field or encode, how it departs).
+  encoder. Compare with the expected values, normalised as `fuzz.py` does. Shrink each departure with fast-check
+  (`fc.string({unit: 'binary'})` shrinks a corpus input without context; the encode arbitrary shrinks fields) while
+  the implementation still departs, asking `oracle.mjs` for every candidate's answer. Remove `fuzz.py`'s Python
+  generator and shrinker. Done: every departure grouped by (implementation, field or encode, how it departs).
 - [ ] **Report and propose**: `conformance/fuzz/reports/<date>.md` in the style of `reports/2026-12-28.md`. For
   each new group, a contrib-cycle proposal against the client with a minimal input and the reference's answer,
   framed as what the client decodes or encodes differently. Never name §6.6 collapse or canonical form as the cause
