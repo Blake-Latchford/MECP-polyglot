@@ -1,7 +1,7 @@
 // fast-check arbitraries for MECP decode inputs and encode fields, built from the latest release:
 // its tests.json cases, its patterns.json decode and encode patterns and limits, and its codec's
-// maxMessageBytes. The expected answer comes from oracle.mjs. Integer widths (2^31, 2^53, 2^63, 2^64) are probes,
-// not limits.
+// maxMessageBytes. The expected answer comes from oracle.mjs. Integer widths (2^31, 2^53, 2^63,
+// 2^64) are probes, not limits.
 //
 //   node generators.mjs decode|encode [--count N] [--seed S] [--out FILE]
 //
@@ -37,14 +37,36 @@ function padToBytes(text, fill, target) {
   return points.join('');
 }
 
+/**
+ * Coordinates written at the edge of a GPS limit: the limit plus 1 in the 6th to 20th decimal
+ * (past it as written, though a double may read it as the limit itself), the limit with
+ * trailing zeros, and values whose 7th decimal rounds onto or past it (§6.6 rounds to 6).
+ */
+function coordinateEdge({ min, max }) {
+  const limits = [max, min].map((limit) => (limit < 0 ? `-${-limit}` : String(limit)));
+  return fc.oneof(
+    fc.tuple(fc.constantFrom(...limits), fc.integer({ min: 5, max: 19 })).map(([limit, zeros]) => `${limit}.${'0'.repeat(zeros)}1`),
+    fc.tuple(fc.constantFrom(...limits), fc.integer({ min: 1, max: 20 })).map(([limit, zeros]) => `${limit}.${'0'.repeat(zeros)}`),
+    fc.tuple(fc.constantFrom(...limits), fc.constantFrom('.0000005', '.0000004', '.00000049999', '.0000005000001'))
+      .map(([limit, fraction]) => `${limit}${fraction}`),
+    fc.tuple(fc.constantFrom(max - 1, -(max - 1)), fc.constantFrom('.9999995', '.9999994', '.99999949', '.9999995000001'))
+      .map(([whole, fraction]) => `${whole}${fraction}`),
+  );
+}
+
+/** Coordinates whose 7th decimal is a rounding tie, or just either side of one. */
+const coordinateTie = fc.tuple(fc.constantFrom('', '-'), fc.integer({ min: 0, max: 89 }), digits(6, 6),
+  fc.constantFrom('5', '50', '49999999', '5000001')).map(([sign, whole, six, tail]) => `${sign}${whole}.${six}${tail}`);
+
 /** Values at and near the release's limits, and the forms past bugs turned on. */
 function boundaryTokens(patterns) {
   const { lat, lon } = patterns.gps.limits;
-  const coordinate = ({ min, max }) => fc.tuple(
-    fc.constantFrom('', '', '-', '+', '\u2212', min < 0 ? '-' : ''),
-    fc.oneof(fc.constantFrom(0, 1, max - 1, max, max + 1), fc.integer({ min: 0, max })),
+  const coordinate = (limits) => fc.oneof({ weight: 3, arbitrary: fc.tuple(
+    fc.constantFrom('', '', '-', '+', '\u2212', limits.min < 0 ? '-' : ''),
+    fc.oneof(fc.constantFrom(0, 1, limits.max - 1, limits.max, limits.max + 1), fc.integer({ min: 0, max: limits.max })),
     fc.oneof(fc.constant(''), fc.constant('.'), digits(1, 20).map((fraction) => `.${fraction}`)),
-  ).map(([sign, whole, fraction]) => `${sign}${whole}${fraction}`);
+  ).map(([sign, whole, fraction]) => `${sign}${whole}${fraction}`) },
+  { weight: 1, arbitrary: coordinateEdge(limits) }, { weight: 1, arbitrary: coordinateTie });
   const gps = fc.tuple(coordinate(lat), fc.constantFrom(',', ',', ', ', ',  ', ';', ' ,', ',\u00a0', '\uff0c'),
     coordinate(lon)).map((parts) => parts.join(''));
 
@@ -242,6 +264,17 @@ function fieldChanges(release) {
   };
 }
 
+/** Seeds and a fixed sample of each field change, so a fuzzer's bytes map to the same fields
+ * every time they are replayed against the same release. */
+export async function encodeChoices(release, seed = 1, perChange = 64) {
+  const seeds = release.tests.filter((test) => test.message).map(({ message, expect }) => ({ message, expect }));
+  const changes = {};
+  for (const [name, arbitrary] of Object.entries(fieldChanges(release))) {
+    changes[name] = await fc.sample(arbitrary, { numRuns: perChange, seed });
+  }
+  return { seeds, changes };
+}
+
 export function encodeArbitrary(release) {
   const seeds = release.tests.filter((test) => test.message).map(({ message, expect }) => ({ message, expect }));
   const changes = fieldChanges(release);
@@ -250,6 +283,69 @@ export function encodeArbitrary(release) {
     kind: steps.map((step) => step.name).join('+'),
     fields: steps.reduce((fields, step) => step.apply(fields), seed),
   }));
+}
+
+// Boundary classes are kept beside the coverage-selected cases: the reference takes the same code
+// path for 90 and 45, so coverage can't tell a boundary value from any other on the same side of
+// a check, and that is where implementations part ways (Blake, 2027-01-01).
+const NEAR_CAP = (cap) => [cap - 1, cap, cap + 1, 2 ** 31 - 1, 2 ** 31, 2 ** 32, 2 ** 53].filter((value, index, all) =>
+  value > 0 && all.indexOf(value) === index);
+
+/** Decode inputs by boundary class, each an arbitrary of wire strings. */
+export function decodeBoundaryClasses(release) {
+  const { patterns, tests } = release;
+  const maxBytes = release.codec.maxMessageBytes;
+  const { lat, lon } = patterns.gps.limits;
+  const scope = patterns.duration.scope;
+  const codes = [...new Set(tests.flatMap((test) => test.message?.codes ?? []))];
+  const head = fc.tuple(fc.constantFrom('0', '1', '2', '3'), fc.constantFrom(...codes)).map(([level, code]) => `MECP/${level}/${code}`);
+  const plainLat = fc.constantFrom('48.8566', '-33.8688', '0.0');
+  const plainLon = fc.constantFrom('2.3522', '-70.6693', '0.0');
+  const gps = (latitude, longitude) => fc.tuple(head, latitude, fc.constantFrom(',', ', '), longitude)
+    .map(([start, a, between, b]) => `${start} ${a}${between}${b}`);
+  const paxCap = patterns.pax.limits.cap ?? 2 ** 31 - 1;
+  const minutesCap = patterns.duration.limits.capMinutes ?? 2 ** 31 - 1;
+  const durations = NEAR_CAP(minutesCap).flatMap((minutes) => [`${minutes}min`, `${Math.floor(minutes / 60)}h`,
+    `${Math.ceil(minutes / 60)}h`, `${Math.floor(minutes / 1440)}d`, `${Math.ceil(minutes / 1440)}d`]);
+  return {
+    'gps latitude limit': gps(coordinateEdge(lat), plainLon),
+    'gps longitude limit': gps(plainLat, coordinateEdge(lon)),
+    'gps rounding tie': gps(coordinateTie, coordinateTie),
+    'pax cap': fc.tuple(head, fc.constantFrom(...NEAR_CAP(paxCap)), fc.constantFrom('', '0', '00'), fc.constantFrom('pax', ' pax'))
+      .map(([start, n, zeros, unit]) => `${start} ${zeros}${n}${unit}`),
+    'duration cap': fc.tuple(head, fc.constantFrom(...durations), fc.constantFrom('', 'ETA '))
+      .map(([start, value, prefix]) => `${start.replace(/\/[A-Z][0-9]{2}$/, `/${scope}`)} ${prefix}${value}`),
+    'byte limit': fc.tuple(fc.constantFrom(...tests.filter((test) => test.message).map((test) => test.input)),
+      fc.integer({ min: -1, max: 1 }), fc.constantFrom('a', 'x ', '\u00e9', '\u20ac', '\u{1F600}'))
+      .filter(([input]) => bytes(input) < maxBytes - 4)
+      .map(([input, offset, fill]) => padToBytes(`${input.trimEnd()} `, fill, maxBytes + offset)),
+  };
+}
+
+/** Encode fields by boundary class, each an arbitrary of {message, expect}. */
+export function encodeBoundaryClasses(release) {
+  const { patterns, tests } = release;
+  const { lat, lon } = patterns.gps.limits;
+  const scope = patterns.duration.scope;
+  const codes = [...new Set(tests.flatMap((test) => test.message?.codes ?? []))].filter((code) => code !== scope);
+  const message = fc.tuple(fc.integer({ min: 0, max: 3 }), fc.constantFrom(...codes))
+    .map(([severity, code]) => ({ severity, codes: [code], freetext: '' }));
+  const edges = ({ min, max }) => fc.constantFrom(max, min, max + Number.EPSILON * max, min - Number.EPSILON * max,
+    max - 0.0000005, max - 0.0000004, max + 0.0000004, max + 0.0000005, max + 1e-6, min - 1e-6, -(max - 0.0000005));
+  const ties = fc.constantFrom(48.8566125, 48.85661249999999, 0.0000005, -0.0000005, 1.0000015, 2.5e-7, 179.9999995);
+  const at = (expect) => fc.tuple(message, expect).map(([start, fields]) => ({ message: start, expect: fields }));
+  const paxCap = patterns.pax.limits.cap ?? 2 ** 31 - 1;
+  const minutesCap = patterns.duration.limits.capMinutes ?? 2 ** 31 - 1;
+  const limit = fieldChanges(release).limit;
+  return {
+    'gps latitude limit': at(fc.record({ gps: fc.record({ lat: edges(lat), lon: fc.constantFrom(2.3522, -70.6693) }) })),
+    'gps longitude limit': at(fc.record({ gps: fc.record({ lat: fc.constantFrom(48.8566, -33.8688), lon: edges(lon) }) })),
+    'gps rounding tie': at(fc.record({ gps: fc.record({ lat: ties.filter((value) => Math.abs(value) <= lat.max), lon: ties }) })),
+    'pax cap': at(fc.record({ pax: fc.constantFrom(...NEAR_CAP(paxCap)) })),
+    'duration cap': at(fc.record({ duration: fc.constantFrom(...NEAR_CAP(minutesCap)) }))
+      .map((fields) => ({ ...fields, message: { ...fields.message, codes: [...fields.message.codes, scope] } })),
+    'byte limit': fc.tuple(message, limit).map(([start, apply]) => apply({ message: start, expect: {} })),
+  };
 }
 
 function option(argv, name, fallback) {

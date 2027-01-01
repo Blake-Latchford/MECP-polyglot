@@ -202,6 +202,9 @@ Fixed decisions:
 - Cases are chosen by coverage of the reference `mecp.js`, through Jazzer.js (libFuzzer in Node), never by a
   client's coverage. Generation and shrinking use fast-check. Both are dev dependencies pinned in
   `conformance/fuzz/package-lock.json` (Blake, 2027-01-01: don't reinvent what maintained npm packages do).
+- Each output also keeps a fixed, seeded, labelled sample of boundary cases outside the merge (GPS latitude and
+  longitude limits, GPS rounding ties, the pax and duration caps, the byte limit): coverage can't tell 90 from 45,
+  and boundaries are where implementations part ways (Blake, 2027-01-01).
 - No vendoring into client repos before the tool is merged into mecp-org/MECP.
 - Out of scope: the mecp-cpp Builder fuzz target, and bytes that aren't valid UTF-8.
 
@@ -260,17 +263,22 @@ Steps:
   2027-01-01: `node generators.mjs encode --count 20000 --seed 1` (0.5 s): of cases changing one field, all 11
   fields plus the byte-limit change are accepted and refused, each mostly for its own reason; byte-limit cases land
   on 199–201 bytes (197–198 when a 3-byte fill can't hit it); no generated number serialises as `null`.
-- [ ] **Select with Jazzer.js** (`target.mjs`): fuzz functions `fuzzDecode` (bytes as UTF-8 text; invalid UTF-8 is
+- [x] **Select with Jazzer.js** (`target.mjs`): fuzz functions `fuzzDecode` (bytes as UTF-8 text; invalid UTF-8 is
   ignored) and `fuzzEncode` (bytes to fields through `FuzzedDataProvider`, picking from value lists the encode
   generator draws with a fixed seed, so a corpus file maps back to its fields). Instrument only the release's
   `mecp.js` (`--includes`). Each reports its output signature through `exploreState` with `-use_value_profile=1`:
   valid or not and which conventions decoded; for encode, the conventions encoded and whether at the byte limit, or
   the refusal message. Seeds: the release cases plus generator output; a dictionary of tokens from the release's
   patterns. Run in fixed-length chunks until 3 chunks add no feature, then `-merge=1` into a minimal corpus and
-  annotate it with `oracle.mjs`. Done: both files written, with seed, run time and feature counts in the report.
+  annotate it with `oracle.mjs`, then add 40 sampled cases per boundary class (titled `boundary: <class> #<n>`).
+  Done: both files written, with seed, run time and feature counts in the report.
   Baseline from the hand-written selection (2027-01-01, not committed): decode kept 382 cases with 838 features from
   544k cases; encode 509 cases with 580 features after 26 rounds, stopped at the switch. Jazzer.js ran about 9,700
   decode cases/s against v1.6.1.
+  2027-01-01, seed 1, v1.6.1: decode 8 chunks of 60 s (493 s), 265 edges, 1416 features, 505 cases beyond the release
+  plus 231 boundary (736); encode 4 chunks (247 s), 114 edges, 993 features, 511 plus 235 boundary (746); decode
+  output passes `schema.json`. Jazzer.js 4.0.0 `exploreState` is broken (jazzer.js#907: drops numbers, throws on
+  strings), so `target.mjs` calls the tracer it wraps, `fuzzer.tracer.tracePcIndir`; `@jazzer.js/fuzzer` is pinned.
 - [ ] **Replay** (`fuzz.py` becomes the replayer): decode through the existing adapters (reference, r3akt,
   mecp-dart, mesh-client, meshcore-tak-bridge, wadamesh, meshcore-one, meshcore-companion, lora-dash) plus a new
   mecp-cpp adapter; encode through encode modes of the mecp-cpp and mecp-dart adapters and any other client with an
