@@ -4,12 +4,14 @@
 // 2^64) are probes, not limits.
 //
 //   node generators.mjs decode|encode [--count N] [--seed S] [--out FILE]
+//   node generators.mjs shrink      (a server for fuzz.py; see shrinkServer)
 //
 // decode prints how many cases of each kind decode as MECP messages and how often each
 // convention decodes; encode prints, per field, how many cases changing only that field the
 // reference encoder accepts or refuses.
 import * as fc from 'fast-check';
 import { writeFileSync } from 'node:fs';
+import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { decodeCase, encodeCase, fetchRelease } from './oracle.mjs';
 
@@ -348,6 +350,43 @@ export function encodeBoundaryClasses(release) {
   };
 }
 
+const SHRINK_CANDIDATES = 100;
+
+/**
+ * Serves fast-check shrink candidates, each with the reference's answer: one request per stdin
+ * line, a JSON array of {mode, value} (value an input string, or {message, expect}), answered
+ * with one line holding an array of candidate lists. fast-check shrinks values it didn't
+ * generate ("without context"), so a fuzzer's corpus input shrinks the same way.
+ */
+async function shrinkServer(release) {
+  const text = fc.string({ unit: 'binary', maxLength: 100000 });
+  const number = fc.oneof(fc.integer(), fc.double({ noNaN: true, noDefaultInfinity: true }));
+  const conventions = { appDesignator: text, gps: fc.record({ lat: number, lon: number }), timestamp: text,
+    language: text, callsign: text, reference: text, pax: number, duration: number };
+  const fields = fc.record({
+    message: fc.record({ severity: fc.integer(), codes: fc.array(text), freetext: text }),
+    expect: fc.record(conventions, { requiredKeys: [] }),
+  });
+  const candidates = (mode, value) => {
+    // A null convention means not decoded, the same as leaving it out, and can't be shrunk.
+    const start = mode === 'decode' ? value : { message: value.message,
+      expect: Object.fromEntries(Object.entries(value.expect).filter(([, item]) => item !== null)) };
+    const out = [];
+    for (const shrunk of (mode === 'decode' ? text : fields).shrink(start, undefined)) {
+      const candidate = shrunk.value;
+      if (!JSON.stringify(candidate).isWellFormed()) continue;
+      out.push(mode === 'decode' ? decodeCase(release.codec, candidate, 'shrunk')
+        : encodeCase(release.codec, { title: 'shrunk', ...candidate }));
+      if (out.length === SHRINK_CANDIDATES) break;
+    }
+    return out;
+  };
+  for await (const line of createInterface({ input: process.stdin })) {
+    const reply = JSON.parse(line).map(({ mode, value }) => candidates(mode, value));
+    process.stdout.write(`${JSON.stringify(reply)}\n`);
+  }
+}
+
 function option(argv, name, fallback) {
   const index = argv.indexOf(name);
   return index === -1 ? fallback : argv[index + 1];
@@ -377,6 +416,10 @@ async function encodeMain(release, count, seed, out) {
 }
 
 async function main(argv) {
+  if (argv[0] === 'shrink') {
+    await shrinkServer(await fetchRelease());
+    return;
+  }
   if (argv[0] !== 'decode' && argv[0] !== 'encode') {
     console.error('usage: node generators.mjs decode|encode [--count N] [--seed S] [--out FILE]');
     process.exitCode = 2;

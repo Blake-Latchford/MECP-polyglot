@@ -191,59 +191,126 @@ def decode_departures(want: dict, got: dict, fields: list[str]) -> list[tuple[st
     return out
 
 
-def changed(title: str) -> str:
-    """What an encode case changed from its seed, from its title: a boundary class, or the
-    generator's field changes (`generated: jazzer pax+limit <file>`)."""
-    words = title.split(": ", 1)[-1].split(" ")
-    return words[1] if words[0] == "jazzer" and len(words) > 2 else " ".join(words[:-1]) or title
-
-
-def encode_departures(case: dict, got: dict | None) -> list[tuple[str, str]]:
-    field = changed(case["title"])
+def encode_departure(want: str | None, got: dict | None) -> str | None:
+    """How an encoder's answer departs from the reference's canonical text, or None."""
     if got is None or "error" in got:
-        return [(field, "error")]
-    text, want = got.get("canonical"), case["canonical"]
+        return "error"
+    text = got.get("canonical")
     if text == want:
-        return []
-    return [(field, "refuses" if text is None else "accepts" if want is None else "differs")]
+        return None
+    return "refuses" if text is None else "accepts" if want is None else "differs"
 
 
-def add(groups: dict, key: tuple, example: dict) -> None:
-    group = groups.setdefault(key, {"implementation": key[0], "mode": key[1], "field": key[2], "kind": key[3],
-                                    "count": 0, "examples": []})
-    group["count"] += 1
-    group["examples"].append(example)
+def run_all(adapters: dict[str, dict], batches: dict[str, list[str]]) -> dict[str, list]:
+    with ThreadPoolExecutor(len(batches) or 1) as pool:
+        names = list(batches)
+        return dict(zip(names, pool.map(lambda name: run_adapter(adapters[name]["cmd"], batches[name]), names)))
 
 
-def replay_decode(cases: list[dict], adapters: dict[str, dict], groups: dict) -> None:
-    lines = [decode_line(case) for case in cases]
-    with ThreadPoolExecutor(len(adapters) or 1) as pool:
-        outputs = dict(zip(adapters, pool.map(lambda name: run_adapter(adapters[name]["cmd"], lines), adapters)))
-    for name, records in outputs.items():
-        adapter = adapters[name]
-        for case, rec in zip(cases, records):
-            want = expected_decode(case, adapter)
-            got = normalise(rec, adapter["fields"], adapter.get("gps_digits", 9))
-            for field, kind in decode_departures(want, got, adapter["fields"]):
-                add(groups, (name, "decode", field, kind),
-                    {"title": case["title"], "input": case["input"], "expected": want, "got": got})
-
-
-def replay_encode(cases: list[dict], adapters: dict[str, dict], groups: dict) -> None:
-    lines = [encode_line(case) for case in cases]
-    with ThreadPoolExecutor(len(adapters) or 1) as pool:
-        outputs = dict(zip(adapters, pool.map(lambda name: run_adapter(adapters[name]["cmd"], lines), adapters)))
+def find_departures(mode: str, cases: list[dict], adapters: dict[str, dict]) -> list[dict]:
+    """One job per (case, implementation, field, kind) that departs from the reference."""
+    line = decode_line if mode == "decode" else encode_line
+    outputs = run_all(adapters, {name: [line(case) for case in cases] for name in adapters})
+    jobs = []
     for name, records in outputs.items():
         for case, rec in zip(cases, records):
-            for field, kind in encode_departures(case, rec):
-                add(groups, (name, "encode", field, kind),
-                    {"title": case["title"], "message": case["message"], "expect": case["expect"],
-                     "expected": case["canonical"], "got": (rec or {}).get("canonical")})
+            for field, kind in departures_of(mode, adapters[name], case, rec):
+                jobs.append({"implementation": name, "mode": mode, "field": field, "kind": kind,
+                             "case": case, "origin": case["title"], "got": rec})
+    return jobs
 
 
-def shortest(examples: list[dict]) -> list[dict]:
-    size = lambda e: len(json.dumps(e.get("input") or e.get("message"), ensure_ascii=False))
-    return sorted(examples, key=size)[:EXAMPLES]
+def departures_of(mode: str, adapter: dict, case: dict, rec: dict | None) -> list[tuple[str, str]]:
+    if mode == "decode":
+        got = normalise(rec, adapter["fields"], adapter.get("gps_digits", 9))
+        return decode_departures(expected_decode(case, adapter), got, adapter["fields"])
+    kind = encode_departure(case["canonical"], rec)
+    return [("encode", kind)] if kind else []
+
+
+class Shrinker:
+    """generators.mjs's shrink server: fast-check candidates with the reference's answers."""
+
+    def __init__(self) -> None:
+        self.process = subprocess.Popen(["node", str(HERE / "generators.mjs"), "shrink"], stdin=subprocess.PIPE,
+                                        stdout=subprocess.PIPE, text=True, encoding="utf-8")
+
+    def candidates(self, jobs: list[dict]) -> list[list[dict]]:
+        value = lambda job: job["case"]["input"] if job["mode"] == "decode" else \
+            {"message": job["case"]["message"], "expect": job["case"]["expect"]}
+        self.process.stdin.write(json.dumps([{"mode": job["mode"], "value": value(job)} for job in jobs]) + "\n")
+        self.process.stdin.flush()
+        return json.loads(self.process.stdout.readline())
+
+    def close(self) -> None:
+        self.process.stdin.close()
+        self.process.wait()
+
+
+def shrink(jobs: list[dict], adapters: dict[str, dict[str, dict]], max_rounds: int) -> int:
+    """Replace each job's case with fast-check's first candidate that still departs the same way,
+    until none does. Returns the number of rounds."""
+    shrinker = Shrinker()
+    active = list(jobs)
+    rounds = 0
+    try:
+        while active and rounds < max_rounds:
+            rounds += 1
+            offered = shrinker.candidates(active)
+            batches: dict[tuple, list] = {}
+            for job, candidates in zip(active, offered):
+                batches.setdefault((job["mode"], job["implementation"]), []).extend(
+                    (job, order, candidate) for order, candidate in enumerate(candidates))
+            best: dict[int, tuple] = {}
+            for (mode, name), items in batches.items():
+                adapter = adapters[mode][name]
+                line = decode_line if mode == "decode" else encode_line
+                records = run_adapter(adapter["cmd"], [line(candidate) for _, _, candidate in items])
+                for (job, order, candidate), rec in zip(items, records):
+                    if (job["field"], job["kind"]) in departures_of(mode, adapter, candidate, rec) and \
+                            (id(job) not in best or order < best[id(job)][0]):
+                        best[id(job)] = (order, candidate, rec)
+            for job in active:
+                if id(job) in best:
+                    _, job["case"], job["got"] = best[id(job)]
+            active = [job for job in active if id(job) in best]
+    finally:
+        shrinker.close()
+    return rounds
+
+
+def group_key(job: dict) -> tuple:
+    if job["mode"] == "decode":
+        return (job["implementation"], "decode", job["field"], job["kind"])
+    case = job["case"]
+    needed = [name for name, value in case["expect"].items() if value not in (None, "")]
+    if case["message"]["freetext"]:
+        needed.append("freetext")
+    return (job["implementation"], "encode", "+".join(sorted(needed)) or "severity and codes", job["kind"])
+
+
+def example(job: dict) -> dict:
+    case = job["case"]
+    if job["mode"] == "decode":
+        return {"input": case["input"], "expect": case["expect"], "message": case["message"],
+                "got": job["got"], "origin": job["origin"]}
+    return {"message": case["message"], "expect": case["expect"], "expected": case["canonical"],
+            "got": (job["got"] or {}).get("canonical"), "origin": job["origin"]}
+
+
+def groups_of(jobs: list[dict]) -> list[dict]:
+    groups: dict[tuple, dict] = {}
+    for job in jobs:
+        key = group_key(job)
+        group = groups.setdefault(key, {"implementation": key[0], "mode": key[1], "field": key[2], "kind": key[3],
+                                        "count": 0, "examples": {}})
+        group["count"] += 1
+        shrunk = example(job)
+        group["examples"].setdefault(json.dumps({k: v for k, v in shrunk.items() if k != "origin"},
+                                                ensure_ascii=False, sort_keys=True), shrunk)
+    size = lambda e: len(json.dumps(e.get("input") or [e.get("message"), e.get("expect")], ensure_ascii=False))
+    return [{**g, "examples": sorted(g["examples"].values(), key=size)[:EXAMPLES]}
+            for _, g in sorted(groups.items())]
 
 
 def main() -> None:
@@ -252,34 +319,34 @@ def main() -> None:
     ap.add_argument("--encode", type=Path)
     ap.add_argument("--clients", type=Path, required=True)
     ap.add_argument("--build", type=Path, required=True)
+    ap.add_argument("--max-rounds", type=int, default=300)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
 
     # split("\n"): the files keep U+2028 and U+0085 raw inside strings, which splitlines() breaks on.
     read = lambda path: [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
-    groups: dict[tuple, dict] = {}
-    skipped = []
-    ran = {}
-    for mode, path, adapters, replay in (
-            ("decode", args.decode, decoders(args.clients.resolve(), args.build.resolve()), replay_decode),
-            ("encode", args.encode, encoders(args.build.resolve()), replay_encode)):
+    build, clients = args.build.resolve(), args.clients.resolve()
+    adapters = {"decode": decoders(clients, build), "encode": encoders(build)}
+    jobs, skipped, ran = [], [], {}
+    for mode, path in (("decode", args.decode), ("encode", args.encode)):
         if path is None:
             continue
         cases = read(path)
-        ready = {name: adapter for name, adapter in adapters.items() if runnable(adapter)}
-        skipped += [f"{name} ({mode})" for name in adapters if name not in ready]
+        ready = {name: adapter for name, adapter in adapters[mode].items() if runnable(adapter)}
+        skipped += [f"{name} ({mode})" for name in adapters[mode] if name not in ready]
         ran[mode] = {"cases": len(cases), "implementations": sorted(ready)}
-        replay(cases, ready, groups)
-    result = {"ran": ran, "skipped_not_built": skipped,
-              "groups": [{**g, "examples": shortest(g["examples"])} for g in sorted(groups.values(),
-                         key=lambda g: (g["implementation"], g["mode"], g["field"], g["kind"]))]}
+        jobs += find_departures(mode, cases, ready)
+    rounds = shrink(jobs, adapters, args.max_rounds)
+    result = {"ran": ran, "skipped_not_built": skipped, "departures": len(jobs), "shrink_rounds": rounds,
+              "groups": groups_of(jobs)}
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for mode, info in ran.items():
         print(f"{mode}: {info['cases']} cases through {', '.join(info['implementations']) or 'nothing'}")
     if skipped:
         print(f"not built, skipped: {', '.join(skipped)}")
+    print(f"{len(jobs)} departures, shrunk in {rounds} rounds, in {len(result['groups'])} groups")
     for g in result["groups"]:
-        print(f"  {g['implementation']:20} {g['mode']:6} {g['field']:13} {g['kind']:8} {g['count']}")
+        print(f"  {g['implementation']:20} {g['mode']:6} {g['field']:28} {g['kind']:8} {g['count']}")
 
 
 if __name__ == "__main__":
