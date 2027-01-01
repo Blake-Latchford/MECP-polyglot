@@ -3,23 +3,24 @@
 // with -merge=1 and annotates it with the reference's answers, then adds a fixed sample of each
 // boundary class from generators.mjs, which coverage alone would merge away.
 //
-//   node target.mjs decode|encode [--seed S] [--chunk SECONDS] [--out FILE]
+//   node target.mjs decode|encode [--seed S] [--chunk SECONDS] [--out FILE] [--suite DIR]
 //
-// Only the release's mecp.js is instrumented. Each case also reports its output signature, so
+// Only the codec's mecp.js is instrumented. Each case also reports its output signature, so
 // cases that reach the same code but decode or encode differently are kept apart.
 import { FuzzedDataProvider } from '@jazzer.js/core';
 import { fuzzer } from '@jazzer.js/fuzzer';
 import * as fc from 'fast-check';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { decodeArbitrary, decodeBoundaryClasses, encodeBoundaryClasses, encodeChoices } from './generators.mjs';
-import { decodeCase, encodeCase, fetchRelease } from './oracle.mjs';
+import { HERE, decodeCase, encodeCase, loadSuite, suiteOption } from './oracle.mjs';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
 const JAZZER = join(HERE, 'node_modules/.bin/jazzer');
-const RELEASE_DIR = 'MECP_RELEASE_DIR';
+const SUITE = 'MECP_SUITE';
+// Matches the codec as a dependency (node_modules/@mecp/mecp) and in MECP's workspace (packages/mecp).
+const CODEC_FILE = 'mecp/mecp.js';
 const SIGNATURE_ID = 0x4d454350;
 const QUIET_CHUNKS = 3;
 const MAX_CHUNKS = 40;
@@ -27,14 +28,8 @@ const GENERATED_SEEDS = 2000;
 const BOUNDARY_PER_CLASS = 40;
 const UTF8 = new TextDecoder('utf-8', { fatal: true });
 
-async function releaseFrom(directory) {
-  const read = (name) => JSON.parse(readFileSync(join(directory, 'freetext', name), 'utf8'));
-  const codec = await import(pathToFileURL(join(directory, 'package/mecp.js')).href);
-  return { directory, codec, tests: read('tests.json'), patterns: read('patterns.json') };
-}
-
 // Set by the runner for the Jazzer.js process; unset when this file runs as the runner.
-const fuzzed = process.env[RELEASE_DIR] ? await releaseFrom(process.env[RELEASE_DIR]) : null;
+const fuzzed = process.env[SUITE] ? loadSuite(process.env[SUITE]) : null;
 const choices = fuzzed ? await encodeChoices(fuzzed) : null;
 
 function fnv1a(text) {
@@ -116,8 +111,8 @@ async function decodeDictionary(release, seed) {
 }
 
 function jazzer(release, fn, directories, libFuzzerOptions) {
-  const result = spawnSync(JAZZER, [join(HERE, 'target.mjs'), ...directories, '-f', fn, '--includes', 'package/mecp.js',
-    '--', ...libFuzzerOptions], { cwd: HERE, encoding: 'utf8', env: { ...process.env, [RELEASE_DIR]: release.directory },
+  const result = spawnSync(JAZZER, [join(HERE, 'target.mjs'), ...directories, '-f', fn, '--includes', CODEC_FILE,
+    '--', ...libFuzzerOptions], { cwd: HERE, encoding: 'utf8', env: { ...process.env, [SUITE]: release.suite },
     maxBuffer: 1 << 30 });
   const done = [...result.stderr.matchAll(/DONE +cov: (\d+) ft: (\d+)/g)].at(-1);
   return { status: result.status, stderr: result.stderr, cov: done ? Number(done[1]) : null, ft: done ? Number(done[2]) : null };
@@ -146,7 +141,7 @@ function option(argv, name, fallback) {
 async function main(argv) {
   const kind = argv[0];
   if (kind !== 'decode' && kind !== 'encode') {
-    console.error('usage: node target.mjs decode|encode [--seed S] [--chunk SECONDS] [--out FILE]');
+    console.error('usage: node target.mjs decode|encode [--seed S] [--chunk SECONDS] [--out FILE] [--suite DIR]');
     process.exitCode = 2;
     return;
   }
@@ -154,9 +149,9 @@ async function main(argv) {
   const chunkSeconds = Number(option(argv, '--chunk', 60));
   const out = option(argv, '--out', null);
   const started = Date.now();
-  const release = await fetchRelease();
+  const release = loadSuite(suiteOption(argv));
   const maxBytes = release.codec.maxMessageBytes;
-  const work = join(release.directory, `select-${kind}`);
+  const work = join(HERE, '.cache', `select-${kind}`);
   rmSync(work, { recursive: true, force: true });
   const [corpus, seeds, merged] = ['corpus', 'seeds', 'merged'].map((name) => join(work, name));
   for (const directory of [corpus, seeds, merged]) mkdirSync(directory, { recursive: true });

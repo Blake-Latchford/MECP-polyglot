@@ -193,11 +193,16 @@ Fixed decisions:
 
 - The reference is the answer. A departure is a client departure by default; it may be a JS bug, but a human
   reviewer decides that.
-- Source is the latest official release only: the tag from `gh release view --repo mecp-org/MECP --json tagName`,
-  its `freetext-conformance-vX.Y.Z.zip` (or `tests.json`, `patterns.json`, `schema.json`, `manifest.json` at
-  `https://raw.githubusercontent.com/mecp-org/MECP/vX.Y.Z/freetext/`), and `npm pack @mecp/mecp@<protocolVersion>`.
-  Never `main`, a local MECP checkout, or a client's vendored copy. Refuse unless `manifest.schemaVersion` is 3 and
-  the package's `protocolVersion` equals the manifest's. Today: v1.6.1, `@mecp/mecp@1.6.1`.
+- Source is the latest official release only. `node oracle.mjs fetch` fills the suite folder (default
+  `conformance/fuzz/.cache/freetext`) with `tests.json`, `patterns.json`, `schema.json` and `manifest.json` from
+  `https://raw.githubusercontent.com/mecp-org/MECP/vX.Y.Z/freetext/` for the tag `releases/latest` names; every
+  other command reads that folder (`--suite`) and makes no network call. The codec is the pinned dev dependency
+  `@mecp/mecp`, which must equal the folder's `protocolVersion`: the tools refuse otherwise and name the
+  `npm install` to run. ajv is pinned too; nothing runs npm or tar at run time. Never `main`, a local MECP
+  checkout, or a client's vendored copy. Refuse unless `manifest.schemaVersion` is 3. Today: v1.6.1.
+- Long term the tool moves into mecp-org/MECP (Blake, 2027-01-01): there the folder is the repo's own
+  `freetext/` and `@mecp/mecp` resolves to the `packages/mecp` workspace, so the code moves unchanged. Reading
+  that checkout conflicts with "never `main`"; the Upstream step settles it.
 - No round-trip or idempotence checks: each case's expected value is the reference's output.
 - Cases are chosen by coverage of the reference `mecp.js`, through Jazzer.js (libFuzzer in Node), never by a
   client's coverage. Generation and shrinking use fast-check. Both are dev dependencies pinned in

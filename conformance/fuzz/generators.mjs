@@ -3,8 +3,8 @@
 // maxMessageBytes. The expected answer comes from oracle.mjs. Integer widths (2^31, 2^53, 2^63,
 // 2^64) are probes, not limits.
 //
-//   node generators.mjs decode|encode [--count N] [--seed S] [--out FILE]
-//   node generators.mjs shrink      (a server for fuzz.py; see shrinkServer)
+//   node generators.mjs decode|encode [--count N] [--seed S] [--out FILE] [--suite DIR]
+//   node generators.mjs shrink [--suite DIR]   (a server for fuzz.py; see shrinkServer)
 //
 // decode prints how many cases of each kind decode as MECP messages and how often each
 // convention decodes; encode prints, per field, how many cases changing only that field the
@@ -13,7 +13,7 @@ import * as fc from 'fast-check';
 import { writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
-import { decodeCase, encodeCase, fetchRelease } from './oracle.mjs';
+import { decodeCase, encodeCase, loadSuite, suiteOption } from './oracle.mjs';
 
 // §6.6 whitespace, §6.1 rule 4 boundaries, and characters that are neither.
 const WHITESPACE = ['\t', ' ', '\u00a0', '\u1680', '\u2000', '\u2005', '\u200a', '\u202f', '\u205f', '\u3000'];
@@ -417,18 +417,18 @@ async function encodeMain(release, count, seed, out) {
 
 async function main(argv) {
   if (argv[0] === 'shrink') {
-    await shrinkServer(await fetchRelease());
+    await shrinkServer(loadSuite(suiteOption(argv)));
     return;
   }
   if (argv[0] !== 'decode' && argv[0] !== 'encode') {
-    console.error('usage: node generators.mjs decode|encode [--count N] [--seed S] [--out FILE]');
+    console.error('usage: node generators.mjs decode|encode [--count N] [--seed S] [--out FILE] [--suite DIR]');
     process.exitCode = 2;
     return;
   }
   const count = Number(option(argv, '--count', 1000));
   const seed = Number(option(argv, '--seed', 1));
   const out = option(argv, '--out', null);
-  const release = await fetchRelease();
+  const release = loadSuite(suiteOption(argv));
   if (argv[0] === 'encode') {
     await encodeMain(release, count, seed, out);
     return;

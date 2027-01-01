@@ -8,9 +8,11 @@ its text differs from the case's canonical, or it refuses what the reference enc
 the reverse.
 
   python3 fuzz.py --decode decode.jsonl [--encode encode.jsonl] --clients DIR --build DIR --out results.json
+                  [--suite DIR]
 
 --clients holds one snapshot per client; --build holds the compiled adapters. An adapter
-that isn't built is skipped and listed as such.
+that isn't built is skipped and listed as such. --suite is the suite folder the cases came
+from, for the reference's answers to shrunk cases (see oracle.mjs).
 
 Encode adapters read one case per line: <id>, then \\t<field>=<value> for each field given,
 with severity, pax and duration as JSON numbers, gps as <lat>,<lon>, codes as
@@ -231,8 +233,9 @@ def departures_of(mode: str, adapter: dict, case: dict, rec: dict | None) -> lis
 class Shrinker:
     """generators.mjs's shrink server: fast-check candidates with the reference's answers."""
 
-    def __init__(self) -> None:
-        self.process = subprocess.Popen(["node", str(HERE / "generators.mjs"), "shrink"], stdin=subprocess.PIPE,
+    def __init__(self, suite: Path | None) -> None:
+        self.process = subprocess.Popen(["node", str(HERE / "generators.mjs"), "shrink",
+                                         *(["--suite", str(suite)] if suite else [])], stdin=subprocess.PIPE,
                                         stdout=subprocess.PIPE, text=True, encoding="utf-8")
 
     def candidates(self, jobs: list[dict]) -> list[list[dict]]:
@@ -247,10 +250,10 @@ class Shrinker:
         self.process.wait()
 
 
-def shrink(jobs: list[dict], adapters: dict[str, dict[str, dict]], max_rounds: int) -> int:
+def shrink(jobs: list[dict], adapters: dict[str, dict[str, dict]], max_rounds: int, suite: Path | None) -> int:
     """Replace each job's case with fast-check's first candidate that still departs the same way,
     until none does. Returns the number of rounds."""
-    shrinker = Shrinker()
+    shrinker = Shrinker(suite)
     active = list(jobs)
     rounds = 0
     try:
@@ -320,6 +323,7 @@ def main() -> None:
     ap.add_argument("--clients", type=Path, required=True)
     ap.add_argument("--build", type=Path, required=True)
     ap.add_argument("--max-rounds", type=int, default=300)
+    ap.add_argument("--suite", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
 
@@ -336,7 +340,7 @@ def main() -> None:
         skipped += [f"{name} ({mode})" for name in adapters[mode] if name not in ready]
         ran[mode] = {"cases": len(cases), "implementations": sorted(ready)}
         jobs += find_departures(mode, cases, ready)
-    rounds = shrink(jobs, adapters, args.max_rounds)
+    rounds = shrink(jobs, adapters, args.max_rounds, args.suite)
     result = {"ran": ran, "skipped_not_built": skipped, "departures": len(jobs), "shrink_rounds": rounds,
               "groups": groups_of(jobs)}
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

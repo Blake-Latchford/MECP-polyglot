@@ -8,6 +8,8 @@
   "devDependencies": {
     "@jazzer.js/core": "4.0.0",
     "@jazzer.js/fuzzer": "4.0.0",
+    "@mecp/mecp": "1.6.1",
+    "ajv": "8.21.0",
     "fast-check": "5.0.1"
   }
 }
