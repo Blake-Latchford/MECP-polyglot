@@ -15,7 +15,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeArbitrary, decodeBoundaryClasses, encodeBoundaryClasses, encodeChoices } from './generators.mjs';
-import { HERE, decodeCase, encodeCase, loadSuite, suiteOption } from './oracle.mjs';
+import { HERE, decodeCase, encodeCase, loadSuite, representable, suiteOption } from './oracle.mjs';
 
 const JAZZER = join(HERE, 'node_modules/.bin/jazzer');
 const SUITE = 'MECP_SUITE';
@@ -72,6 +72,16 @@ export function fieldsFromBytes(bytes, { seeds, changes }) {
   return { fields, kind: applied.join('+') || 'seed' };
 }
 
+// An exception from the reference is a finding, not a fuzzer crash: it becomes a signature, so
+// the input is kept and the run goes on, and the runner reports it.
+function signatureOf(annotate) {
+  try {
+    return annotate();
+  } catch (error) {
+    return `throws:${error?.name}`;
+  }
+}
+
 export function fuzzDecode(data) {
   let input;
   try {
@@ -79,12 +89,12 @@ export function fuzzDecode(data) {
   } catch {
     return;
   }
-  reportSignature(decodeSignature(decodeCase(fuzzed.codec, input, '')));
+  reportSignature(signatureOf(() => decodeSignature(decodeCase(fuzzed.codec, input, ''))));
 }
 
 export function fuzzEncode(data) {
   const { fields } = fieldsFromBytes(data, choices);
-  reportSignature(encodeSignature(fuzzed.codec, encodeCase(fuzzed.codec, { title: '', ...fields })));
+  reportSignature(signatureOf(() => encodeSignature(fuzzed.codec, encodeCase(fuzzed.codec, { title: '', ...fields }))));
 }
 
 /** A libFuzzer dictionary line: the token's UTF-8 bytes, printable ASCII as is. */
@@ -125,10 +135,11 @@ async function addBoundaryCases(release, kind, seed, records) {
   for (const [name, arbitrary] of Object.entries(classes)) {
     const samples = await fc.sample(arbitrary, { numRuns: BOUNDARY_PER_CLASS, seed });
     const distinct = [...new Map(samples.map((value) => [JSON.stringify(value), value])).values()];
-    distinct.forEach((value, index) => records.push(kind === 'decode'
+    const cases = distinct.map((value, index) => (kind === 'decode'
       ? decodeCase(release.codec, value, `boundary: ${name} #${index}`)
-      : encodeCase(release.codec, { title: `boundary: ${name} #${index}`, ...value })));
-    counts[name] = distinct.length;
+      : encodeCase(release.codec, { title: `boundary: ${name} #${index}`, ...value }))).filter(representable);
+    records.push(...cases);
+    counts[name] = cases.length;
   }
   return counts;
 }
@@ -192,20 +203,35 @@ async function main(argv) {
   if (mergedRun.status !== 0) throw new Error(`merge failed (exit ${mergedRun.status})`);
   const files = readdirSync(merged).filter((name) => !name.startsWith('release-')).sort();
   let skipped = 0;
+  let unrepresentable = 0;
+  const throws = [];
   const choicesForAnnotation = kind === 'encode' ? await encodeChoices(release) : null;
   const records = [];
   for (const name of files) {
     const bytes = readFileSync(join(merged, name));
+    let input;
     if (kind === 'decode') {
       try {
-        records.push(decodeCase(release.codec, UTF8.decode(bytes), `generated: jazzer ${name}`));
+        input = UTF8.decode(bytes);
       } catch {
         skipped++;
+        continue;
       }
-    } else {
-      const { fields, kind: changed } = fieldsFromBytes(bytes, choicesForAnnotation);
-      records.push(encodeCase(release.codec, { title: `generated: jazzer ${changed} ${name}`, ...fields }));
     }
+    const { fields, kind: changed } = kind === 'encode' ? fieldsFromBytes(bytes, choicesForAnnotation) : {};
+    try {
+      const record = kind === 'decode' ? decodeCase(release.codec, input, `generated: jazzer ${name}`)
+        : encodeCase(release.codec, { title: `generated: jazzer ${changed} ${name}`, ...fields });
+      if (representable(record)) records.push(record);
+      else unrepresentable++;
+    } catch (error) {
+      throws.push({ file: name, ...(kind === 'decode' ? { input } : { fields }), error: String(error) });
+    }
+  }
+  if (throws.length) {
+    const path = `${out ?? join(work, kind)}.throws.jsonl`;
+    writeFileSync(path, throws.map((item) => JSON.stringify(item)).join('\n') + '\n');
+    console.error(`the reference threw on ${throws.length} inputs: ${path}`);
   }
   const boundaryCounts = await addBoundaryCases(release, kind, seed, records);
   const text = records.map((record) => JSON.stringify(record)).join('\n') + '\n';
@@ -214,7 +240,8 @@ async function main(argv) {
   const seconds = Math.round((Date.now() - started) / 1000);
   console.error(`${release.tag}: ${kind} seed ${seed}, ${chunks} chunks of ${chunkSeconds} s, ${seconds} s in all; `
     + `cov ${last.cov}, ft ${best}; corpus ${readdirSync(corpus).length}, merged ${files.length} beyond the release; `
-    + `${records.length} records (${Object.entries(boundaryCounts).map(([name, n]) => `${n} ${name}`).join(', ')})${skipped ? `, ${skipped} not UTF-8 skipped` : ''}${quiet < QUIET_CHUNKS ? `; stopped at the ${MAX_CHUNKS}-chunk cap` : ''}`);
+    + `${records.length} records (${Object.entries(boundaryCounts).map(([name, n]) => `${n} ${name}`).join(', ')}); `
+    + `${unrepresentable} dropped past Number.MAX_SAFE_INTEGER${skipped ? `, ${skipped} not UTF-8 skipped` : ''}${quiet < QUIET_CHUNKS ? `; stopped at the ${MAX_CHUNKS}-chunk cap` : ''}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main(process.argv.slice(2));

@@ -213,9 +213,10 @@ Fixed decisions:
 - No vendoring into client repos before the tool is merged into mecp-org/MECP.
 - Out of scope: the mecp-cpp Builder fuzz target, and bytes that aren't valid UTF-8.
 
-Deferred (don't act or ask): Blake's question on [MECP#137](https://github.com/mecp-org/MECP/issues/137) (may an
-encoder emit conventions typed into freetext?); record such cases with the reference's answer. Where the tool lives
-upstream is decided at the last step.
+Answered: Blake's question on [MECP#137](https://github.com/mecp-org/MECP/issues/137) (may an encoder emit
+conventions typed into freetext?). rinchen (2027-01-01): yes; §6.1 Codes rule 6 refuses only a first post-code token
+that is itself a code, so `MECP/0/T01 2pax I75 blocked` is legal and `I75 2pax` is refused. Deferred (don't act or
+ask): where the tool lives upstream, decided at the last step.
 
 The loop may, alone: create and edit `conformance/fuzz/oracle.mjs`, `conformance/fuzz/generators.mjs`,
 `conformance/fuzz/target.mjs`, `conformance/fuzz/package.json`, `conformance/fuzz/package-lock.json`,

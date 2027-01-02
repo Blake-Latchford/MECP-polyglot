@@ -65,6 +65,14 @@ export function suiteOption(argv) {
   return index === -1 ? DEFAULT_SUITE : argv[index + 1];
 }
 
+/**
+ * False when a decoded pax or duration is past Number.MAX_SAFE_INTEGER: there the reference's
+ * double isn't the number written, so it can't be the expected answer.
+ */
+export function representable(record) {
+  return !record.expect || ['pax', 'duration'].every((name) => !(record.expect[name] > Number.MAX_SAFE_INTEGER));
+}
+
 export function decodeCase(codec, input, title) {
   const decoded = codec.decode(input);
   if (!decoded) return { title, input, expect: null, message: null, canonical: null };

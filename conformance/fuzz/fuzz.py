@@ -12,7 +12,10 @@ the reverse.
 
 --clients holds one snapshot per client; --build holds the compiled adapters. An adapter
 that isn't built is skipped and listed as such. --suite is the suite folder the cases came
-from, for the reference's answers to shrunk cases (see oracle.mjs).
+from (see oracle.mjs), for the reference's answers to shrunk cases and for its own vectors:
+those are replayed and shrunk the same way, and a group one of them also shows is marked
+known. Departures are grouped by implementation, field and kind, and clustered within a
+group by the shape of the shrunk input; a cluster a vector shows with the same shape is known.
 
 Encode adapters read one case per line: <id>, then \\t<field>=<value> for each field given,
 with severity, pax and duration as JSON numbers, gps as <lat>,<lon>, codes as
@@ -26,6 +29,7 @@ import argparse
 import json
 import re
 import subprocess
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -36,16 +40,16 @@ COMPARED = ["valid", "severity", "codes", "appDesignator", "pax", "gps", "timest
 CLIENT_FIELDS = ["valid", "severity", "codes", "pax", "gps", "timestamp", "language",
                  "callsign", "reference", "duration"]
 STRING_FIELDS = ["freetext", "appDesignator", "timestamp", "language", "callsign", "reference"]
-EXAMPLES = 5
+# §6.6 whitespace other than the space, which shape() keeps as written.
+OTHER_SPACES = set("\t\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000")
 
 
 def decoders(clients: Path, build: Path) -> dict[str, dict]:
     tsx = str(ADAPTERS / "ts/node_modules/.bin/tsx")
     ts = lambda name, rel: [tsx, str(ADAPTERS / "ts/adapter.mts"), name, str(clients / rel)]
     return {
-        # Stores positions in microdegrees and may keep a prefix of an oversize message (§6.1).
-        "mecp-cpp": {"cmd": [str(build / "cpp/mecp-adapter-cpp"), "decode"], "fields": COMPARED,
-                     "gps_digits": 6, "bounded": True},
+        # Stores positions in microdegrees.
+        "mecp-cpp": {"cmd": [str(build / "cpp/mecp-adapter-cpp"), "decode"], "fields": COMPARED, "gps_digits": 6},
         "r3akt": {"cmd": [str(build / "r3akt/target/release/mecp-adapter-r3akt")], "fields": COMPARED},
         "mecp-dart": {"cmd": [str(build / "dart/mecp-adapter-dart")], "fields": COMPARED},
         "mesh-client": {"cmd": ts("mesh-client", "mesh-client"), "fields": CLIENT_FIELDS},
@@ -76,8 +80,6 @@ def encoders(clients: Path, build: Path) -> dict[str, dict]:
 def runnable(adapter: dict) -> bool:
     return all(Path(part).exists() for part in adapter["cmd"] if "/" in part)
 
-
-# ---- normalisation ---------------------------------------------------------------
 
 def _number(v):
     if v is None:
@@ -134,8 +136,6 @@ def expected_decode(case: dict, decoder: dict) -> dict:
     return normalise(rec, decoder["fields"], digits)
 
 
-# ---- running adapters --------------------------------------------------------------
-
 def run_adapter(cmd: list[str], lines: list[str]) -> list[dict | None]:
     stdin = "".join(f"{i}\t{line}\n" for i, line in enumerate(lines))
     p = subprocess.run(cmd, input=stdin, capture_output=True, text=True, encoding="utf-8",
@@ -170,8 +170,6 @@ def encode_line(case: dict) -> str:
             parts.append(f"{name}={json.dumps(value)}")
     return "\t".join(parts)
 
-
-# ---- departures ------------------------------------------------------------------
 
 def decode_departures(want: dict, got: dict, fields: list[str]) -> list[tuple[str, str]]:
     """(field, kind) for each way a decoder's record departs from the expected one."""
@@ -298,6 +296,18 @@ def group_key(job: dict) -> tuple:
     return (job["implementation"], "encode", "+".join(sorted(needed)) or "severity and codes", job["kind"])
 
 
+def shape(text: str) -> str:
+    """The shrunk input with each digit run, ASCII letter run and run of other §6.6 whitespace
+    collapsed, so variants of one cause (`@0:00:01min`, `@0:00:05min`) share a cluster."""
+    classes = ["9" if c.isdigit() else "a" if c.isascii() and c.isalpha() else "_" if c in OTHER_SPACES else c
+               for c in text]
+    return "".join(c for i, c in enumerate(classes) if i == 0 or c not in "9a_" or c != classes[i - 1])
+
+
+def cluster_key(job: dict) -> str:
+    return shape(job["case"]["input"]) if job["mode"] == "decode" else ""
+
+
 def example(job: dict) -> dict:
     case = job["case"]
     if job["mode"] == "decode":
@@ -307,19 +317,49 @@ def example(job: dict) -> dict:
             "got": (job["got"] or {}).get("canonical"), "origin": job["origin"]}
 
 
-def groups_of(jobs: list[dict]) -> list[dict]:
+def groups_of(jobs: list[dict], vector_jobs: list[dict]) -> list[dict]:
+    """Groups with their clusters, each marked known when a release vector shows it too."""
+    known_groups = {group_key(job) for job in vector_jobs}
+    known = {group_key(job) + (cluster_key(job),) for job in vector_jobs}
+    size = lambda e: len(json.dumps(e.get("input") or [e.get("message"), e.get("expect")], ensure_ascii=False))
     groups: dict[tuple, dict] = {}
     for job in jobs:
         key = group_key(job)
         group = groups.setdefault(key, {"implementation": key[0], "mode": key[1], "field": key[2], "kind": key[3],
-                                        "count": 0, "examples": {}})
+                                        "count": 0, "clusters": {}})
         group["count"] += 1
-        shrunk = example(job)
-        group["examples"].setdefault(json.dumps({k: v for k, v in shrunk.items() if k != "origin"},
-                                                ensure_ascii=False, sort_keys=True), shrunk)
-    size = lambda e: len(json.dumps(e.get("input") or [e.get("message"), e.get("expect")], ensure_ascii=False))
-    return [{**g, "examples": sorted(g["examples"].values(), key=size)[:EXAMPLES]}
-            for _, g in sorted(groups.items())]
+        cluster = group["clusters"].setdefault(cluster_key(job), {"shape": cluster_key(job), "count": 0,
+                                                                  "known": key + (cluster_key(job),) in known,
+                                                                  "example": example(job)})
+        cluster["count"] += 1
+        if size(example(job)) < size(cluster["example"]):
+            cluster["example"] = example(job)
+    out = []
+    for _, group in sorted(groups.items()):
+        clusters = sorted(group["clusters"].values(), key=lambda c: -c["count"])
+        out.append({**group, "known": group_key_of(group) in known_groups, "clusters": clusters})
+    return out
+
+
+def group_key_of(group: dict) -> tuple:
+    return (group["implementation"], group["mode"], group["field"], group["kind"])
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    # split("\n"): the files keep U+2028 and U+0085 raw inside strings, which splitlines() breaks on.
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
+
+
+def vector_cases(suite: Path) -> dict[str, list[dict]]:
+    """The suite's own tests.json as decode cases, and as encode cases with the reference's answer."""
+    tests = json.loads((suite / "tests.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as scratch:
+        fields, encoded = Path(scratch, "fields.jsonl"), Path(scratch, "encode.jsonl")
+        fields.write_text("".join(json.dumps({"title": t["title"], "message": t["message"], "expect": t["expect"]},
+                                             ensure_ascii=False) + "\n" for t in tests if t["message"]), encoding="utf-8")
+        subprocess.run(["node", str(HERE / "oracle.mjs"), "encode", str(fields), "--suite", str(suite),
+                        "--out", str(encoded)], check=True, capture_output=True)
+        return {"decode": tests, "encode": read_jsonl(encoded)}
 
 
 def main() -> None:
@@ -329,34 +369,39 @@ def main() -> None:
     ap.add_argument("--clients", type=Path, required=True)
     ap.add_argument("--build", type=Path, required=True)
     ap.add_argument("--max-rounds", type=int, default=300)
-    ap.add_argument("--suite", type=Path)
+    ap.add_argument("--suite", type=Path, default=HERE / ".cache/freetext")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
 
-    # split("\n"): the files keep U+2028 and U+0085 raw inside strings, which splitlines() breaks on.
-    read = lambda path: [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
-    build, clients = args.build.resolve(), args.clients.resolve()
+    build, clients, suite = args.build.resolve(), args.clients.resolve(), args.suite.resolve()
     adapters = {"decode": decoders(clients, build), "encode": encoders(clients, build)}
-    jobs, skipped, ran = [], [], {}
+    vectors = vector_cases(suite)
+    jobs, vector_jobs, skipped, ran = [], [], [], {}
     for mode, path in (("decode", args.decode), ("encode", args.encode)):
         if path is None:
             continue
-        cases = read(path)
+        cases = read_jsonl(path)
         ready = {name: adapter for name, adapter in adapters[mode].items() if runnable(adapter)}
         skipped += [f"{name} ({mode})" for name in adapters[mode] if name not in ready]
-        ran[mode] = {"cases": len(cases), "implementations": sorted(ready)}
+        ran[mode] = {"cases": len(cases), "vectors": len(vectors[mode]), "implementations": sorted(ready)}
         jobs += find_departures(mode, cases, ready)
-    rounds = shrink(jobs, adapters, args.max_rounds, args.suite)
-    result = {"ran": ran, "skipped_not_built": skipped, "departures": len(jobs), "shrink_rounds": rounds,
-              "groups": groups_of(jobs)}
+        vector_jobs += find_departures(mode, vectors[mode], ready)
+    rounds = shrink(jobs + vector_jobs, adapters, args.max_rounds, suite)
+    groups = groups_of(jobs, vector_jobs)
+    result = {"ran": ran, "skipped_not_built": skipped, "departures": len(jobs),
+              "vector_departures": len(vector_jobs), "shrink_rounds": rounds, "groups": groups}
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for mode, info in ran.items():
-        print(f"{mode}: {info['cases']} cases through {', '.join(info['implementations']) or 'nothing'}")
+        print(f"{mode}: {info['cases']} cases and {info['vectors']} release vectors through "
+              f"{', '.join(info['implementations']) or 'nothing'}")
     if skipped:
         print(f"not built, skipped: {', '.join(skipped)}")
-    print(f"{len(jobs)} departures, shrunk in {rounds} rounds, in {len(result['groups'])} groups")
-    for g in result["groups"]:
-        print(f"  {g['implementation']:20} {g['mode']:6} {g['field']:28} {g['kind']:8} {g['count']}")
+    new = sum(not g["known"] for g in groups)
+    print(f"{len(jobs)} departures ({len(vector_jobs)} on release vectors), shrunk in {rounds} rounds: "
+          f"{len(groups)} groups, {new} that no release vector shows")
+    for g in groups:
+        print(f"  {g['implementation']:20} {g['mode']:6} {g['field']:28} {g['kind']:8} {g['count']:5}  "
+              f"{'known' if g['known'] else 'new':5}  {len(g['clusters'])} clusters")
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ import * as fc from 'fast-check';
 import { writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
-import { decodeCase, encodeCase, loadSuite, suiteOption } from './oracle.mjs';
+import { decodeCase, encodeCase, loadSuite, representable, suiteOption } from './oracle.mjs';
 
 // §6.6 whitespace, §6.1 rule 4 boundaries, and characters that are neither.
 const WHITESPACE = ['\t', ' ', '\u00a0', '\u1680', '\u2000', '\u2005', '\u200a', '\u202f', '\u205f', '\u3000'];
@@ -190,7 +190,11 @@ function encodedValue(source) {
   return fc.stringMatching(pattern).map((token) => pattern.exec(token)[1]);
 }
 
-/** Per-field arbitraries of {message, expect} changes; values keep each field's JSON type. */
+/**
+ * Per-field arbitraries of {message, expect} changes. Values keep each field's JSON type and the
+ * form decode gives them (freetext/README.md: an encoder is given message and expect), so no
+ * sigils, case variants or padding, which only the JS encode() folds; invalid values stay.
+ */
 function fieldChanges(release) {
   const { patterns, tests } = release;
   const maxBytes = release.codec.maxMessageBytes;
@@ -237,22 +241,18 @@ function fieldChanges(release) {
     )),
     freetext: message('freetext', freetextForms),
     appDesignator: fc.tuple(fc.oneof(encodedValue(patterns.appDesignator.encode),
-      fc.constantFrom('eta', 'REM', '1ab', 'a_b', 'a'.repeat(32), 'a'.repeat(33), '')), fc.boolean())
+      fc.constantFrom('eta', '1ab', 'a_b', 'a'.repeat(32), 'a'.repeat(33))), fc.boolean())
       .map(([value, scoped]) => (fields) => withCode({ ...fields, expect: { ...fields.expect, appDesignator: value } }, `${letter}04`, scoped)),
     gps: expect('gps', fc.record({ lat: coordinate(lat), lon: coordinate(lon) })),
-    timestamp: expect('timestamp', fc.oneof(encodedValue(patterns.timestamp.encode).chain((value) =>
-      fc.constantFrom(value, `${value.slice(0, 2)}:${value.slice(2)}`, `@${value}`)),
-    fc.constantFrom('24:00', '23:60', '2400', '12:5', '6:30', 'x', ''))),
-    language: expect('language', fc.oneof(encodedValue(patterns.language.encode).chain((value) =>
-      fc.constantFrom(value, value.toUpperCase(), value.replaceAll('-', '_'), `@${value}`)),
-    fc.constantFrom('e', 'zh-W', 'abcd', 'en-abcdefghi', 'en-', 'en--us', ''))),
-    callsign: expect('callsign', fc.oneof(encodedValue(patterns.callsign.encode).chain((value) =>
-      fc.constantFrom(value, value.toLowerCase(), `~${value}`)),
-    fc.constantFrom('A'.repeat(maxLength), 'A'.repeat(maxLength + 1), `${'A'.repeat(maxLength - 2)}/B`, 'A//B', '/A', 'A/',
-      'A\u00c9', 'A-1', ''))),
-    reference: expect('reference', fc.oneof(encodedValue(patterns.reference.encode).chain((value) =>
-      fc.constantFrom(value, value.toUpperCase().replaceAll('-', '_'), `#${value}`)),
-    fc.constantFrom('_x', 'x-', 'a--b', 'a__b', 'A B', 'a.b', '\u00e9', ''))),
+    timestamp: expect('timestamp', fc.oneof(encodedValue(patterns.timestamp.encode).map((value) => `${value.slice(0, 2)}:${value.slice(2)}`),
+      fc.constantFrom('24:00', '23:60', '99:99', '00:60'))),
+    language: expect('language', fc.oneof(encodedValue(patterns.language.encode),
+      fc.constantFrom('e', 'zh-w', 'abcd', 'en-abcdefghi', 'en-', 'en--us', 'en-a'))),
+    callsign: expect('callsign', fc.oneof(encodedValue(patterns.callsign.encode),
+      fc.constantFrom('A'.repeat(maxLength), 'A'.repeat(maxLength + 1), `${'A'.repeat(maxLength - 2)}/B`, 'A//B', '/A', 'A/',
+        'A\u00c9', 'A-1'))),
+    reference: expect('reference', fc.oneof(encodedValue(patterns.reference.encode),
+      fc.constantFrom('-x', 'x-', 'a.b', '\u00e9', 'a b'))),
     pax: expect('pax', fc.oneof(fc.integer({ min: 1, max: 1000 }),
       fc.constantFrom(0, -1, 1.5, 2 ** 31 - 1, 2 ** 31, 2 ** 53, ...(paxCap ? [paxCap, paxCap + 1] : [])))),
     duration: fc.tuple(fc.oneof(fc.integer({ min: minMinutes, max: 10000 }),
@@ -289,7 +289,7 @@ export function encodeArbitrary(release) {
 
 // Boundary classes are kept beside the coverage-selected cases: the reference takes the same code
 // path for 90 and 45, so coverage can't tell a boundary value from any other on the same side of
-// a check, and that is where implementations part ways (Blake, 2027-01-01).
+// a check, and that is where implementations part ways.
 const NEAR_CAP = (cap) => [cap - 1, cap, cap + 1, 2 ** 31 - 1, 2 ** 31, 2 ** 32, 2 ** 53].filter((value, index, all) =>
   value > 0 && all.indexOf(value) === index);
 
@@ -352,6 +352,19 @@ export function encodeBoundaryClasses(release) {
 
 const SHRINK_CANDIDATES = 100;
 
+/** Whether encode fields keep the form decode gives each value (see fieldChanges). */
+export function inExpectForm({ expect }) {
+  const trimmed = (value) => typeof value !== 'string' || value === value.trim();
+  const lower = ['appDesignator', 'language', 'reference'].every((name) =>
+    typeof expect[name] !== 'string' || expect[name] === expect[name].toLowerCase());
+  const upper = typeof expect.callsign !== 'string' || expect.callsign === expect.callsign.toUpperCase();
+  const sigils = !/^[@~#]/.test(expect.language ?? '') && !(expect.callsign ?? '').startsWith('~')
+    && !(expect.reference ?? '').startsWith('#');
+  const clock = typeof expect.timestamp !== 'string' || /^[0-9]{2}:[0-9]{2}$/.test(expect.timestamp);
+  const folded = !(expect.language ?? '').includes('_') && !/_|--/.test(expect.reference ?? '');
+  return Object.values(expect).every(trimmed) && lower && upper && sigils && clock && folded;
+}
+
 /**
  * Serves fast-check shrink candidates, each with the reference's answer: one request per stdin
  * line, a JSON array of {mode, value} (value an input string, or {message, expect}), answered
@@ -374,9 +387,11 @@ async function shrinkServer(release) {
     const out = [];
     for (const shrunk of (mode === 'decode' ? text : fields).shrink(start, undefined)) {
       const candidate = shrunk.value;
-      if (!JSON.stringify(candidate).isWellFormed()) continue;
-      out.push(mode === 'decode' ? decodeCase(release.codec, candidate, 'shrunk')
-        : encodeCase(release.codec, { title: 'shrunk', ...candidate }));
+      if (!JSON.stringify(candidate).isWellFormed() || (mode === 'encode' && !inExpectForm(candidate))) continue;
+      const record = mode === 'decode' ? decodeCase(release.codec, candidate, 'shrunk')
+        : encodeCase(release.codec, { title: 'shrunk', ...candidate });
+      if (!representable(record)) continue;
+      out.push(record);
       if (out.length === SHRINK_CANDIDATES) break;
     }
     return out;
@@ -435,20 +450,26 @@ async function main(argv) {
   }
   const samples = await fc.sample(decodeArbitrary(release), { numRuns: count, seed });
   const byKind = {};
+  let unrepresentable = 0;
   const byConvention = Object.fromEntries(release.patterns.decodeOrder.map((name) => [name, 0]));
   let valid = 0;
-  const records = samples.map(({ kind, input }, index) => {
+  const records = samples.flatMap(({ kind, input }, index) => {
     const record = decodeCase(release.codec, input, `generated: ${kind} #${index}`);
+    if (!representable(record)) {
+      unrepresentable++;
+      return [];
+    }
     const tally = (byKind[kind] ??= { valid: 0, invalid: 0 });
     tally[record.expect ? 'valid' : 'invalid']++;
     if (record.expect) {
       valid++;
       for (const name of Object.keys(record.expect)) byConvention[name]++;
     }
-    return JSON.stringify(record);
+    return [JSON.stringify(record)];
   });
   writeRecords(records, out);
-  console.error(`${release.tag}: ${count} decode cases, seed ${seed}; ${valid} MECP messages`);
+  console.error(`${release.tag}: ${records.length} decode cases, seed ${seed}; ${valid} MECP messages; `
+    + `${unrepresentable} dropped past Number.MAX_SAFE_INTEGER`);
   for (const [kind, { valid: yes, invalid }] of Object.entries(byKind)) console.error(`  ${kind}: ${yes} valid, ${invalid} invalid`);
   for (const [name, decoded] of Object.entries(byConvention)) console.error(`  ${name} decodes in ${decoded} of ${valid} messages`);
 }

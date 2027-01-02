@@ -7,7 +7,8 @@
  *   stdout: one {"id": ..., "result": ...} per line
  *
  * A value the typed API can't hold (a fractional or out-of-range number, a severity past 255)
- * is a refusal, as refusing in a setter counts the same as refusing in encode(). */
+ * is a refusal, as refusing in a setter counts the same as refusing in encode(). A string
+ * holding NUL is skipped: the setters read NUL-terminated strings, so it can't be given whole. */
 #include "mecp.h"
 
 #include <chrono>
@@ -118,6 +119,14 @@ bool clock_minutes(std::string text, long long &minutes) {
 }
 
 std::string encode_result(const std::vector<std::string> &fields) {
+  for (const std::string &field : fields) {
+    std::string name = field.substr(0, field.find('='));
+    std::string value = field.substr(field.find('=') + 1);
+    bool hex = name != "severity" && name != "pax" && name != "duration" && name != "gps";
+    for (const std::string &part : split(value, ','))
+      if (hex && from_hex(name == "codes" ? part : value).find('\0') != std::string::npos)
+        return "{\"skip\":\"a string contains NUL\"}";
+  }
   mecp::Builder builder;
   bool representable = true;
   for (const std::string &field : fields) {
