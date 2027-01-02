@@ -62,10 +62,14 @@ def decoders(clients: Path, build: Path) -> dict[str, dict]:
     }
 
 
-def encoders(build: Path) -> dict[str, dict]:
+def encoders(clients: Path, build: Path) -> dict[str, dict]:
+    tsx = str(ADAPTERS / "ts/node_modules/.bin/tsx")
     return {
         "mecp-cpp": {"cmd": [str(build / "cpp/mecp-adapter-cpp"), "encode"]},
+        "r3akt": {"cmd": [str(build / "r3akt/target/release/mecp-adapter-r3akt"), "encode"]},
         "mecp-dart": {"cmd": [str(build / "dart/mecp-adapter-dart"), "encode"]},
+        "lora-dash": {"cmd": [tsx, str(ADAPTERS / "ts/adapter.mts"), "lora-dash", str(clients / "SV8TTL-LoRa-Dash"),
+                              "--encode"]},
     }
 
 
@@ -197,6 +201,8 @@ def encode_departure(want: str | None, got: dict | None) -> str | None:
     """How an encoder's answer departs from the reference's canonical text, or None."""
     if got is None or "error" in got:
         return "error"
+    if "skip" in got:
+        return None
     text = got.get("canonical")
     if text == want:
         return None
@@ -330,7 +336,7 @@ def main() -> None:
     # split("\n"): the files keep U+2028 and U+0085 raw inside strings, which splitlines() breaks on.
     read = lambda path: [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
     build, clients = args.build.resolve(), args.clients.resolve()
-    adapters = {"decode": decoders(clients, build), "encode": encoders(build)}
+    adapters = {"decode": decoders(clients, build), "encode": encoders(clients, build)}
     jobs, skipped, ran = [], [], {}
     for mode, path in (("decode", args.decode), ("encode", args.encode)):
         if path is None:

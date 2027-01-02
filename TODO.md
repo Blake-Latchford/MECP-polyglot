@@ -284,7 +284,7 @@ Steps:
   plus 231 boundary (736); encode 4 chunks (247 s), 114 edges, 993 features, 511 plus 235 boundary (746); decode
   output passes `schema.json`. Jazzer.js 4.0.0 `exploreState` is broken (jazzer.js#907: drops numbers, throws on
   strings), so `target.mjs` calls the tracer it wraps, `fuzzer.tracer.tracePcIndir`; `@jazzer.js/fuzzer` is pinned.
-- [ ] **Replay** (`fuzz.py` becomes the replayer): decode through the existing adapters (reference, r3akt,
+- [ ] **Replay** (`fuzz.py` becomes the replayer): decode through the existing adapters (r3akt,
   mecp-dart, mesh-client, meshcore-tak-bridge, wadamesh, meshcore-one, meshcore-companion, lora-dash) plus a new
   mecp-cpp adapter; encode through encode modes of the mecp-cpp and mecp-dart adapters and any other client with an
   encoder. Compare with the expected values, normalised as `fuzz.py` does. Shrink each departure with fast-check
@@ -296,9 +296,9 @@ Steps:
   upstream default branch (MeshCore One `dev`): 9 decoders and 2 encoders (mecp-cpp, mecp-dart), 1017 departures,
   30 shrink rounds, 41 groups. mesh-client needed `@mecp/mecp` installed in its snapshot, and the 1.6.1 package
   can't be required from CommonJS (#127, unreleased), so the scratch copy got #127's exports.
-  Blocked on Blake: the R3AKT crate and LoRa Dash's `mecp.js` also encode, but their encode modes belong in
-  `r3akt-adapter/src/main.rs` and `adapters/ts/adapter.mts`, outside this list; `reference-adapter.mjs` is unused
-  and also outside it.
+  Blake (2027-01-01) approved encode modes for the R3AKT crate (`r3akt-adapter/src/main.rs`) and LoRa Dash's
+  `mecpEncode` (`adapters/ts/adapter.mts`), and deleting the unused `reference-adapter.mjs`; done. `mecpEncode` takes
+  no app designator, so a case with one is skipped for LoRa Dash.
 - [ ] **Report and propose**: `conformance/fuzz/reports/<date>.md` in the style of `reports/2026-12-28.md`. For
   each new group, a contrib-cycle proposal against the client with a minimal input and the reference's answer,
   framed as what the client decodes or encodes differently. Never name §6.6 collapse or canonical form as the cause

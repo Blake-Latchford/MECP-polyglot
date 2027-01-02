@@ -6,6 +6,9 @@
 //   stdin:  <id>\t<hex utf-8 input>     stdout: one JSON record per line
 //   tsx adapter.mts <client> <checkout-dir> --codes
 //   stdout: JSON array of the codes in the client's own code table
+//   tsx adapter.mts <client> <checkout-dir> --encode
+//   stdin:  <id>, then \t<field>=<value> per field (see fuzz/fuzz.py)
+//   stdout: one {"id": ..., "result": {"canonical": text or null}} per line
 import { createInterface } from 'node:readline';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
@@ -103,20 +106,59 @@ const codeTables: Record<string, () => Promise<string[]>> = {
   },
 };
 
+// Encode fields as fuzz/fuzz.py writes them: numbers as JSON, gps as <lat>,<lon>, codes as
+// comma-separated hex UTF-8, other strings as hex UTF-8.
+type Fields = Record<string, any>;
+const fromHex = (hex: string) => Buffer.from(hex, 'hex').toString('utf8');
+function fieldsOf(parts: string[]): Fields {
+  const fields: Fields = {};
+  for (const part of parts) {
+    const [name, value] = [part.slice(0, part.indexOf('=')), part.slice(part.indexOf('=') + 1)];
+    if (name === 'codes') fields.codes = value ? value.split(',').map(fromHex) : [];
+    else if (name === 'gps') fields.gps = { lat: JSON.parse(value.split(',')[0]), lon: JSON.parse(value.split(',')[1]) };
+    else if (['severity', 'pax', 'duration'].includes(name)) fields[name] = JSON.parse(value);
+    else fields[name] = fromHex(value);
+  }
+  return fields;
+}
+
+const encoders: Record<string, () => Promise<(f: Fields) => Rec>> = {
+  async 'lora-dash'() {
+    // The compose page's encoder. It takes no app designator, so a case with one is skipped, as
+    // a decoder's missing conventions are; an oversize text is its only refusal (`fits`).
+    const m = requireScript('src/main/assets/mecp.js');
+    return (f) => {
+      if ('appDesignator' in f) return { skip: 'no app designator input' };
+      const { text, fits } = m.mecpEncode(f);
+      return { canonical: fits ? text : null };
+    };
+  },
+};
+
 if (mode === '--codes') {
   process.stdout.write(JSON.stringify(await codeTables[client]()) + '\n');
   process.exit(0);
 }
 
-const decode = await clients[client]();
-const out: string[] = [];
-for await (const line of createInterface({ input: process.stdin })) {
-  if (!line) continue;
-  const [id, hex] = line.split('\t');
-  try {
-    out.push(JSON.stringify({ id, result: decode(Buffer.from(hex, 'hex').toString('utf8')) }));
-  } catch (e) {
-    out.push(JSON.stringify({ id, error: String(e) }));
+// One answer per stdin line `<id>\t<parts...>`. No process.exit(): it can cut off a piped stdout.
+async function serve(answer: (parts: string[]) => Rec) {
+  const out: string[] = [];
+  for await (const line of createInterface({ input: process.stdin })) {
+    if (!line) continue;
+    const [id, ...parts] = line.split('\t');
+    try {
+      out.push(JSON.stringify({ id, result: answer(parts) }));
+    } catch (e) {
+      out.push(JSON.stringify({ id, error: String(e) }));
+    }
   }
+  process.stdout.write(out.join('\n') + '\n');
 }
-process.stdout.write(out.join('\n') + '\n');
+
+if (mode === '--encode') {
+  const encode = await encoders[client]();
+  await serve((parts) => encode(fieldsOf(parts)));
+} else {
+  const decode = await clients[client]();
+  await serve(([hex]) => decode(fromHex(hex)));
+}
