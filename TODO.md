@@ -310,7 +310,7 @@ Steps:
   2027-01-01: [`reports/2027-01-01.md`](conformance/fuzz/reports/2027-01-01.md) puts the 21 new groups in six
   causes. No proposal queued: A to C are settled on MECP `main` (#131, #140, #120) and E by the open
   Antonis512/SV8TTL-LoRa-Dash#83. D settled 2027-01-02 by stepping the GPS limit cases in microdegrees. F: Blake
-  chose trimming; the MECP `encode()` change (branch `trim-encode-freetext`) waits on Blake's approval of its text.
+  chose trimming: [MECP#147](https://github.com/mecp-org/MECP/pull/147) (opened 2027-01-02).
 - [ ] **Upstream** (stop for Blake): Blake picks where the tool lives in mecp-org/MECP (`check-freetext.mjs
   --decode`, the [#58](https://github.com/mecp-org/MECP/pull/58) precedent, or a bin in `@mecp/mecp`). After it
   merges, clients vendor the files: seeds for mecp-cpp's libFuzzer, a replay test in mecp-dart.
