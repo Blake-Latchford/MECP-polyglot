@@ -40,16 +40,17 @@ function padToBytes(text, fill, target) {
 }
 
 /**
- * Coordinates written at the edge of a GPS limit: the limit plus 1 in the 6th to 20th decimal
- * (past it as written, though a double may read it as the limit itself), the limit with
- * trailing zeros, and values whose 7th decimal rounds onto or past it (§6.6 rounds to 6).
+ * Coordinates written at the edge of a GPS limit: the limit plus a microdegree, the limit with
+ * trailing zeros, and values whose 7th decimal rounds past it (§6.6 rounds to 6). None is past
+ * a limit by less than half a microdegree: there a double, or rounding to 6 decimals, reads the
+ * limit itself, implementations differ, and no sender writes such a value.
  */
 function coordinateEdge({ min, max }) {
   const limits = [max, min].map((limit) => (limit < 0 ? `-${-limit}` : String(limit)));
   return fc.oneof(
-    fc.tuple(fc.constantFrom(...limits), fc.integer({ min: 5, max: 19 })).map(([limit, zeros]) => `${limit}.${'0'.repeat(zeros)}1`),
+    fc.constantFrom(...limits).map((limit) => `${limit}.000001`),
     fc.tuple(fc.constantFrom(...limits), fc.integer({ min: 1, max: 20 })).map(([limit, zeros]) => `${limit}.${'0'.repeat(zeros)}`),
-    fc.tuple(fc.constantFrom(...limits), fc.constantFrom('.0000005', '.0000004', '.00000049999', '.0000005000001'))
+    fc.tuple(fc.constantFrom(...limits), fc.constantFrom('.0000005', '.0000005000001'))
       .map(([limit, fraction]) => `${limit}${fraction}`),
     fc.tuple(fc.constantFrom(max - 1, -(max - 1)), fc.constantFrom('.9999995', '.9999994', '.99999949', '.9999995000001'))
       .map(([whole, fraction]) => `${whole}${fraction}`),
@@ -332,8 +333,9 @@ export function encodeBoundaryClasses(release) {
   const codes = [...new Set(tests.flatMap((test) => test.message?.codes ?? []))].filter((code) => code !== scope);
   const message = fc.tuple(fc.integer({ min: 0, max: 3 }), fc.constantFrom(...codes))
     .map(([severity, code]) => ({ severity, codes: [code], freetext: '' }));
-  const edges = ({ min, max }) => fc.constantFrom(max, min, max + Number.EPSILON * max, min - Number.EPSILON * max,
-    max - 0.0000005, max - 0.0000004, max + 0.0000004, max + 0.0000005, max + 1e-6, min - 1e-6, -(max - 0.0000005));
+  // As coordinateEdge: nothing past a limit by less than half a microdegree.
+  const edges = ({ min, max }) => fc.constantFrom(max, min, max - 0.0000005, max - 0.0000004, max + 0.0000005, max + 1e-6,
+    min - 1e-6, -(max - 0.0000005));
   const ties = fc.constantFrom(48.8566125, 48.85661249999999, 0.0000005, -0.0000005, 1.0000015, 2.5e-7, 179.9999995);
   const at = (expect) => fc.tuple(message, expect).map(([start, fields]) => ({ message: start, expect: fields }));
   const paxCap = patterns.pax.limits.cap ?? 2 ** 31 - 1;

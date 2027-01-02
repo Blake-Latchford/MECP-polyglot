@@ -209,7 +209,9 @@ Fixed decisions:
   `conformance/fuzz/package-lock.json` (Blake, 2027-01-01: don't reinvent what maintained npm packages do).
 - Each output also keeps a fixed, seeded, labelled sample of boundary cases outside the merge (GPS latitude and
   longitude limits, GPS rounding ties, the pax and duration caps, the byte limit): coverage can't tell 90 from 45,
-  and boundaries are where implementations part ways (Blake, 2027-01-01).
+  and boundaries are where implementations part ways (Blake, 2027-01-01). GPS limit cases step in microdegrees:
+  none is past a limit by less than half a microdegree, where a double or 6-decimal rounding reads the limit
+  itself (Blake, 2027-01-02, instead of changing mecp-cpp).
 - No vendoring into client repos before the tool is merged into mecp-org/MECP.
 - Out of scope: the mecp-cpp Builder fuzz target, and bytes that aren't valid UTF-8.
 
@@ -307,9 +309,8 @@ Steps:
   (MECP#111, ADR 0008). Done: proposals queued and the report pushed.
   2027-01-01: [`reports/2027-01-01.md`](conformance/fuzz/reports/2027-01-01.md) puts the 21 new groups in six
   causes. No proposal queued: A to C are settled on MECP `main` (#131, #140, #120) and E by the open
-  Antonis512/SV8TTL-LoRa-Dash#83. Blocked on Blake: D (is the GPS range checked on the written decimal, the parsed
-  number or the rounded coordinate?) and F (given freetext with a leading or trailing space, does an encoder refuse
-  or trim?).
+  Antonis512/SV8TTL-LoRa-Dash#83. D settled 2027-01-02 by stepping the GPS limit cases in microdegrees. F: Blake
+  chose trimming; the MECP `encode()` change (branch `trim-encode-freetext`) waits on Blake's approval of its text.
 - [ ] **Upstream** (stop for Blake): Blake picks where the tool lives in mecp-org/MECP (`check-freetext.mjs
   --decode`, the [#58](https://github.com/mecp-org/MECP/pull/58) precedent, or a bin in `@mecp/mecp`). After it
   merges, clients vendor the files: seeds for mecp-cpp's libFuzzer, a replay test in mecp-dart.
