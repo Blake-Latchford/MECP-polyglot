@@ -285,17 +285,18 @@ Steps:
   plus 231 boundary (736); encode 4 chunks (247 s), 114 edges, 993 features, 511 plus 235 boundary (746); decode
   output passes `schema.json`. Jazzer.js 4.0.0 `exploreState` is broken (jazzer.js#907: drops numbers, throws on
   strings), so `target.mjs` calls the tracer it wraps, `fuzzer.tracer.tracePcIndir`; `@jazzer.js/fuzzer` is pinned.
-- [ ] **Replay** (`fuzz.py` becomes the replayer): decode through the existing adapters (r3akt,
+- [x] **Replay** (`fuzz.py` becomes the replayer): decode through the existing adapters (r3akt,
   mecp-dart, mesh-client, meshcore-tak-bridge, wadamesh, meshcore-one, meshcore-companion, lora-dash) plus a new
   mecp-cpp adapter; encode through encode modes of the mecp-cpp and mecp-dart adapters and any other client with an
   encoder. Compare with the expected values, normalised as `fuzz.py` does. Shrink each departure with fast-check
   (`fc.string({unit: 'binary'})` shrinks a corpus input without context; the encode arbitrary shrinks fields) while
   the implementation still departs, asking `oracle.mjs` for every candidate's answer. Remove `fuzz.py`'s Python
   generator and shrinker. Done: every departure grouped by (implementation, field or encode, how it departs).
-  In progress 2027-01-01: `fuzz.py` replays both files, shrinks each departure with `generators.mjs shrink`
-  (fast-check) and groups them, encode by the fields the shrunk case still needs. Against snapshots of each client's
-  upstream default branch (MeshCore One `dev`): 9 decoders and 2 encoders (mecp-cpp, mecp-dart), 1017 departures,
-  30 shrink rounds, 41 groups. mesh-client needed `@mecp/mecp` installed in its snapshot, and the 1.6.1 package
+  2027-01-01: `fuzz.py` replays both files and the release's vectors, shrinks each departure with
+  `generators.mjs shrink` (fast-check) and groups them, encode by the fields the shrunk case still needs. Against
+  snapshots of each client's upstream default branch (MeshCore One `dev`), seed 1: 9 decoders and 4 encoders
+  (mecp-cpp, r3akt, mecp-dart, lora-dash), 850 departures (75 on release vectors), 26 shrink rounds, 34 groups, 21
+  that no release vector shows. mesh-client needed `@mecp/mecp` installed in its snapshot, and the 1.6.1 package
   can't be required from CommonJS (#127, unreleased), so the scratch copy got #127's exports.
   Blake (2027-01-01) approved encode modes for the R3AKT crate (`r3akt-adapter/src/main.rs`) and LoRa Dash's
   `mecpEncode` (`adapters/ts/adapter.mts`), and deleting the unused `reference-adapter.mjs`; done. `mecpEncode` takes
@@ -304,6 +305,11 @@ Steps:
   each new group, a contrib-cycle proposal against the client with a minimal input and the reference's answer,
   framed as what the client decodes or encodes differently. Never name §6.6 collapse or canonical form as the cause
   (MECP#111, ADR 0008). Done: proposals queued and the report pushed.
+  2027-01-01: [`reports/2027-01-01.md`](conformance/fuzz/reports/2027-01-01.md) puts the 21 new groups in six
+  causes. No proposal queued: A to C are settled on MECP `main` (#131, #140, #120) and E by the open
+  Antonis512/SV8TTL-LoRa-Dash#83. Blocked on Blake: D (is the GPS range checked on the written decimal, the parsed
+  number or the rounded coordinate?) and F (given freetext with a leading or trailing space, does an encoder refuse
+  or trim?).
 - [ ] **Upstream** (stop for Blake): Blake picks where the tool lives in mecp-org/MECP (`check-freetext.mjs
   --decode`, the [#58](https://github.com/mecp-org/MECP/pull/58) precedent, or a bin in `@mecp/mecp`). After it
   merges, clients vendor the files: seeds for mecp-cpp's libFuzzer, a replay test in mecp-dart.

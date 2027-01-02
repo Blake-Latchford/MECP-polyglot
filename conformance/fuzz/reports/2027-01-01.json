@@ -1,0 +1,7585 @@
+{
+ "ran": {
+  "decode": {
+   "cases": 704,
+   "vectors": 167,
+   "implementations": [
+    "lora-dash",
+    "mecp-cpp",
+    "mecp-dart",
+    "mesh-client",
+    "meshcore-companion",
+    "meshcore-one",
+    "meshcore-tak-bridge",
+    "r3akt",
+    "wadamesh"
+   ]
+  },
+  "encode": {
+   "cases": 727,
+   "vectors": 158,
+   "implementations": [
+    "lora-dash",
+    "mecp-cpp",
+    "mecp-dart",
+    "r3akt"
+   ]
+  }
+ },
+ "skipped_not_built": [],
+ "departures": 850,
+ "vector_departures": 75,
+ "shrink_rounds": 26,
+ "groups": [
+  {
+   "implementation": "lora-dash",
+   "mode": "decode",
+   "field": "codes",
+   "kind": "differs",
+   "count": 4,
+   "clusters": [
+    {
+     "shape": "a/9/a9 a9_a 9.9,9.9\u060c#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 L01\u00a0b 2.3,8.5\u060c#H",
+      "expect": {
+       "gps": {
+        "lat": 2.3,
+        "lon": 8.5
+       },
+       "reference": "h"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "L01"
+       ],
+       "freetext": "b \u060c"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "pax": null,
+       "gps": {
+        "lat": 2.3,
+        "lon": 8.5
+       },
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "h",
+       "duration": null
+      },
+      "origin": "generated: jazzer 7f5ad01d37ea8f50c41804dd9e0334b47a9afd6a"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a9 a9 a9  a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 M01 M01 M01 M01  M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 0",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01"
+       ],
+       "freetext": "0"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "M01",
+        "M01",
+        "M01",
+        "M01"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer f525a712468ffe4e59ea1a2fbb3a84469ae2283e"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9_a \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 T05\tx \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "T05"
+       ],
+       "freetext": "x \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "M01"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: byte limit #10"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9  a a \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 B01  need help \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "B01"
+       ],
+       "freetext": "need help \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "M01"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: byte limit #33"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "lora-dash",
+   "mode": "decode",
+   "field": "valid",
+   "kind": "rejects",
+   "count": 53,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9 ",
+     "count": 6,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 703 ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "703"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 9158fe0941ab98ac8465367d4e1dabcf73510f95"
+     }
+    },
+    {
+     "shape": "a/9/a9  #a @a!9 a @9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A05  #s @ac!6 PAX @630.",
+      "expect": {
+       "timestamp": "06:30",
+       "language": "ac",
+       "reference": "s",
+       "pax": 6
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A05"
+       ],
+       "freetext": "! ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 00f008bba94757388e33fdde55c701db76d3321d"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9a.9.9a. 9.9a ~a 9.9a\"9.9a  9.9a \u0001\u00009.9a   ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 1.5h.1.5h. 2.5h ~EZ 1.5h\"1.5h  4.5h \u0001\u00000.5h   ",
+      "expect": {
+       "callsign": "EZ"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "1.5h.1.5h. 2.5h 1.5h\"1.5h 4.5h \u0001\u00000.5h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 022ebe9ba111499aab5aca2726f89e8c32e36426"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 ~a:9.9,9.9 @a_a9 @9:9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 5 ~T:3.5,8.5 @BP_ZE0 @0:08 ",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "00:08",
+       "language": "bp-ze0",
+       "callsign": "T"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "5 :"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 0fed0d80e1bb4b3903c02f2d5f152ab1f6bd47ca"
+     }
+    },
+    {
+     "shape": "a/9/a9  a9 a9:@a\u060c#9 ~a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B08  U07 la0:@DE\u060c#2 ~TLa 47.3,8.5",
+      "expect": {
+       "appDesignator": "la0",
+       "gps": {
+        "lat": 47.3,
+        "lon": 8.5
+       },
+       "language": "de",
+       "callsign": "TLA",
+       "reference": "2"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B08",
+        "U07"
+       ],
+       "freetext": ":\u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 100f569ad54b281fee0a08a4d78102b9d41863fb"
+     }
+    },
+    {
+     "shape": "a/9/a9  9!9.9,9.9\"a #a @a ~9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  2!48.6,0.0\"T #x @SY ~065",
+      "expect": {
+       "gps": {
+        "lat": 48.6,
+        "lon": 0
+       },
+       "language": "sy",
+       "callsign": "065",
+       "reference": "x"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "2!\"T"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 101c5d80869954db8ca92a9a59a141e0dc9e80fc"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a @a.~a #a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 in @or.~E #sOa 1h ",
+      "expect": {
+       "language": "or",
+       "callsign": "E",
+       "reference": "soa",
+       "duration": 60
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "in ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 11f8f07127387e94ae0e4cef2a417375aaad99c6"
+     }
+    },
+    {
+     "shape": "a/9/a9 ):9.9,9.9 @a ~a9 #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A05 ):30.5,7.5 @hW ~C4 #0 ",
+      "expect": {
+       "gps": {
+        "lat": 30.5,
+        "lon": 7.5
+       },
+       "language": "hw",
+       "callsign": "C4",
+       "reference": "0"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A05"
+       ],
+       "freetext": "):"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 12448b728970a354e6ca49b6dae8f75912b6d51c"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 342354h 4Min ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "342354h 4Min"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 130ee21915dc9b0ecbe037078f2a21d04cd21551"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9\"#a @9:9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 7.9,8.17\"#V @2:45 1h ",
+      "expect": {
+       "gps": {
+        "lat": 7.9,
+        "lon": 8.17
+       },
+       "timestamp": "02:45",
+       "reference": "v"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "\" 1h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 1f9a8caef337ab1667a960b0c7400bc5409e3880"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a @9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04\u00a0\u00a0t ~K @141,3pax ",
+      "expect": {
+       "timestamp": "01:41",
+       "callsign": "K",
+       "pax": 3
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "t ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 310b5ab02fe393eaae5f65aa9ebca80684d9d7b4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9 +a @9:9  9 a a-9a\"9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 40.6520,10.01 +wj @04:28  90 h n-775ax\"4pax ",
+      "expect": {
+       "gps": {
+        "lat": 40.652,
+        "lon": 10.01
+       },
+       "timestamp": "04:28",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "+wj 90 h n-775ax\""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 3be121c5fa21cfad289dda383370781dff1a132f"
+     }
+    },
+    {
+     "shape": "a/9/a9  @a 9 a 9a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  @yu 1 pax 1MIn 48.62,20.1",
+      "expect": {
+       "gps": {
+        "lat": 48.62,
+        "lon": 20.1
+       },
+       "language": "yu",
+       "pax": 1
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1MIn"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 48b2f8e1d27012d2a75bf09dc6cc3b44786e54e6"
+     }
+    },
+    {
+     "shape": "a/9/a9 @9:9.9,9.9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @120:3.5,8.5 ",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "01:20"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ":"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 4aeda84c3f1f71dcb022163e2a225b1f36549ef0"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a_9 @9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @jK_03 @028 2h ",
+      "expect": {
+       "timestamp": "00:28",
+       "language": "jk-03"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 5b278984cdd040d04ba736905ca578e115c9f06a"
+     }
+    },
+    {
+     "shape": "a/9/a9 a #9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 ed #2 4pax ",
+      "expect": {
+       "reference": "2",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "ed"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 69c077f431884276e65f2e71fd939bb4e2f7854a"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a_9.9,9.9\u060c#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A07\u00a0r ~DK\t7.3,8.5\u060c#H",
+      "expect": {
+       "gps": {
+        "lat": 7.3,
+        "lon": 8.5
+       },
+       "callsign": "DK",
+       "reference": "h"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A07"
+       ],
+       "freetext": "r \u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 6d176b3aa75047f58dd652e7891337b17e9826dc"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a(#a-a 9.9,-9.9 @9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @Jj(#L-n 48.0,-1.3 @457 2d ",
+      "expect": {
+       "gps": {
+        "lat": 48,
+        "lon": -1.3
+       },
+       "timestamp": "04:57",
+       "language": "jj",
+       "reference": "l-n"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "( 2d"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 7f834959f70785390b126620604354c6e5cbf012"
+     }
+    },
+    {
+     "shape": "a/9/a9_9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A00\u00a00",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": "0"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 81392ef081f06d5894cbab25161e55238470a720"
+     }
+    },
+    {
+     "shape": "a/9/a9  a ~a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A44  r ~An 4.8,8.54",
+      "expect": {
+       "gps": {
+        "lat": 4.8,
+        "lon": 8.54
+       },
+       "callsign": "AN"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A44"
+       ],
+       "freetext": "r"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 88c15af1e7d2b384930030def71a2b37c6bed568"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 60602MiN ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "60602MiN"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 8c53ace511f977a57221202ac253154025f16d0c"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a ~a @9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @TW ~c @140,4pax ",
+      "expect": {
+       "timestamp": "01:40",
+       "language": "tw",
+       "callsign": "C",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ","
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 90889e2982be4a107d9fc0ef369397b553bf3ce0"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a  9a ~a 9a \u0000\u0000 @9 @a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 R03 eta  45h ~EZ 43Pax \u0000\u0000 @701 @yuo ",
+      "expect": {
+       "timestamp": "07:01",
+       "language": "yuo",
+       "callsign": "EZ",
+       "pax": 43,
+       "duration": 2700
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04",
+        "R03"
+       ],
+       "freetext": "eta \u0000\u0000"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 909b26873fb6115459e8527c1e393adbbba26a1e"
+     }
+    },
+    {
+     "shape": "a/9/a9  ~9:9.9,9.9 9a,9a #a: @9:9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03  ~6:3.5,8.5 00E,88min #rn: @6:30.",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "06:30",
+       "callsign": "6",
+       "reference": "rn"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": ": 00E,88min : ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 96cf82b4d756e373f12e8e25e5ec6ab26211b32d"
+     }
+    },
+    {
+     "shape": "a/9/a9  -9.9,9.9 @9 @a.#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01  -0.0,1.0 @105 @yy.#a",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": 1
+       },
+       "timestamp": "01:05",
+       "language": "yy",
+       "reference": "a"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 978e8d14cf477f1684870ed6676644c7ea8f93da"
+     }
+    },
+    {
+     "shape": "a/9/a9  9a 9  #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_ a9a 9a a9 #a_a_ a9a #_ a9a 9a a9 #a_a_ a9a 9a@9:a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a9a 9\u0000\u0000\u0000\u00009 #a_a_ a9a 9a a9 #a_a_ a9 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_ a9a9a9 #a_a_ a9a 9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9 #a_a_ a9a 9a a/\u00019 #a_",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/S01  48h 3  #L_sOWw_ I75x 48h I7 #L_sOW_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #w_ I75x 48h I7 #L_sOWw_ I75x #_ I75x 48h I7 #L_sOWw_ I75x 48ME@22:h I7 #L_sOWw_ I75x 48h I37 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h75x 4\u0000\u0000\u0000\u00007 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #Lw_ I75x48hI7 #L_sOWw_ I75x 487 #L_sOWw_ I75x 48h I7 #L_sHWw_ I75x 48h I7 #L_sOWw_ I7 #L_sOWw_ I75x 48h In/\u00017 #L_",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "S01"
+       ],
+       "freetext": "48h 3 #L_sOWw_ I75x 48h I7 #L_sOW_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #w_ I75x 48h I7 #L_sOWw_ I75x #_ I75x 48h I7 #L_sOWw_ I75x 48ME@22:h I7 #L_sOWw_ I75x 48h I37 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h75x 4\u0000\u0000\u0000\u00007 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #Lw_ I75x48hI7 #L_sOWw_ I75x 487 #L_sOWw_ I75x 48h I7 #L_sHWw_ I75x 48h I7 #L_sOWw_ I7 #L_sOWw_ I75x 48h In/\u00017 #L_"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer a4262d7cc1d027056b6101b80bb925fbd9fd008b"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a\u060c#a_",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01\u00a0r ~D\u060c#A\u00a0",
+      "expect": {
+       "callsign": "D",
+       "reference": "a"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "r \u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer a5896705fd597bee88d54a62c9f063819cd84d01"
+     }
+    },
+    {
+     "shape": "a/9/a9  9:9.9,9.9  ~9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  6:30.1,9.5  ~0",
+      "expect": {
+       "gps": {
+        "lat": 30.1,
+        "lon": 9.5
+       },
+       "callsign": "0"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "6:"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ac471d6467a40c68b78a90f9454afc85fb4d9ad4"
+     }
+    },
+    {
+     "shape": "a/9/a9  a9 a 9a #9 + ~a9[9.9,9.9  @9:9; #a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B05  U03 xx 4pax #4 + ~p0[30.5,8.3  @22:13; #F",
+      "expect": {
+       "appDesignator": "xx",
+       "gps": {
+        "lat": 30.5,
+        "lon": 8.3
+       },
+       "timestamp": "22:13",
+       "callsign": "P0",
+       "reference": "4",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B05",
+        "U03"
+       ],
+       "freetext": "+ [ ; #F"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer b27be7c88093b6761aae2d3da8bc76b653d70a36"
+     }
+    },
+    {
+     "shape": "a/9/a9 a 9a ~a #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 a 2h ~E #7 ",
+      "expect": {
+       "callsign": "E",
+       "reference": "7"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "a 2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer bd6dc2bb4fc50238b02af4dd8a745ecc4a6d66ba"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9 #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A02 47.6,2.1 #2 ",
+      "expect": {
+       "gps": {
+        "lat": 47.6,
+        "lon": 2.1
+       },
+       "reference": "2"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A02"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer be594071ab6b74e01e1dc3ac3660b6aa0d1cd8e9"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9a 9a #a.9a 9a ~a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 1.5h 75min #x.5PAX 3H ~Lx ",
+      "expect": {
+       "callsign": "LX",
+       "reference": "x",
+       "pax": 5
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1.5h 75min . 3H"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer bf112d8925e3e349d436c3e0d3175ccc5ee3b333"
+     }
+    },
+    {
+     "shape": "a/9/a9 _ ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 \t ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer c7641d7aba97a9a31d9af0f0a362769714264561"
+     }
+    },
+    {
+     "shape": "a/9/a9_",
+     "count": 1,
+     "known": true,
+     "example": {
+      "input": "MECP/0/A01\u00a0\u00a0\u00a0\t",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer d7bbab4fd3f5f712f6a0e88d69b395576bd1f8cd"
+     }
+    },
+    {
+     "shape": "a/9/a9 %a \u001da9/a9 \u03b1 9.9a ~a9a 9.9.a 9a @ \u03b1 9.9a ~a9a|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||a9a 9.9a ~a9a9a 9a 9.9a9 a 9.9a @a9 \u03b1 9.9a ~@a-a9a-a-a9a9-9a9a_a9a-9a9_9a9_9a-9a9a9a9a  ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 %TA \u001dMECP22/R03 \u03b1 1.5h ~E2min 0.5.n 15PAX @ \u03b1 2.5h ~E2TL|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||x9AZ 1.5h ~E2TLx9AZ 45min 0.5P03 Lxn 0.5PAX @PZ3 \u03b1 1.5h ~@ref-CNe7DV-ouvWF-uL3P4-4QoV5ErD_QZ2Wxn-3w4_5r0_5TH-07cYN4giE2TLx9AZ  ",
+      "expect": {
+       "callsign": "E2MIN",
+       "pax": 15,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "%TA \u001dMECP22/R03 \u03b1 1.5h 0.5.n @ \u03b1 2.5h ~E2TL|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||x9AZ 1.5h ~E2TLx9AZ 0.5P03 Lxn 0.5PAX @PZ3 \u03b1 1.5h ~@ref-CNe7DV-ouvWF-uL3P4-4QoV5ErD_QZ2Wxn-3w4_5r0_5TH-07cYN4giE2TLx9AZ"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer da9f9e008bde2fe7aaa6d87a30aed4f0d9ae9d89"
+     }
+    },
+    {
+     "shape": "a/9/a9                          ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03                          ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer dc084fb4de72b62e773faa413adeb8699e39ed25"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a .a @a ~9a 9.9,9.9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 R03 e 45min .A @PZ ~12Xx 47.3,9.4,4pax ",
+      "expect": {
+       "gps": {
+        "lat": 47.3,
+        "lon": 9.4
+       },
+       "language": "pz",
+       "callsign": "12XX",
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03",
+        "R03"
+       ],
+       "freetext": "e .A ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e2681557967ea8d019bd3981a4399cee5b867bc0"
+     }
+    },
+    {
+     "shape": "a/9/a9  ~a9a9a/a ~9a9a9a ~a9a/a \ud83c\uddea ~a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  ~aMI8MG7tUa/fO ~9sCG8tUEPS30L ~aMUPS3oa/fOnB \ud83c\uddea ~aM",
+      "expect": {
+       "callsign": "AM"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "~aMI8MG7tUa/fO ~9sCG8tUEPS30L ~aMUPS3oa/fOnB \ud83c\uddea"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e94bfabe9d23cbea0791a8fc01a2b3c45141f8ac"
+     }
+    },
+    {
+     "shape": "a/9/a9  9.9a 9a 9.9a 9.9a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  1.5h 45min 1.3h 1.5h MEi",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1.5h 45min 1.3h 1.5h MEi"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e9d04e8698ebfaee9fc5054ea2784e15a57604dc"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a ~a,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 t 4h ~EL,4pax ",
+      "expect": {
+       "callsign": "EL",
+       "pax": 4,
+       "duration": 240
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "t ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ebeed8d46d9b6bd4eae9f4232ff79a52a35348d3"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 ta 45min 4pax ",
+      "expect": {
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "ta"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ec10941fec5f43e23c05309160e69772900e3e90"
+     }
+    },
+    {
+     "shape": "a/9/a9  @9 #a 9a 9.9,9.9 ~a9.9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03  @143 #ca 4pax 47.9,12.10 ~mp2.2h",
+      "expect": {
+       "gps": {
+        "lat": 47.9,
+        "lon": 12.1
+       },
+       "timestamp": "01:43",
+       "callsign": "MP2",
+       "reference": "ca",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": ".2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer f344bfa79485c455781060ece6ad73f00a8d8a00"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a!~a,@9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @QW!~K,@008 ",
+      "expect": {
+       "timestamp": "00:08",
+       "language": "qw",
+       "callsign": "K"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "!,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer f5957d19a694b184a0ff05cf27cfebe1e276b615"
+     }
+    },
+    {
+     "shape": "a/9/a9  #9 @a 9a a 9 a @9:9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  #8 @ac 1PAX v 1 d @6:30.",
+      "expect": {
+       "timestamp": "06:30",
+       "language": "ac",
+       "reference": "8",
+       "pax": 1
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "v 1 d ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer fee8c4ed2248d452e98f96d0d87d54eee216da0f"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 9a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 45 4pax x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #3"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/T05 T05 damaged x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "T05",
+        "T05"
+       ],
+       "freetext": "damaged x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9,9a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 2,5h x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "2,5h x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #13"
+     }
+    },
+    {
+     "shape": "a/9/a9  a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B01  help aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B01"
+       ],
+       "freetext": "help aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #22"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "lora-dash",
+   "mode": "encode",
+   "field": "gps",
+   "kind": "differs",
+   "count": 20,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 20,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "gps": {
+        "lat": 48.85661249999951,
+        "lon": 0
+       }
+      },
+      "expected": "MECP/0/A00 48.856612,0.0",
+      "got": "MECP/0/A00 48.856613,0.0",
+      "origin": "generated: jazzer gps 07eda58864d97e990b453a49b928fb59527fcc81"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "lora-dash",
+   "mode": "encode",
+   "field": "severity and codes",
+   "kind": "accepts",
+   "count": 81,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 81,
+     "known": true,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [],
+       "freetext": ""
+      },
+      "expect": {},
+      "expected": null,
+      "got": "MECP/0/",
+      "origin": "generated: jazzer callsign 001839a8b44a9a2ec4b34862616752875c3659d7"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "lora-dash",
+   "mode": "encode",
+   "field": "severity and codes",
+   "kind": "differs",
+   "count": 41,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 41,
+     "known": true,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01",
+        "A00"
+       ],
+       "freetext": ""
+      },
+      "expect": {},
+      "expected": "MECP/0/A00 A01",
+      "got": "MECP/0/A01 A00",
+      "origin": "generated: jazzer pax+callsign+limit 0c3ab87c2acb22eec84b67e1e512398efcbe1028"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "mecp-cpp",
+   "mode": "decode",
+   "field": "duration",
+   "kind": "differs",
+   "count": 41,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9",
+     "count": 20,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 8812505858",
+      "expect": {
+       "duration": 8812505858
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "generated: jazzer 3b474e24f4e93b3535a5804ce502f3b9a2b3517f"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a",
+     "count": 9,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 1491309d",
+      "expect": {
+       "duration": 2147484960
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "boundary: duration cap #5"
+     }
+    },
+    {
+     "shape": "a/9/a9 a 9a",
+     "count": 7,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 ETA 1491309d",
+      "expect": {
+       "duration": 2147484960
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "boundary: duration cap #13"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 ",
+     "count": 3,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 200167062004 ",
+      "expect": {
+       "duration": 200167062004
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "generated: jazzer f315eb21b2273019e600cd1fee6163158e1a32e4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 667666663333326 i",
+      "expect": {
+       "duration": 667666663333326
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "i"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "generated: jazzer 000d3834f03597accc6d3baea232cf0ea71c8e66"
+     }
+    },
+    {
+     "shape": "a/9/a9 9]",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 31577955004]",
+      "expect": {
+       "duration": 31577955004
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "]"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "generated: jazzer 661410ebc7dae344fbdad1931fba8f4c921c7430"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-cpp",
+   "mode": "decode",
+   "field": "gps",
+   "kind": "misses",
+   "count": 8,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9.9,9.9",
+     "count": 2,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 0.0,180.00000000000000001",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": 180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": null
+      },
+      "origin": "boundary: gps longitude limit #18"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9, -9.9",
+     "count": 2,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 0.0, -180.00000000000000001",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": -180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": null
+      },
+      "origin": "boundary: gps longitude limit #32"
+     }
+    },
+    {
+     "shape": "a/9/a9 -9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A20 -90.000000000000000001,2.3522",
+      "expect": {
+       "gps": {
+        "lat": -90,
+        "lon": 2.3522
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": null
+      },
+      "origin": "boundary: gps latitude limit #29"
+     }
+    },
+    {
+     "shape": "a/9/a9 -9.9,-9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 -33.8688,-180.00000000000000001",
+      "expect": {
+       "gps": {
+        "lat": -33.8688,
+        "lon": -180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "B04"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": null
+      },
+      "origin": "boundary: gps longitude limit #23"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9, 9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A20 0.0, 180.0000000000000000001",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": 180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": null
+      },
+      "origin": "boundary: gps longitude limit #29"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,-9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 48.8566,-180.000000000000000001",
+      "expect": {
+       "gps": {
+        "lat": 48.8566,
+        "lon": -180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "B04"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": null
+      },
+      "origin": "boundary: gps longitude limit #36"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-cpp",
+   "mode": "decode",
+   "field": "pax",
+   "kind": "differs",
+   "count": 17,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9a",
+     "count": 9,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 2147483648pax",
+      "expect": {
+       "pax": 2147483648
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": 2147483647,
+       "duration": null
+      },
+      "origin": "boundary: pax cap #7"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 a",
+     "count": 8,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 4294967296 pax",
+      "expect": {
+       "pax": 4294967296
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "truncated": false,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": 2147483647,
+       "duration": null
+      },
+      "origin": "boundary: pax cap #4"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-cpp",
+   "mode": "encode",
+   "field": "appDesignator",
+   "kind": "refuses",
+   "count": 28,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 28,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "appDesignator": "a"
+      },
+      "expected": "MECP/0/A00 a",
+      "got": null,
+      "origin": "generated: jazzer reference+appDesignator+limit 06dff7d09f4d24f573e5a40a7ddba9bfd659414a"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-cpp",
+   "mode": "encode",
+   "field": "duration",
+   "kind": "refuses",
+   "count": 39,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 39,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "duration": 2147483648
+      },
+      "expected": "MECP/0/R03 35791394h8min",
+      "got": null,
+      "origin": "generated: jazzer pax+language+duration 00678e44c7a2d8e094b95fdf67756386ac729cf5"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-cpp",
+   "mode": "encode",
+   "field": "freetext",
+   "kind": "accepts",
+   "count": 9,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 9,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": " "
+      },
+      "expect": {},
+      "expected": null,
+      "got": "MECP/0/A00",
+      "origin": "generated: jazzer limit+limit+severity 188a08f2ee309c20ca67dcef21a01ea584779cdf"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-cpp",
+   "mode": "encode",
+   "field": "pax",
+   "kind": "refuses",
+   "count": 45,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 45,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "pax": 2147483648
+      },
+      "expected": "MECP/0/A00 2147483648pax",
+      "got": null,
+      "origin": "generated: jazzer reference+gps+pax 14a96a7a25281027371cbeed76623131037e1d82"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-dart",
+   "mode": "decode",
+   "field": "duration",
+   "kind": "differs",
+   "count": 41,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9",
+     "count": 20,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 8812505858",
+      "expect": {
+       "duration": 8812505858
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": null,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "generated: jazzer 3b474e24f4e93b3535a5804ce502f3b9a2b3517f"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a",
+     "count": 9,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 1491309d",
+      "expect": {
+       "duration": 2147484960
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": null,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "boundary: duration cap #5"
+     }
+    },
+    {
+     "shape": "a/9/a9 a 9a",
+     "count": 7,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 ETA 1491309d",
+      "expect": {
+       "duration": 2147484960
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": null,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "boundary: duration cap #13"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 ",
+     "count": 3,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 200167062004 ",
+      "expect": {
+       "duration": 200167062004
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": null,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "generated: jazzer f315eb21b2273019e600cd1fee6163158e1a32e4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 667666663333326 i",
+      "expect": {
+       "duration": 667666663333326
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "i"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "i",
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "generated: jazzer 000d3834f03597accc6d3baea232cf0ea71c8e66"
+     }
+    },
+    {
+     "shape": "a/9/a9 9]",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 31577955004]",
+      "expect": {
+       "duration": 31577955004
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "]"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "]",
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": null,
+       "duration": 2147483647
+      },
+      "origin": "generated: jazzer 661410ebc7dae344fbdad1931fba8f4c921c7430"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-dart",
+   "mode": "decode",
+   "field": "pax",
+   "kind": "differs",
+   "count": 17,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9a",
+     "count": 9,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 2147483648pax",
+      "expect": {
+       "pax": 2147483648
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": null,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": 2147483647,
+       "duration": null
+      },
+      "origin": "boundary: pax cap #7"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 a",
+     "count": 8,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 4294967296 pax",
+      "expect": {
+       "pax": 4294967296
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": null,
+       "appDesignator": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "pax": 2147483647,
+       "duration": null
+      },
+      "origin": "boundary: pax cap #4"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-dart",
+   "mode": "encode",
+   "field": "appDesignator",
+   "kind": "refuses",
+   "count": 28,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 28,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "appDesignator": "a"
+      },
+      "expected": "MECP/0/A00 a",
+      "got": null,
+      "origin": "generated: jazzer reference+appDesignator+limit 06dff7d09f4d24f573e5a40a7ddba9bfd659414a"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-dart",
+   "mode": "encode",
+   "field": "duration",
+   "kind": "refuses",
+   "count": 39,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 39,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "duration": 2147483648
+      },
+      "expected": "MECP/0/R03 35791394h8min",
+      "got": null,
+      "origin": "generated: jazzer pax+language+duration 00678e44c7a2d8e094b95fdf67756386ac729cf5"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-dart",
+   "mode": "encode",
+   "field": "freetext",
+   "kind": "accepts",
+   "count": 9,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 9,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": " "
+      },
+      "expect": {},
+      "expected": null,
+      "got": "MECP/0/A00",
+      "origin": "generated: jazzer limit+limit+severity 188a08f2ee309c20ca67dcef21a01ea584779cdf"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "mecp-dart",
+   "mode": "encode",
+   "field": "pax",
+   "kind": "refuses",
+   "count": 45,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 45,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "pax": 2147483648
+      },
+      "expected": "MECP/0/A00 2147483648pax",
+      "got": null,
+      "origin": "generated: jazzer reference+gps+pax 14a96a7a25281027371cbeed76623131037e1d82"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "meshcore-companion",
+   "mode": "decode",
+   "field": "callsign",
+   "kind": "invents",
+   "count": 1,
+   "clusters": [
+    {
+     "shape": "a/9/a9 ~a9a/ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/L20 ~OK1ABC/ x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "L20"
+       ],
+       "freetext": "~OK1ABC/ x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "L20"
+       ],
+       "freetext": "~OK1ABC/ x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": "OK1ABC/",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: byte limit #0"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-companion",
+   "mode": "decode",
+   "field": "codes",
+   "kind": "differs",
+   "count": 4,
+   "clusters": [
+    {
+     "shape": "a/9/a9 a9_a 9.9,9.9\u060c#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 L01\u00a0b 2.3,8.5\u060c#H",
+      "expect": {
+       "gps": {
+        "lat": 2.3,
+        "lon": 8.5
+       },
+       "reference": "h"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "L01"
+       ],
+       "freetext": "b \u060c"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "L01\u00a0b 2.3,8.5\u060c#H",
+       "pax": null,
+       "gps": {
+        "lat": 2.3,
+        "lon": 8.5
+       },
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "h",
+       "duration": null
+      },
+      "origin": "generated: jazzer 7f5ad01d37ea8f50c41804dd9e0334b47a9afd6a"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a9 a9 a9  a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 M01 M01 M01 M01  M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 0",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01"
+       ],
+       "freetext": "0"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "M01",
+        "M01",
+        "M01",
+        "M01"
+       ],
+       "freetext": "M01  M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 0",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer f525a712468ffe4e59ea1a2fbb3a84469ae2283e"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9_a \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 T05\tx \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "T05"
+       ],
+       "freetext": "x \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "M01"
+       ],
+       "freetext": "T05\tx \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: byte limit #10"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9  a a \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 B01  need help \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "B01"
+       ],
+       "freetext": "need help \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "M01"
+       ],
+       "freetext": "B01  need help \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: byte limit #33"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-companion",
+   "mode": "decode",
+   "field": "duration",
+   "kind": "misses",
+   "count": 2,
+   "clusters": [
+    {
+     "shape": "a/9/a9 a9 @9:9.9a #9:9.9,9.9 a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 e5 @6:30.5d #3:0.5,8.5 A",
+      "expect": {
+       "gps": {
+        "lat": 0.5,
+        "lon": 8.5
+       },
+       "timestamp": "06:30",
+       "reference": "3",
+       "duration": 7200
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "e5 . : A"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "e5 @6:30.5d #3:0.5,8.5 A",
+       "pax": null,
+       "gps": {
+        "lat": 0.5,
+        "lon": 8.5
+       },
+       "timestamp": "06:30",
+       "language": null,
+       "callsign": null,
+       "reference": "3",
+       "duration": null
+      },
+      "origin": "generated: jazzer 58123431ab56168e82015c9a8adab5125e7ac748"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a @9.9a ~a9_",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 n 4pax @130.4h ~E2\u00a0",
+      "expect": {
+       "timestamp": "01:30",
+       "callsign": "E2",
+       "pax": 4,
+       "duration": 240
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "n ."
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "n 4pax @130.4h ~E2\u00a0",
+       "pax": 4,
+       "gps": null,
+       "timestamp": "01:30",
+       "language": null,
+       "callsign": "E2",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 8f15239fe63b708e03ff5994048ea2cc3194f645"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-companion",
+   "mode": "decode",
+   "field": "pax",
+   "kind": "misses",
+   "count": 30,
+   "clusters": [
+    {
+     "shape": "a/9/a9 a9 a,9a ~9.9a @a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 e,4min ~0.5PAX @PZE",
+      "expect": {
+       "language": "pze",
+       "callsign": "0",
+       "pax": 5,
+       "duration": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "e, ."
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "e,4min ~0.5PAX @PZE",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": "pze",
+       "callsign": "0",
+       "reference": null,
+       "duration": 4
+      },
+      "origin": "generated: jazzer 1a1a394c758f0593448df6e673b0593ff46639d0"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 @9,9a ~a #a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 9 @430,4pax ~A #A",
+      "expect": {
+       "timestamp": "04:30",
+       "callsign": "A",
+       "reference": "a",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "9 ,"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "9 @430,4pax ~A #A",
+       "pax": null,
+       "gps": null,
+       "timestamp": "04:30",
+       "language": null,
+       "callsign": "A",
+       "reference": "a",
+       "duration": null
+      },
+      "origin": "generated: jazzer 1a69d5e4940a0ca2fbffa925346d3943828e6393"
+     }
+    },
+    {
+     "shape": "a/9/a9 @9,9a 9a ~9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @834,4pax 4h ~1",
+      "expect": {
+       "timestamp": "08:34",
+       "callsign": "1",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ", 4h"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "@834,4pax 4h ~1",
+       "pax": null,
+       "gps": null,
+       "timestamp": "08:34",
+       "language": null,
+       "callsign": "1",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 1fe65dfce0f54c26e4520609b294b6487d53b9ea"
+     }
+    },
+    {
+     "shape": "a/9/a9 a @9:9 9.9,9.9,9a !9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 a @1:01 7.39,8.7,4pax !2h",
+      "expect": {
+       "gps": {
+        "lat": 7.39,
+        "lon": 8.7
+       },
+       "timestamp": "01:01",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "a , !2h"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "a @1:01 7.39,8.7,4pax !2h",
+       "pax": null,
+       "gps": {
+        "lat": 7.39,
+        "lon": 8.7
+       },
+       "timestamp": "01:01",
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 2b438602fc340080b5acd8226ab64390c49d6462"
+     }
+    },
+    {
+     "shape": "a/9/a9 a a.9a #9 9.9,9.9,9a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 eta MEC.5min #5 47.9,8.7,4pax C",
+      "expect": {
+       "gps": {
+        "lat": 47.9,
+        "lon": 8.7
+       },
+       "reference": "5",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "eta MEC.5min , C"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "eta MEC.5min #5 47.9,8.7,4pax C",
+       "pax": null,
+       "gps": {
+        "lat": 47.9,
+        "lon": 8.7
+       },
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "5",
+       "duration": null
+      },
+      "origin": "generated: jazzer 2b66b7064982bf8111066d4dec783ded0b8776f2"
+     }
+    },
+    {
+     "shape": "a/9/a9 @9,9a 9.9,9.9\"#a9 9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @140,4pax 82.9,12.10\"#B1 2h",
+      "expect": {
+       "gps": {
+        "lat": 82.9,
+        "lon": 12.1
+       },
+       "timestamp": "01:40",
+       "reference": "b1",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ", \" 2h"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "@140,4pax 82.9,12.10\"#B1 2h",
+       "pax": null,
+       "gps": {
+        "lat": 82.9,
+        "lon": 12.1
+       },
+       "timestamp": "01:40",
+       "language": null,
+       "callsign": null,
+       "reference": "b1",
+       "duration": null
+      },
+      "origin": "generated: jazzer 4643d34d023e70f1fc4106a4b29ea14c551810f4"
+     }
+    },
+    {
+     "shape": "a/9/a9 #a-9.9a 9.9,9.9 9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 #Nw-9.2pax 8.7,2.10 4h",
+      "expect": {
+       "gps": {
+        "lat": 8.7,
+        "lon": 2.1
+       },
+       "reference": "nw-9",
+       "pax": 2
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ". 4h"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "#Nw-9.2pax 8.7,2.10 4h",
+       "pax": null,
+       "gps": {
+        "lat": 8.7,
+        "lon": 2.1
+       },
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "nw-9",
+       "duration": null
+      },
+      "origin": "generated: jazzer 56197937b7712ae7d3b689804e5de3034e959d99"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a a @9:9  @a-9 9a ~a 9.9,9.9,9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 R03 e E @14:01  @es-41 2d ~OaC 4.3769,7.5417,8pax",
+      "expect": {
+       "gps": {
+        "lat": 4.3769,
+        "lon": 7.5417
+       },
+       "timestamp": "14:01",
+       "language": "es-41",
+       "callsign": "OAC",
+       "pax": 8,
+       "duration": 2880
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04",
+        "R03"
+       ],
+       "freetext": "e E ,"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "B04",
+        "R03"
+       ],
+       "freetext": "e E @14:01  @es-41 2d ~OaC 4.3769,7.5417,8pax",
+       "pax": null,
+       "gps": {
+        "lat": 4.3769,
+        "lon": 7.5417
+       },
+       "timestamp": "14:01",
+       "language": "es-41",
+       "callsign": "OAC",
+       "reference": null,
+       "duration": 2880
+      },
+      "origin": "generated: jazzer 5a75a23512eed95c7c5c33ec0a1a8fa18b78a9bd"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 9.9,9.9,9a \ua7ab",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 r03 7.9,8.6,4pax \ua7ab",
+      "expect": {
+       "gps": {
+        "lat": 7.9,
+        "lon": 8.6
+       },
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "r03 , \ua7ab"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "r03 7.9,8.6,4pax \ua7ab",
+       "pax": null,
+       "gps": {
+        "lat": 7.9,
+        "lon": 8.6
+       },
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 5e843f7700c5facee2cc70b6e594e367a68276da"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 @9:9,9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A02 m5 @1:30,4pax",
+      "expect": {
+       "timestamp": "01:30",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A02"
+       ],
+       "freetext": "m5 ,"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A02"
+       ],
+       "freetext": "m5 @1:30,4pax",
+       "pax": null,
+       "gps": null,
+       "timestamp": "01:30",
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 6005d74edbfba1bd1be5e7f0c6168a52186a0ed2"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a @.~a9 #9,9a .",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 e 5min @.~E3 #0,4pax .",
+      "expect": {
+       "callsign": "E3",
+       "reference": "0",
+       "pax": 4,
+       "duration": 5
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "e @. , ."
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "e 5min @.~E3 #0,4pax .",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": "E3",
+       "reference": "0",
+       "duration": 5
+      },
+      "origin": "generated: jazzer 6f52ed2a481137607ce845acf2636e03e7906d6b"
+     }
+    },
+    {
+     "shape": "a/9/a9 #9 ~9:9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A20 #2 ~1:30pax",
+      "expect": {
+       "callsign": "1",
+       "reference": "2",
+       "pax": 30
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "freetext": ":"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "freetext": "#2 ~1:30pax",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": "1",
+       "reference": "2",
+       "duration": null
+      },
+      "origin": "generated: jazzer 73950e28c8663b5e85ae921c65e4d5f32e68c052"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 @9:9.9a @a  ~a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 5 @5:30.5pAx @ym  ~O",
+      "expect": {
+       "timestamp": "05:30",
+       "language": "ym",
+       "callsign": "O",
+       "pax": 5
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "5 ."
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "5 @5:30.5pAx @ym  ~O",
+       "pax": null,
+       "gps": null,
+       "timestamp": "05:30",
+       "language": "ym",
+       "callsign": "O",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 79729120a7b89bbc782fc2855e82cddfa67c837c"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a @a?@9,9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A06 U02 m @en?@130,4pax",
+      "expect": {
+       "appDesignator": "m",
+       "timestamp": "01:30",
+       "language": "en",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A06",
+        "U02"
+       ],
+       "freetext": "?,"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A06",
+        "U02"
+       ],
+       "freetext": "m @en?@130,4pax",
+       "pax": null,
+       "gps": null,
+       "timestamp": "01:30",
+       "language": "en",
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 87c2f370f1e3582a13e5761f04576fed20c4ae58"
+     }
+    },
+    {
+     "shape": "a/9/a9 ~9 @9,9a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 ~1 @416,4pax i",
+      "expect": {
+       "timestamp": "04:16",
+       "callsign": "1",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": ", i"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "~1 @416,4pax i",
+       "pax": null,
+       "gps": null,
+       "timestamp": "04:16",
+       "language": null,
+       "callsign": "1",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 8ff13a045517f2aaf3aedfba6b71fcc7dd643a80"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 ~a 9.9,9.9,9a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 r0 ~g 47.69,8.63,4pax KL",
+      "expect": {
+       "gps": {
+        "lat": 47.69,
+        "lon": 8.63
+       },
+       "callsign": "G",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "r0 , KL"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "r0 ~g 47.69,8.63,4pax KL",
+       "pax": null,
+       "gps": {
+        "lat": 47.69,
+        "lon": 8.63
+       },
+       "timestamp": null,
+       "language": null,
+       "callsign": "G",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 95c72ab964ebb19b783cb1ded0e23c9332c0cfa2"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a #a9.9a @a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 4min #c2.10PAX @ea",
+      "expect": {
+       "language": "ea",
+       "reference": "c2",
+       "pax": 10
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "4min ."
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "4min #c2.10PAX @ea",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": "ea",
+       "callsign": null,
+       "reference": "c2",
+       "duration": null
+      },
+      "origin": "generated: jazzer a01d98644e0c0861761044b9b432310df8f6bcd3"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 9a  ~a 9.9,9.9,9a \ua7ab",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 et3 45min  ~a 47.69,6.80,4pax \ua7ab",
+      "expect": {
+       "gps": {
+        "lat": 47.69,
+        "lon": 6.8
+       },
+       "callsign": "A",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "et3 45min , \ua7ab"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "et3 45min  ~a 47.69,6.80,4pax \ua7ab",
+       "pax": null,
+       "gps": {
+        "lat": 47.69,
+        "lon": 6.8
+       },
+       "timestamp": null,
+       "language": null,
+       "callsign": "A",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer a460c2b35e7a446b3db2f1e07f0764281f84ded0"
+     }
+    },
+    {
+     "shape": "a/9/a9 :9.9,9.9 @9,9a ~9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A05 :0.5,8.5 @130,9pax ~1",
+      "expect": {
+       "gps": {
+        "lat": 0.5,
+        "lon": 8.5
+       },
+       "timestamp": "01:30",
+       "callsign": "1",
+       "pax": 9
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A05"
+       ],
+       "freetext": ": ,"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A05"
+       ],
+       "freetext": ":0.5,8.5 @130,9pax ~1",
+       "pax": null,
+       "gps": {
+        "lat": 0.5,
+        "lon": 8.5
+       },
+       "timestamp": "01:30",
+       "language": null,
+       "callsign": "1",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer b48115212a7bf42d2b3c108e3c087935df9debfe"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 9.9,9.9 @9:9,9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A12 m5 7.8,8.0 @4:15,4pax",
+      "expect": {
+       "gps": {
+        "lat": 7.8,
+        "lon": 8
+       },
+       "timestamp": "04:15",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A12"
+       ],
+       "freetext": "m5 ,"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A12"
+       ],
+       "freetext": "m5 7.8,8.0 @4:15,4pax",
+       "pax": null,
+       "gps": {
+        "lat": 7.8,
+        "lon": 8
+       },
+       "timestamp": "04:15",
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer b746ebda6dd528970e432883238e1b3b02ad9645"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a ~9a @9,9a  9.9,9.9,9a[[[#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A82 @zhW ~2Y @430,4p  7.69,8.57,4pax[[[#ip",
+      "expect": {
+       "gps": {
+        "lat": 7.69,
+        "lon": 8.57
+       },
+       "timestamp": "04:30",
+       "language": "zhw",
+       "callsign": "2Y",
+       "reference": "ip",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A82"
+       ],
+       "freetext": ",4p ,[[["
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A82"
+       ],
+       "freetext": "@zhW ~2Y @430,4p  7.69,8.57,4pax[[[#ip",
+       "pax": null,
+       "gps": {
+        "lat": 7.69,
+        "lon": 8.57
+       },
+       "timestamp": "04:30",
+       "language": "zhw",
+       "callsign": "2Y",
+       "reference": "ip",
+       "duration": null
+      },
+      "origin": "generated: jazzer b9d6116586d66f90b7a1c29e8ba5d761285fa410"
+     }
+    },
+    {
+     "shape": "a/9/a9 #a @a ~9:9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A08 #e @gY ~0:30pax",
+      "expect": {
+       "language": "gy",
+       "callsign": "0",
+       "reference": "e",
+       "pax": 30
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A08"
+       ],
+       "freetext": ":"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A08"
+       ],
+       "freetext": "#e @gY ~0:30pax",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": "gy",
+       "callsign": "0",
+       "reference": "e",
+       "duration": null
+      },
+      "origin": "generated: jazzer bb5dc47c09109815780fc991c8ade7542e70a483"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a ~9 @9:9.9.9,9.9,9a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 R03 e 45h ~0 @2:30.47.3769,8.7,4pax IJ",
+      "expect": {
+       "gps": {
+        "lat": 47.3769,
+        "lon": 8.7
+       },
+       "timestamp": "02:30",
+       "callsign": "0",
+       "pax": 4,
+       "duration": 2700
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04",
+        "R03"
+       ],
+       "freetext": "e ., IJ"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "B04",
+        "R03"
+       ],
+       "freetext": "e 45h ~0 @2:30.47.3769,8.7,4pax IJ",
+       "pax": null,
+       "gps": {
+        "lat": 47.3769,
+        "lon": 8.7
+       },
+       "timestamp": "02:30",
+       "language": null,
+       "callsign": "0",
+       "reference": null,
+       "duration": 2700
+      },
+      "origin": "generated: jazzer c1c27667cb42857f95d8efe246b19e357533fe7a"
+     }
+    },
+    {
+     "shape": "a/9/a9 #a @9,9a ~a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A20 #p @129,4pax ~B",
+      "expect": {
+       "timestamp": "01:29",
+       "callsign": "B",
+       "reference": "p",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "freetext": ","
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "freetext": "#p @129,4pax ~B",
+       "pax": null,
+       "gps": null,
+       "timestamp": "01:29",
+       "language": null,
+       "callsign": "B",
+       "reference": "p",
+       "duration": null
+      },
+      "origin": "generated: jazzer c41636702792fd37ecb8e5e4fda0ab4fdf2f788f"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a @9:9.9a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A14 R03 t 7h @6:30.5pax a",
+      "expect": {
+       "timestamp": "06:30",
+       "pax": 5,
+       "duration": 420
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A14",
+        "R03"
+       ],
+       "freetext": "t . a"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A14",
+        "R03"
+       ],
+       "freetext": "t 7h @6:30.5pax a",
+       "pax": null,
+       "gps": null,
+       "timestamp": "06:30",
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": 420
+      },
+      "origin": "generated: jazzer ca85520c7e869653ecf4f2ee7ffc9ac873d3a2e3"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9 @a @9,9a ~a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A02 0.5,8.5 @BC @430,4pax ~M",
+      "expect": {
+       "gps": {
+        "lat": 0.5,
+        "lon": 8.5
+       },
+       "timestamp": "04:30",
+       "language": "bc",
+       "callsign": "M",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A02"
+       ],
+       "freetext": ","
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A02"
+       ],
+       "freetext": "0.5,8.5 @BC @430,4pax ~M",
+       "pax": null,
+       "gps": {
+        "lat": 0.5,
+        "lon": 8.5
+       },
+       "timestamp": "04:30",
+       "language": "bc",
+       "callsign": "M",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer cb3368edb70de619e5464d655ed98e09a169decc"
+     }
+    },
+    {
+     "shape": "a/9/a9 @9,9a 9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @130,3pax 4min",
+      "expect": {
+       "timestamp": "01:30",
+       "pax": 3
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ", 4min"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "@130,3pax 4min",
+       "pax": null,
+       "gps": null,
+       "timestamp": "01:30",
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer d3b7da0fde47024053ae136096b66b730dbce7a5"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a9a9 ~a,\u0000/ 9.9,9.9, @9:9,9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A06 U02 m5q32 ~A,\u0000/ 7.9,8.517, @14:30,4pax",
+      "expect": {
+       "appDesignator": "m5q32",
+       "gps": {
+        "lat": 7.9,
+        "lon": 8.517
+       },
+       "timestamp": "14:30",
+       "callsign": "A",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A06",
+        "U02"
+       ],
+       "freetext": ",\u0000/ , ,"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A06",
+        "U02"
+       ],
+       "freetext": "m5q32 ~A,\u0000/ 7.9,8.517, @14:30,4pax",
+       "pax": null,
+       "gps": {
+        "lat": 7.9,
+        "lon": 8.517
+       },
+       "timestamp": "14:30",
+       "language": null,
+       "callsign": "A",
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer e3afc980de5f9175038d81d2b16655272225c5d7"
+     }
+    },
+    {
+     "shape": "a/9/a9 ~a?@9 9.9,9.9,9a[[[#a_",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 ~DLBL?@240 44.69,8.54,4pax[[[#UA\u00a0",
+      "expect": {
+       "gps": {
+        "lat": 44.69,
+        "lon": 8.54
+       },
+       "timestamp": "02:40",
+       "callsign": "DLBL",
+       "reference": "ua",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "? ,[[["
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "~DLBL?@240 44.69,8.54,4pax[[[#UA\u00a0",
+       "pax": null,
+       "gps": {
+        "lat": 44.69,
+        "lon": 8.54
+       },
+       "timestamp": "02:40",
+       "language": null,
+       "callsign": "DLBL",
+       "reference": "ua",
+       "duration": null
+      },
+      "origin": "generated: jazzer f1d675f8145bfbc8d1f56543cab6c608f0126993"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a 9.9,9.9,9a[#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A86 @eT 4.9,8.5,13pax[#ip",
+      "expect": {
+       "gps": {
+        "lat": 4.9,
+        "lon": 8.5
+       },
+       "language": "et",
+       "reference": "ip",
+       "pax": 13
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A86"
+       ],
+       "freetext": ",["
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A86"
+       ],
+       "freetext": "@eT 4.9,8.5,13pax[#ip",
+       "pax": null,
+       "gps": {
+        "lat": 4.9,
+        "lon": 8.5
+       },
+       "timestamp": null,
+       "language": "et",
+       "callsign": null,
+       "reference": "ip",
+       "duration": null
+      },
+      "origin": "generated: jazzer f926168b538f5acf5c1d4d8669a43ea5041e0fe1"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-companion",
+   "mode": "decode",
+   "field": "reference",
+   "kind": "differs",
+   "count": 6,
+   "clusters": [
+    {
+     "shape": "a/9/a9 @a_9 #9a_a _-9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 @JjK_020 #00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLeLLLeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL__________________________________LLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLrrrrrrrrrrrrrrrr _-53",
+      "expect": {
+       "language": "jjk-020",
+       "reference": "00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrllllllllllllpaxllllllllllllllllllllrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrllllllllllllpaxllllllllllllllllllllllllllllllllllllllllllllllleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeelelllellllllllllllllllllllllllllllllllll-lllllllleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeelllllllllllllllllllllllllllllrrrrrrrrrrrrrrrr"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "_-53"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "@JjK_020 #00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLeLLLeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL__________________________________LLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLrrrrrrrrrrrrrrrr _-53",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": "jjk-020",
+       "callsign": null,
+       "reference": "00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrllllllllllllpaxllllllllllllllllllllrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrllllllllllllpaxllllllllllllllllllllllllllllllllllllllllllllllleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeelelllellllllllllllllllllllllllllllllllll----------------------------------lllllllleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeelllllllllllllllllllllllllllllrrrrrrrrrrrrrrrr",
+       "duration": null
+      },
+      "origin": "generated: jazzer 0f2671e4acab07f3ef6efc22d872633686b703d7"
+     }
+    },
+    {
+     "shape": "a/9/a9 #_ #-- #_9 #a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 #_ #-- #_0 #n",
+      "expect": {
+       "reference": "n"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "#_ #-- #_0"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "#_ #-- #_0 #n",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "-",
+       "duration": null
+      },
+      "origin": "generated: jazzer 242127c5cdeb9d64750eeb079a7e3fe60c2b842c"
+     }
+    },
+    {
+     "shape": "a/9/a9 #_a9 #9a _a 9a-9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 #_t0 #00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLLLLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrr _ETa 3762684D-52",
+      "expect": {
+       "reference": "00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrllllllllllllpaxllllllllllllllllllllllllllllllllllllllllllllllleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeelllllllllleeeeeeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrr"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "#_t0 _ETa 3762684D-52"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "#_t0 #00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLLLLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrr _ETa 3762684D-52",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "-t0",
+       "duration": null
+      },
+      "origin": "generated: jazzer 2611b7be585d0a01ee1a5ac996cbe627aaf1abf6"
+     }
+    },
+    {
+     "shape": "a/9/a9 #_ #- #a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A09 #_ #- #M",
+      "expect": {
+       "reference": "m"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A09"
+       ],
+       "freetext": "#_ #-"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A09"
+       ],
+       "freetext": "#_ #- #M",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "-",
+       "duration": null
+      },
+      "origin": "generated: jazzer 2d876a7f227637c4cbcca9bfece3959fa43371d2"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a_9.9,-9.9 #_a9 #9a_a -a_9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 @JjK_002028.60,-10.0000 #_t0 #00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL__________________________________LLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLrrrrrrrrrrrrrr -rr_53",
+      "expect": {
+       "language": "jjk-002028",
+       "reference": "00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrllllllllllllpaxllllllllllllllllllllrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrllllllllllllpaxllllllllllllllllllllllllllllllllllllllllllllllleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeellllllllllllllllllllllllllllllllllllll-lllllllleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeelllllllllllllllllllllllllllllrrrrrrrrrrrrrr"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ".60,-10.0000 #_t0 -rr_53"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "@JjK_002028.60,-10.0000 #_t0 #00nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrtrrrLLLLLLLLLLLLpaxLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL__________________________________LLLLLLLLeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLrrrrrrrrrrrrrr -rr_53",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": "jjk-002028",
+       "callsign": null,
+       "reference": "-t0",
+       "duration": null
+      },
+      "origin": "generated: jazzer a9481dbf60d5311a61da7e5b3d62e23ba47df7e1"
+     }
+    },
+    {
+     "shape": "a/9/a9 #- #a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A08 #- #h",
+      "expect": {
+       "reference": "h"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A08"
+       ],
+       "freetext": "#-"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A08"
+       ],
+       "freetext": "#- #h",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "-",
+       "duration": null
+      },
+      "origin": "generated: jazzer f3d53b6566412cc4101986ed86bfa739224314c3"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-companion",
+   "mode": "decode",
+   "field": "reference",
+   "kind": "invents",
+   "count": 2,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9a9.9a @a-9/a 9a ~a9[ 9_a9 9.9a 9a+a a9 9.9a 9a a 9[9 a@9:9a a9/9 \u03b1 9.9a ~a9a 9a 9/9 \u03b1 9.9a ~a9a 9.9a 9a a9 9.9a 9a a9/9 \u03b1 9.9a ~a9a 9.9a 9a a9 9.9a 9a a 9[9 a=9:9a a:9a 9 a@9:9a a:9 \u03b1 9.9a ~a9a 9.9a 9a a/9/a9 9\u0000 #_9 #_9 #_9 #-9 #_9 #_a-a #-9, a_a9 9.9a 9a a/a9 9a9 a9/9 \u03b1 9.9a ~a9a 9.9a 9a a9 9.9a a 9[9 a=9:9a 9[9 a@9:9a a:9a 9.9a @a a9/9 \u03b1 9.9a \u0000\u0000\u0000\u0000~9 9.9a 9a a 9[9 a@9:9a a:9a 9.9a @a a9a a:9a 9.9a @ \u03b1 9.9a \u0000\u0000\u0000\u0000~9 9.9a 9a a 9[9 a@9:9a a:9a 9.9a @a a9a@",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 45m3.5min @es-419/ETA 2d ~OaCz99[ 2_BDGzWH53 1.5h 45m+in DCzWH53 1.5h 45min ecs 8[58 n@22:30h A32/3 \u03b1 0.5h ~E2DAZ 45min 0/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5h 4referencP A32/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5h 45min ecs 8[58 n=22:30h r:2in 08 n@22:30h r:2 \u03b1 0.5h ~E2TAZ 45.5h 45minHGDWz MECP/0/Q15 8\u0000 #_000 #_0 #_6 #-1 #_0 #_j-A #-5, AZ_BDGz3 1.5h 45min ec/R03 45m3 A32/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5min ecs 2[58 n=22:30cs 8[58 n@22:30h r:2in 0.5PAX @P A32/3 \u03b1 0.5h \u0000\u0000\u0000\u0000~53 1.2h 90min ecs 8[58 n@22:30h r:2in 0.5PAX @P A30h r:2in 0.5PAX @ \u03b1 0.5h \u0000\u0000\u0000\u0000~53 1.2h 90min ecs 8[58 n@22:30h r:2in 0.5PAX @P A30m@",
+      "expect": {
+       "callsign": "OACZ99",
+       "duration": 2880
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "45m3.5min @es-419/ETA [ 2_BDGzWH53 1.5h 45m+in DCzWH53 1.5h 45min ecs 8[58 n@22:30h A32/3 \u03b1 0.5h ~E2DAZ 45min 0/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5h 4referencP A32/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5h 45min ecs 8[58 n=22:30h r:2in 08 n@22:30h r:2 \u03b1 0.5h ~E2TAZ 45.5h 45minHGDWz MECP/0/Q15 8\u0000 #_000 #_0 #_6 #-1 #_0 #_j-A #-5, AZ_BDGz3 1.5h 45min ec/R03 45m3 A32/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5min ecs 2[58 n=22:30cs 8[58 n@22:30h r:2in 0.5PAX @P A32/3 \u03b1 0.5h \u0000\u0000\u0000\u0000~53 1.2h 90min ecs 8[58 n@22:30h r:2in 0.5PAX @P A30h r:2in 0.5PAX @ \u03b1 0.5h \u0000\u0000\u0000\u0000~53 1.2h 90min ecs 8[58 n@22:30h r:2in 0.5PAX @P A30m@"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "45m3.5min @es-419/ETA 2d ~OaCz99[ 2_BDGzWH53 1.5h 45m+in DCzWH53 1.5h 45min ecs 8[58 n@22:30h A32/3 \u03b1 0.5h ~E2DAZ 45min 0/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5h 4referencP A32/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5h 45min ecs 8[58 n=22:30h r:2in 08 n@22:30h r:2 \u03b1 0.5h ~E2TAZ 45.5h 45minHGDWz MECP/0/Q15 8\u0000 #_000 #_0 #_6 #-1 #_0 #_j-A #-5, AZ_BDGz3 1.5h 45min ec/R03 45m3 A32/3 \u03b1 0.5h ~E2TAZ 45.5h 45min DGzWw26 1.5min ecs 2[58 n=22:30cs 8[58 n@22:30h r:2in 0.5PAX @P A32/3 \u03b1 0.5h \u0000\u0000\u0000\u0000~53 1.2h 90min ecs 8[58 n@22:30h r:2in 0.5PAX @P A30h r:2in 0.5PAX @ \u03b1 0.5h \u0000\u0000\u0000\u0000~53 1.2h 90min ecs 8[58 n@22:30h r:2in 0.5PAX @P A30m@",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": "OACZ99",
+       "reference": "-000",
+       "duration": 2880
+      },
+      "origin": "generated: jazzer 6d01fcbc9946143dc9dbbfb67f5303874be08015"
+     }
+    },
+    {
+     "shape": "a/9/a9 9\u0000 #_9 #_9 #_9 #-9 #_9 #_ #-,",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A15 8\u0000 #_000 #_0 #_6 #-1 #_0 #_ #-,",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A15"
+       ],
+       "freetext": "8\u0000 #_000 #_0 #_6 #-1 #_0 #_ #-,"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A15"
+       ],
+       "freetext": "8\u0000 #_000 #_0 #_6 #-1 #_0 #_ #-,",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": "-000",
+       "duration": null
+      },
+      "origin": "generated: jazzer 8afbdd06422288b2b55a56e01baac85ccf744e36"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-companion",
+   "mode": "decode",
+   "field": "valid",
+   "kind": "rejects",
+   "count": 53,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9 ",
+     "count": 6,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 703 ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "703"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 9158fe0941ab98ac8465367d4e1dabcf73510f95"
+     }
+    },
+    {
+     "shape": "a/9/a9  #a @a!9 a @9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A05  #s @ac!6 PAX @630.",
+      "expect": {
+       "timestamp": "06:30",
+       "language": "ac",
+       "reference": "s",
+       "pax": 6
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A05"
+       ],
+       "freetext": "! ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 00f008bba94757388e33fdde55c701db76d3321d"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9a.9.9a. 9.9a ~a 9.9a\"9.9a  9.9a \u0001\u00009.9a   ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 1.5h.1.5h. 2.5h ~EZ 1.5h\"1.5h  4.5h \u0001\u00000.5h   ",
+      "expect": {
+       "callsign": "EZ"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "1.5h.1.5h. 2.5h 1.5h\"1.5h 4.5h \u0001\u00000.5h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 022ebe9ba111499aab5aca2726f89e8c32e36426"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 ~a:9.9,9.9 @a_a9 @9:9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 5 ~T:3.5,8.5 @BP_ZE0 @0:08 ",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "00:08",
+       "language": "bp-ze0",
+       "callsign": "T"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "5 :"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 0fed0d80e1bb4b3903c02f2d5f152ab1f6bd47ca"
+     }
+    },
+    {
+     "shape": "a/9/a9  a9 a9:@a\u060c#9 ~a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B08  U07 la0:@DE\u060c#2 ~TLa 47.3,8.5",
+      "expect": {
+       "appDesignator": "la0",
+       "gps": {
+        "lat": 47.3,
+        "lon": 8.5
+       },
+       "language": "de",
+       "callsign": "TLA",
+       "reference": "2"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B08",
+        "U07"
+       ],
+       "freetext": ":\u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 100f569ad54b281fee0a08a4d78102b9d41863fb"
+     }
+    },
+    {
+     "shape": "a/9/a9  9!9.9,9.9\"a #a @a ~9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  2!48.6,0.0\"T #x @SY ~065",
+      "expect": {
+       "gps": {
+        "lat": 48.6,
+        "lon": 0
+       },
+       "language": "sy",
+       "callsign": "065",
+       "reference": "x"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "2!\"T"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 101c5d80869954db8ca92a9a59a141e0dc9e80fc"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a @a.~a #a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 in @or.~E #sOa 1h ",
+      "expect": {
+       "language": "or",
+       "callsign": "E",
+       "reference": "soa",
+       "duration": 60
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "in ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 11f8f07127387e94ae0e4cef2a417375aaad99c6"
+     }
+    },
+    {
+     "shape": "a/9/a9 ):9.9,9.9 @a ~a9 #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A05 ):30.5,7.5 @hW ~C4 #0 ",
+      "expect": {
+       "gps": {
+        "lat": 30.5,
+        "lon": 7.5
+       },
+       "language": "hw",
+       "callsign": "C4",
+       "reference": "0"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A05"
+       ],
+       "freetext": "):"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 12448b728970a354e6ca49b6dae8f75912b6d51c"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 342354h 4Min ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "342354h 4Min"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 130ee21915dc9b0ecbe037078f2a21d04cd21551"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9\"#a @9:9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 7.9,8.17\"#V @2:45 1h ",
+      "expect": {
+       "gps": {
+        "lat": 7.9,
+        "lon": 8.17
+       },
+       "timestamp": "02:45",
+       "reference": "v"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "\" 1h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 1f9a8caef337ab1667a960b0c7400bc5409e3880"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a @9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04\u00a0\u00a0t ~K @141,3pax ",
+      "expect": {
+       "timestamp": "01:41",
+       "callsign": "K",
+       "pax": 3
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "t ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 310b5ab02fe393eaae5f65aa9ebca80684d9d7b4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9 +a @9:9  9 a a-9a\"9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 40.6520,10.01 +wj @04:28  90 h n-775ax\"4pax ",
+      "expect": {
+       "gps": {
+        "lat": 40.652,
+        "lon": 10.01
+       },
+       "timestamp": "04:28",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "+wj 90 h n-775ax\""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 3be121c5fa21cfad289dda383370781dff1a132f"
+     }
+    },
+    {
+     "shape": "a/9/a9  @a 9 a 9a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  @yu 1 pax 1MIn 48.62,20.1",
+      "expect": {
+       "gps": {
+        "lat": 48.62,
+        "lon": 20.1
+       },
+       "language": "yu",
+       "pax": 1
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1MIn"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 48b2f8e1d27012d2a75bf09dc6cc3b44786e54e6"
+     }
+    },
+    {
+     "shape": "a/9/a9 @9:9.9,9.9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @120:3.5,8.5 ",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "01:20"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ":"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 4aeda84c3f1f71dcb022163e2a225b1f36549ef0"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a_9 @9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @jK_03 @028 2h ",
+      "expect": {
+       "timestamp": "00:28",
+       "language": "jk-03"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 5b278984cdd040d04ba736905ca578e115c9f06a"
+     }
+    },
+    {
+     "shape": "a/9/a9 a #9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 ed #2 4pax ",
+      "expect": {
+       "reference": "2",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "ed"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 69c077f431884276e65f2e71fd939bb4e2f7854a"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a_9.9,9.9\u060c#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A07\u00a0r ~DK\t7.3,8.5\u060c#H",
+      "expect": {
+       "gps": {
+        "lat": 7.3,
+        "lon": 8.5
+       },
+       "callsign": "DK",
+       "reference": "h"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A07"
+       ],
+       "freetext": "r \u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 6d176b3aa75047f58dd652e7891337b17e9826dc"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a(#a-a 9.9,-9.9 @9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @Jj(#L-n 48.0,-1.3 @457 2d ",
+      "expect": {
+       "gps": {
+        "lat": 48,
+        "lon": -1.3
+       },
+       "timestamp": "04:57",
+       "language": "jj",
+       "reference": "l-n"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "( 2d"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 7f834959f70785390b126620604354c6e5cbf012"
+     }
+    },
+    {
+     "shape": "a/9/a9_9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A00\u00a00",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": "0"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 81392ef081f06d5894cbab25161e55238470a720"
+     }
+    },
+    {
+     "shape": "a/9/a9  a ~a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A44  r ~An 4.8,8.54",
+      "expect": {
+       "gps": {
+        "lat": 4.8,
+        "lon": 8.54
+       },
+       "callsign": "AN"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A44"
+       ],
+       "freetext": "r"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 88c15af1e7d2b384930030def71a2b37c6bed568"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 60602MiN ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "60602MiN"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 8c53ace511f977a57221202ac253154025f16d0c"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a ~a @9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @TW ~c @140,4pax ",
+      "expect": {
+       "timestamp": "01:40",
+       "language": "tw",
+       "callsign": "C",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ","
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 90889e2982be4a107d9fc0ef369397b553bf3ce0"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a  9a ~a 9a \u0000\u0000 @9 @a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 R03 eta  45h ~EZ 43Pax \u0000\u0000 @701 @yuo ",
+      "expect": {
+       "timestamp": "07:01",
+       "language": "yuo",
+       "callsign": "EZ",
+       "pax": 43,
+       "duration": 2700
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04",
+        "R03"
+       ],
+       "freetext": "eta \u0000\u0000"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 909b26873fb6115459e8527c1e393adbbba26a1e"
+     }
+    },
+    {
+     "shape": "a/9/a9  ~9:9.9,9.9 9a,9a #a: @9:9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03  ~6:3.5,8.5 00E,88min #rn: @6:30.",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "06:30",
+       "callsign": "6",
+       "reference": "rn"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": ": 00E,88min : ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 96cf82b4d756e373f12e8e25e5ec6ab26211b32d"
+     }
+    },
+    {
+     "shape": "a/9/a9  -9.9,9.9 @9 @a.#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01  -0.0,1.0 @105 @yy.#a",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": 1
+       },
+       "timestamp": "01:05",
+       "language": "yy",
+       "reference": "a"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 978e8d14cf477f1684870ed6676644c7ea8f93da"
+     }
+    },
+    {
+     "shape": "a/9/a9  9a 9  #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_ a9a 9a a9 #a_a_ a9a #_ a9a 9a a9 #a_a_ a9a 9a@9:a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a9a 9\u0000\u0000\u0000\u00009 #a_a_ a9a 9a a9 #a_a_ a9 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_ a9a9a9 #a_a_ a9a 9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9 #a_a_ a9a 9a a/\u00019 #a_",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/S01  48h 3  #L_sOWw_ I75x 48h I7 #L_sOW_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #w_ I75x 48h I7 #L_sOWw_ I75x #_ I75x 48h I7 #L_sOWw_ I75x 48ME@22:h I7 #L_sOWw_ I75x 48h I37 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h75x 4\u0000\u0000\u0000\u00007 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #Lw_ I75x48hI7 #L_sOWw_ I75x 487 #L_sOWw_ I75x 48h I7 #L_sHWw_ I75x 48h I7 #L_sOWw_ I7 #L_sOWw_ I75x 48h In/\u00017 #L_",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "S01"
+       ],
+       "freetext": "48h 3 #L_sOWw_ I75x 48h I7 #L_sOW_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #w_ I75x 48h I7 #L_sOWw_ I75x #_ I75x 48h I7 #L_sOWw_ I75x 48ME@22:h I7 #L_sOWw_ I75x 48h I37 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h75x 4\u0000\u0000\u0000\u00007 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #Lw_ I75x48hI7 #L_sOWw_ I75x 487 #L_sOWw_ I75x 48h I7 #L_sHWw_ I75x 48h I7 #L_sOWw_ I7 #L_sOWw_ I75x 48h In/\u00017 #L_"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer a4262d7cc1d027056b6101b80bb925fbd9fd008b"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a\u060c#a_",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01\u00a0r ~D\u060c#A\u00a0",
+      "expect": {
+       "callsign": "D",
+       "reference": "a"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "r \u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer a5896705fd597bee88d54a62c9f063819cd84d01"
+     }
+    },
+    {
+     "shape": "a/9/a9  9:9.9,9.9  ~9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  6:30.1,9.5  ~0",
+      "expect": {
+       "gps": {
+        "lat": 30.1,
+        "lon": 9.5
+       },
+       "callsign": "0"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "6:"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ac471d6467a40c68b78a90f9454afc85fb4d9ad4"
+     }
+    },
+    {
+     "shape": "a/9/a9  a9 a 9a #9 + ~a9[9.9,9.9  @9:9; #a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B05  U03 xx 4pax #4 + ~p0[30.5,8.3  @22:13; #F",
+      "expect": {
+       "appDesignator": "xx",
+       "gps": {
+        "lat": 30.5,
+        "lon": 8.3
+       },
+       "timestamp": "22:13",
+       "callsign": "P0",
+       "reference": "4",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B05",
+        "U03"
+       ],
+       "freetext": "+ [ ; #F"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer b27be7c88093b6761aae2d3da8bc76b653d70a36"
+     }
+    },
+    {
+     "shape": "a/9/a9 a 9a ~a #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 a 2h ~E #7 ",
+      "expect": {
+       "callsign": "E",
+       "reference": "7"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "a 2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer bd6dc2bb4fc50238b02af4dd8a745ecc4a6d66ba"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9 #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A02 47.6,2.1 #2 ",
+      "expect": {
+       "gps": {
+        "lat": 47.6,
+        "lon": 2.1
+       },
+       "reference": "2"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A02"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer be594071ab6b74e01e1dc3ac3660b6aa0d1cd8e9"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9a 9a #a.9a 9a ~a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 1.5h 75min #x.5PAX 3H ~Lx ",
+      "expect": {
+       "callsign": "LX",
+       "reference": "x",
+       "pax": 5
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1.5h 75min . 3H"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer bf112d8925e3e349d436c3e0d3175ccc5ee3b333"
+     }
+    },
+    {
+     "shape": "a/9/a9 _ ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 \t ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer c7641d7aba97a9a31d9af0f0a362769714264561"
+     }
+    },
+    {
+     "shape": "a/9/a9_",
+     "count": 1,
+     "known": true,
+     "example": {
+      "input": "MECP/0/A01\u00a0\u00a0\u00a0\t",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer d7bbab4fd3f5f712f6a0e88d69b395576bd1f8cd"
+     }
+    },
+    {
+     "shape": "a/9/a9 %a \u001da9/a9 \u03b1 9.9a ~a9a 9.9.a 9a @ \u03b1 9.9a ~a9a|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||a9a 9.9a ~a9a9a 9a 9.9a9 a 9.9a @a9 \u03b1 9.9a ~@a-a9a-a-a9a9-9a9a_a9a-9a9_9a9_9a-9a9a9a9a  ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 %TA \u001dMECP22/R03 \u03b1 1.5h ~E2min 0.5.n 15PAX @ \u03b1 2.5h ~E2TL|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||x9AZ 1.5h ~E2TLx9AZ 45min 0.5P03 Lxn 0.5PAX @PZ3 \u03b1 1.5h ~@ref-CNe7DV-ouvWF-uL3P4-4QoV5ErD_QZ2Wxn-3w4_5r0_5TH-07cYN4giE2TLx9AZ  ",
+      "expect": {
+       "callsign": "E2MIN",
+       "pax": 15,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "%TA \u001dMECP22/R03 \u03b1 1.5h 0.5.n @ \u03b1 2.5h ~E2TL|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||x9AZ 1.5h ~E2TLx9AZ 0.5P03 Lxn 0.5PAX @PZ3 \u03b1 1.5h ~@ref-CNe7DV-ouvWF-uL3P4-4QoV5ErD_QZ2Wxn-3w4_5r0_5TH-07cYN4giE2TLx9AZ"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer da9f9e008bde2fe7aaa6d87a30aed4f0d9ae9d89"
+     }
+    },
+    {
+     "shape": "a/9/a9                          ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03                          ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer dc084fb4de72b62e773faa413adeb8699e39ed25"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a .a @a ~9a 9.9,9.9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 R03 e 45min .A @PZ ~12Xx 47.3,9.4,4pax ",
+      "expect": {
+       "gps": {
+        "lat": 47.3,
+        "lon": 9.4
+       },
+       "language": "pz",
+       "callsign": "12XX",
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03",
+        "R03"
+       ],
+       "freetext": "e .A ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e2681557967ea8d019bd3981a4399cee5b867bc0"
+     }
+    },
+    {
+     "shape": "a/9/a9  ~a9a9a/a ~9a9a9a ~a9a/a \ud83c\uddea ~a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  ~aMI8MG7tUa/fO ~9sCG8tUEPS30L ~aMUPS3oa/fOnB \ud83c\uddea ~aM",
+      "expect": {
+       "callsign": "AM"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "~aMI8MG7tUa/fO ~9sCG8tUEPS30L ~aMUPS3oa/fOnB \ud83c\uddea"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e94bfabe9d23cbea0791a8fc01a2b3c45141f8ac"
+     }
+    },
+    {
+     "shape": "a/9/a9  9.9a 9a 9.9a 9.9a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  1.5h 45min 1.3h 1.5h MEi",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1.5h 45min 1.3h 1.5h MEi"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e9d04e8698ebfaee9fc5054ea2784e15a57604dc"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a ~a,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 t 4h ~EL,4pax ",
+      "expect": {
+       "callsign": "EL",
+       "pax": 4,
+       "duration": 240
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "t ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ebeed8d46d9b6bd4eae9f4232ff79a52a35348d3"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 ta 45min 4pax ",
+      "expect": {
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "ta"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ec10941fec5f43e23c05309160e69772900e3e90"
+     }
+    },
+    {
+     "shape": "a/9/a9  @9 #a 9a 9.9,9.9 ~a9.9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03  @143 #ca 4pax 47.9,12.10 ~mp2.2h",
+      "expect": {
+       "gps": {
+        "lat": 47.9,
+        "lon": 12.1
+       },
+       "timestamp": "01:43",
+       "callsign": "MP2",
+       "reference": "ca",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": ".2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer f344bfa79485c455781060ece6ad73f00a8d8a00"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a!~a,@9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @QW!~K,@008 ",
+      "expect": {
+       "timestamp": "00:08",
+       "language": "qw",
+       "callsign": "K"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "!,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer f5957d19a694b184a0ff05cf27cfebe1e276b615"
+     }
+    },
+    {
+     "shape": "a/9/a9  #9 @a 9a a 9 a @9:9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  #8 @ac 1PAX v 1 d @6:30.",
+      "expect": {
+       "timestamp": "06:30",
+       "language": "ac",
+       "reference": "8",
+       "pax": 1
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "v 1 d ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer fee8c4ed2248d452e98f96d0d87d54eee216da0f"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 9a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 45 4pax x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #3"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/T05 T05 damaged x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "T05",
+        "T05"
+       ],
+       "freetext": "damaged x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9,9a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 2,5h x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "2,5h x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #13"
+     }
+    },
+    {
+     "shape": "a/9/a9  a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B01  help aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B01"
+       ],
+       "freetext": "help aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #22"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-one",
+   "mode": "decode",
+   "field": "codes",
+   "kind": "differs",
+   "count": 4,
+   "clusters": [
+    {
+     "shape": "a/9/a9 a9_a 9.9,9.9\u060c#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 L01\u00a0b 2.3,8.5\u060c#H",
+      "expect": {
+       "gps": {
+        "lat": 2.3,
+        "lon": 8.5
+       },
+       "reference": "h"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "L01"
+       ],
+       "freetext": "b \u060c"
+      },
+      "got": {
+       "severity": 0,
+       "valid": true,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "L01\u00a0b 2.3,8.5\u060c#H"
+      },
+      "origin": "generated: jazzer 7f5ad01d37ea8f50c41804dd9e0334b47a9afd6a"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a9 a9 a9  a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 a9 9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 M01 M01 M01 M01  M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 0",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01",
+        "M01"
+       ],
+       "freetext": "0"
+      },
+      "got": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "M01",
+        "M01",
+        "M01"
+       ],
+       "freetext": "M01  M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 M01 0",
+       "valid": true
+      },
+      "origin": "generated: jazzer f525a712468ffe4e59ea1a2fbb3a84469ae2283e"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9_a \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 T05\tx \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "T05"
+       ],
+       "freetext": "x \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "freetext": "T05\tx \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+       "codes": [
+        "M01"
+       ]
+      },
+      "origin": "boundary: byte limit #10"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9  a a \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/M01 B01  need help \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "M01",
+        "B01"
+       ],
+       "freetext": "need help \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      },
+      "got": {
+       "severity": 0,
+       "codes": [
+        "M01"
+       ],
+       "freetext": "B01  need help \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+       "valid": true
+      },
+      "origin": "boundary: byte limit #33"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-one",
+   "mode": "decode",
+   "field": "pax",
+   "kind": "misses",
+   "count": 3,
+   "clusters": [
+    {
+     "shape": "a/9/a9 #a-9.9a 9.9,9.9 9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 #Nw-9.2pax 8.7,2.10 4h",
+      "expect": {
+       "gps": {
+        "lat": 8.7,
+        "lon": 2.1
+       },
+       "reference": "nw-9",
+       "pax": 2
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ". 4h"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "#Nw-9.2pax 8.7,2.10 4h"
+      },
+      "origin": "generated: jazzer 56197937b7712ae7d3b689804e5de3034e959d99"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a @.~a9 #9,9a .",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 e 5min @.~E3 #0,4pax .",
+      "expect": {
+       "callsign": "E3",
+       "reference": "0",
+       "pax": 4,
+       "duration": 5
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "e @. , ."
+      },
+      "got": {
+       "duration": 5,
+       "valid": true,
+       "freetext": "e 5min @.~E3 #0,4pax .",
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "severity": 0
+      },
+      "origin": "generated: jazzer 6f52ed2a481137607ce845acf2636e03e7906d6b"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a #a9.9a @a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 4min #c2.10PAX @ea",
+      "expect": {
+       "language": "ea",
+       "reference": "c2",
+       "pax": 10
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "4min ."
+      },
+      "got": {
+       "codes": [
+        "A03"
+       ],
+       "freetext": "4min #c2.10PAX @ea",
+       "valid": true,
+       "severity": 0
+      },
+      "origin": "generated: jazzer a01d98644e0c0861761044b9b432310df8f6bcd3"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "meshcore-one",
+   "mode": "decode",
+   "field": "valid",
+   "kind": "rejects",
+   "count": 53,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9 ",
+     "count": 6,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 703 ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "703"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 9158fe0941ab98ac8465367d4e1dabcf73510f95"
+     }
+    },
+    {
+     "shape": "a/9/a9  #a @a!9 a @9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A05  #s @ac!6 PAX @630.",
+      "expect": {
+       "timestamp": "06:30",
+       "language": "ac",
+       "reference": "s",
+       "pax": 6
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A05"
+       ],
+       "freetext": "! ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 00f008bba94757388e33fdde55c701db76d3321d"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9a.9.9a. 9.9a ~a 9.9a\"9.9a  9.9a \u0001\u00009.9a   ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 1.5h.1.5h. 2.5h ~EZ 1.5h\"1.5h  4.5h \u0001\u00000.5h   ",
+      "expect": {
+       "callsign": "EZ"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "1.5h.1.5h. 2.5h 1.5h\"1.5h 4.5h \u0001\u00000.5h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 022ebe9ba111499aab5aca2726f89e8c32e36426"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 ~a:9.9,9.9 @a_a9 @9:9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 5 ~T:3.5,8.5 @BP_ZE0 @0:08 ",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "00:08",
+       "language": "bp-ze0",
+       "callsign": "T"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "5 :"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 0fed0d80e1bb4b3903c02f2d5f152ab1f6bd47ca"
+     }
+    },
+    {
+     "shape": "a/9/a9  a9 a9:@a\u060c#9 ~a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B08  U07 la0:@DE\u060c#2 ~TLa 47.3,8.5",
+      "expect": {
+       "appDesignator": "la0",
+       "gps": {
+        "lat": 47.3,
+        "lon": 8.5
+       },
+       "language": "de",
+       "callsign": "TLA",
+       "reference": "2"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B08",
+        "U07"
+       ],
+       "freetext": ":\u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 100f569ad54b281fee0a08a4d78102b9d41863fb"
+     }
+    },
+    {
+     "shape": "a/9/a9  9!9.9,9.9\"a #a @a ~9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  2!48.6,0.0\"T #x @SY ~065",
+      "expect": {
+       "gps": {
+        "lat": 48.6,
+        "lon": 0
+       },
+       "language": "sy",
+       "callsign": "065",
+       "reference": "x"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "2!\"T"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 101c5d80869954db8ca92a9a59a141e0dc9e80fc"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a @a.~a #a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 in @or.~E #sOa 1h ",
+      "expect": {
+       "language": "or",
+       "callsign": "E",
+       "reference": "soa",
+       "duration": 60
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "in ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 11f8f07127387e94ae0e4cef2a417375aaad99c6"
+     }
+    },
+    {
+     "shape": "a/9/a9 ):9.9,9.9 @a ~a9 #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A05 ):30.5,7.5 @hW ~C4 #0 ",
+      "expect": {
+       "gps": {
+        "lat": 30.5,
+        "lon": 7.5
+       },
+       "language": "hw",
+       "callsign": "C4",
+       "reference": "0"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A05"
+       ],
+       "freetext": "):"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 12448b728970a354e6ca49b6dae8f75912b6d51c"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 342354h 4Min ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "342354h 4Min"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 130ee21915dc9b0ecbe037078f2a21d04cd21551"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9\"#a @9:9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 7.9,8.17\"#V @2:45 1h ",
+      "expect": {
+       "gps": {
+        "lat": 7.9,
+        "lon": 8.17
+       },
+       "timestamp": "02:45",
+       "reference": "v"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "\" 1h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 1f9a8caef337ab1667a960b0c7400bc5409e3880"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a @9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04\u00a0\u00a0t ~K @141,3pax ",
+      "expect": {
+       "timestamp": "01:41",
+       "callsign": "K",
+       "pax": 3
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": "t ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 310b5ab02fe393eaae5f65aa9ebca80684d9d7b4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9 +a @9:9  9 a a-9a\"9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 40.6520,10.01 +wj @04:28  90 h n-775ax\"4pax ",
+      "expect": {
+       "gps": {
+        "lat": 40.652,
+        "lon": 10.01
+       },
+       "timestamp": "04:28",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": "+wj 90 h n-775ax\""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 3be121c5fa21cfad289dda383370781dff1a132f"
+     }
+    },
+    {
+     "shape": "a/9/a9  @a 9 a 9a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  @yu 1 pax 1MIn 48.62,20.1",
+      "expect": {
+       "gps": {
+        "lat": 48.62,
+        "lon": 20.1
+       },
+       "language": "yu",
+       "pax": 1
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1MIn"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 48b2f8e1d27012d2a75bf09dc6cc3b44786e54e6"
+     }
+    },
+    {
+     "shape": "a/9/a9 @9:9.9,9.9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @120:3.5,8.5 ",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "01:20"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ":"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 4aeda84c3f1f71dcb022163e2a225b1f36549ef0"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a_9 @9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @jK_03 @028 2h ",
+      "expect": {
+       "timestamp": "00:28",
+       "language": "jk-03"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 5b278984cdd040d04ba736905ca578e115c9f06a"
+     }
+    },
+    {
+     "shape": "a/9/a9 a #9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 ed #2 4pax ",
+      "expect": {
+       "reference": "2",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "ed"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 69c077f431884276e65f2e71fd939bb4e2f7854a"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a_9.9,9.9\u060c#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A07\u00a0r ~DK\t7.3,8.5\u060c#H",
+      "expect": {
+       "gps": {
+        "lat": 7.3,
+        "lon": 8.5
+       },
+       "callsign": "DK",
+       "reference": "h"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A07"
+       ],
+       "freetext": "r \u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 6d176b3aa75047f58dd652e7891337b17e9826dc"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a(#a-a 9.9,-9.9 @9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 @Jj(#L-n 48.0,-1.3 @457 2d ",
+      "expect": {
+       "gps": {
+        "lat": 48,
+        "lon": -1.3
+       },
+       "timestamp": "04:57",
+       "language": "jj",
+       "reference": "l-n"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "( 2d"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 7f834959f70785390b126620604354c6e5cbf012"
+     }
+    },
+    {
+     "shape": "a/9/a9_9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A00\u00a00",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": "0"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 81392ef081f06d5894cbab25161e55238470a720"
+     }
+    },
+    {
+     "shape": "a/9/a9  a ~a 9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A44  r ~An 4.8,8.54",
+      "expect": {
+       "gps": {
+        "lat": 4.8,
+        "lon": 8.54
+       },
+       "callsign": "AN"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A44"
+       ],
+       "freetext": "r"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 88c15af1e7d2b384930030def71a2b37c6bed568"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 60602MiN ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "60602MiN"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 8c53ace511f977a57221202ac253154025f16d0c"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a ~a @9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @TW ~c @140,4pax ",
+      "expect": {
+       "timestamp": "01:40",
+       "language": "tw",
+       "callsign": "C",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ","
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 90889e2982be4a107d9fc0ef369397b553bf3ce0"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a  9a ~a 9a \u0000\u0000 @9 @a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 R03 eta  45h ~EZ 43Pax \u0000\u0000 @701 @yuo ",
+      "expect": {
+       "timestamp": "07:01",
+       "language": "yuo",
+       "callsign": "EZ",
+       "pax": 43,
+       "duration": 2700
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04",
+        "R03"
+       ],
+       "freetext": "eta \u0000\u0000"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 909b26873fb6115459e8527c1e393adbbba26a1e"
+     }
+    },
+    {
+     "shape": "a/9/a9  ~9:9.9,9.9 9a,9a #a: @9:9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03  ~6:3.5,8.5 00E,88min #rn: @6:30.",
+      "expect": {
+       "gps": {
+        "lat": 3.5,
+        "lon": 8.5
+       },
+       "timestamp": "06:30",
+       "callsign": "6",
+       "reference": "rn"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": ": 00E,88min : ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 96cf82b4d756e373f12e8e25e5ec6ab26211b32d"
+     }
+    },
+    {
+     "shape": "a/9/a9  -9.9,9.9 @9 @a.#a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01  -0.0,1.0 @105 @yy.#a",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": 1
+       },
+       "timestamp": "01:05",
+       "language": "yy",
+       "reference": "a"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer 978e8d14cf477f1684870ed6676644c7ea8f93da"
+     }
+    },
+    {
+     "shape": "a/9/a9  9a 9  #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_ a9a 9a a9 #a_a_ a9a #_ a9a 9a a9 #a_a_ a9a 9a@9:a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a9a 9\u0000\u0000\u0000\u00009 #a_a_ a9a 9a a9 #a_a_ a9 9a a9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_ a9a9a9 #a_a_ a9a 9 #a_a_ a9a 9a a9 #a_a_ a9a 9a a9 #a_a_ a9 #a_a_ a9a 9a a/\u00019 #a_",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/S01  48h 3  #L_sOWw_ I75x 48h I7 #L_sOW_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #w_ I75x 48h I7 #L_sOWw_ I75x #_ I75x 48h I7 #L_sOWw_ I75x 48ME@22:h I7 #L_sOWw_ I75x 48h I37 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h75x 4\u0000\u0000\u0000\u00007 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #Lw_ I75x48hI7 #L_sOWw_ I75x 487 #L_sOWw_ I75x 48h I7 #L_sHWw_ I75x 48h I7 #L_sOWw_ I7 #L_sOWw_ I75x 48h In/\u00017 #L_",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "S01"
+       ],
+       "freetext": "48h 3 #L_sOWw_ I75x 48h I7 #L_sOW_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #w_ I75x 48h I7 #L_sOWw_ I75x #_ I75x 48h I7 #L_sOWw_ I75x 48ME@22:h I7 #L_sOWw_ I75x 48h I37 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h75x 4\u0000\u0000\u0000\u00007 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75 48h I7 #L_sOWw_ I75x 48h I7 #L_sOWw_ I75x 48h I7 #Lw_ I75x48hI7 #L_sOWw_ I75x 487 #L_sOWw_ I75x 48h I7 #L_sHWw_ I75x 48h I7 #L_sOWw_ I7 #L_sOWw_ I75x 48h In/\u00017 #L_"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer a4262d7cc1d027056b6101b80bb925fbd9fd008b"
+     }
+    },
+    {
+     "shape": "a/9/a9_a ~a\u060c#a_",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01\u00a0r ~D\u060c#A\u00a0",
+      "expect": {
+       "callsign": "D",
+       "reference": "a"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "r \u060c"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer a5896705fd597bee88d54a62c9f063819cd84d01"
+     }
+    },
+    {
+     "shape": "a/9/a9  9:9.9,9.9  ~9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  6:30.1,9.5  ~0",
+      "expect": {
+       "gps": {
+        "lat": 30.1,
+        "lon": 9.5
+       },
+       "callsign": "0"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "6:"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ac471d6467a40c68b78a90f9454afc85fb4d9ad4"
+     }
+    },
+    {
+     "shape": "a/9/a9  a9 a 9a #9 + ~a9[9.9,9.9  @9:9; #a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B05  U03 xx 4pax #4 + ~p0[30.5,8.3  @22:13; #F",
+      "expect": {
+       "appDesignator": "xx",
+       "gps": {
+        "lat": 30.5,
+        "lon": 8.3
+       },
+       "timestamp": "22:13",
+       "callsign": "P0",
+       "reference": "4",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B05",
+        "U03"
+       ],
+       "freetext": "+ [ ; #F"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer b27be7c88093b6761aae2d3da8bc76b653d70a36"
+     }
+    },
+    {
+     "shape": "a/9/a9 a 9a ~a #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 a 2h ~E #7 ",
+      "expect": {
+       "callsign": "E",
+       "reference": "7"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "a 2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer bd6dc2bb4fc50238b02af4dd8a745ecc4a6d66ba"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,9.9 #9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A02 47.6,2.1 #2 ",
+      "expect": {
+       "gps": {
+        "lat": 47.6,
+        "lon": 2.1
+       },
+       "reference": "2"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A02"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer be594071ab6b74e01e1dc3ac3660b6aa0d1cd8e9"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9a 9a #a.9a 9a ~a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 1.5h 75min #x.5PAX 3H ~Lx ",
+      "expect": {
+       "callsign": "LX",
+       "reference": "x",
+       "pax": 5
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1.5h 75min . 3H"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer bf112d8925e3e349d436c3e0d3175ccc5ee3b333"
+     }
+    },
+    {
+     "shape": "a/9/a9 _ ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 \t ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer c7641d7aba97a9a31d9af0f0a362769714264561"
+     }
+    },
+    {
+     "shape": "a/9/a9_",
+     "count": 1,
+     "known": true,
+     "example": {
+      "input": "MECP/0/A01\u00a0\u00a0\u00a0\t",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer d7bbab4fd3f5f712f6a0e88d69b395576bd1f8cd"
+     }
+    },
+    {
+     "shape": "a/9/a9 %a \u001da9/a9 \u03b1 9.9a ~a9a 9.9.a 9a @ \u03b1 9.9a ~a9a|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||a9a 9.9a ~a9a9a 9a 9.9a9 a 9.9a @a9 \u03b1 9.9a ~@a-a9a-a-a9a9-9a9a_a9a-9a9_9a9_9a-9a9a9a9a  ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 %TA \u001dMECP22/R03 \u03b1 1.5h ~E2min 0.5.n 15PAX @ \u03b1 2.5h ~E2TL|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||x9AZ 1.5h ~E2TLx9AZ 45min 0.5P03 Lxn 0.5PAX @PZ3 \u03b1 1.5h ~@ref-CNe7DV-ouvWF-uL3P4-4QoV5ErD_QZ2Wxn-3w4_5r0_5TH-07cYN4giE2TLx9AZ  ",
+      "expect": {
+       "callsign": "E2MIN",
+       "pax": 15,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "%TA \u001dMECP22/R03 \u03b1 1.5h 0.5.n @ \u03b1 2.5h ~E2TL|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||x9AZ 1.5h ~E2TLx9AZ 0.5P03 Lxn 0.5PAX @PZ3 \u03b1 1.5h ~@ref-CNe7DV-ouvWF-uL3P4-4QoV5ErD_QZ2Wxn-3w4_5r0_5TH-07cYN4giE2TLx9AZ"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer da9f9e008bde2fe7aaa6d87a30aed4f0d9ae9d89"
+     }
+    },
+    {
+     "shape": "a/9/a9                          ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03                          ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer dc084fb4de72b62e773faa413adeb8699e39ed25"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a .a @a ~9a 9.9,9.9,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03 R03 e 45min .A @PZ ~12Xx 47.3,9.4,4pax ",
+      "expect": {
+       "gps": {
+        "lat": 47.3,
+        "lon": 9.4
+       },
+       "language": "pz",
+       "callsign": "12XX",
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03",
+        "R03"
+       ],
+       "freetext": "e .A ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e2681557967ea8d019bd3981a4399cee5b867bc0"
+     }
+    },
+    {
+     "shape": "a/9/a9  ~a9a9a/a ~9a9a9a ~a9a/a \ud83c\uddea ~a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  ~aMI8MG7tUa/fO ~9sCG8tUEPS30L ~aMUPS3oa/fOnB \ud83c\uddea ~aM",
+      "expect": {
+       "callsign": "AM"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "~aMI8MG7tUa/fO ~9sCG8tUEPS30L ~aMUPS3oa/fOnB \ud83c\uddea"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e94bfabe9d23cbea0791a8fc01a2b3c45141f8ac"
+     }
+    },
+    {
+     "shape": "a/9/a9  9.9a 9a 9.9a 9.9a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  1.5h 45min 1.3h 1.5h MEi",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "1.5h 45min 1.3h 1.5h MEi"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer e9d04e8698ebfaee9fc5054ea2784e15a57604dc"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a ~a,9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 t 4h ~EL,4pax ",
+      "expect": {
+       "callsign": "EL",
+       "pax": 4,
+       "duration": 240
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "t ,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ebeed8d46d9b6bd4eae9f4232ff79a52a35348d3"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a 9a 9a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 R03 ta 45min 4pax ",
+      "expect": {
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04",
+        "R03"
+       ],
+       "freetext": "ta"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer ec10941fec5f43e23c05309160e69772900e3e90"
+     }
+    },
+    {
+     "shape": "a/9/a9  @9 #a 9a 9.9,9.9 ~a9.9a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B03  @143 #ca 4pax 47.9,12.10 ~mp2.2h",
+      "expect": {
+       "gps": {
+        "lat": 47.9,
+        "lon": 12.1
+       },
+       "timestamp": "01:43",
+       "callsign": "MP2",
+       "reference": "ca",
+       "pax": 4
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B03"
+       ],
+       "freetext": ".2h"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer f344bfa79485c455781060ece6ad73f00a8d8a00"
+     }
+    },
+    {
+     "shape": "a/9/a9 @a!~a,@9 ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 @QW!~K,@008 ",
+      "expect": {
+       "timestamp": "00:08",
+       "language": "qw",
+       "callsign": "K"
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "!,"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer f5957d19a694b184a0ff05cf27cfebe1e276b615"
+     }
+    },
+    {
+     "shape": "a/9/a9  #9 @a 9a a 9 a @9:9.",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03  #8 @ac 1PAX v 1 d @6:30.",
+      "expect": {
+       "timestamp": "06:30",
+       "language": "ac",
+       "reference": "8",
+       "pax": 1
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": "v 1 d ."
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "generated: jazzer fee8c4ed2248d452e98f96d0d87d54eee216da0f"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 9a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 45 4pax x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {
+       "pax": 4,
+       "duration": 45
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #3"
+     }
+    },
+    {
+     "shape": "a/9/a9 a9 a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/T05 T05 damaged x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "T05",
+        "T05"
+       ],
+       "freetext": "damaged x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9,9a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 2,5h x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "2,5h x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #13"
+     }
+    },
+    {
+     "shape": "a/9/a9  a a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B01  help aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expect": {},
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B01"
+       ],
+       "freetext": "help aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "got": {
+       "valid": false
+      },
+      "origin": "boundary: byte limit #22"
+     }
+    }
+   ],
+   "known": true
+  },
+  {
+   "implementation": "meshcore-tak-bridge",
+   "mode": "decode",
+   "field": "duration",
+   "kind": "misses",
+   "count": 41,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9",
+     "count": 20,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 8812505858",
+      "expect": {
+       "duration": 8812505858
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "8812505858",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 3b474e24f4e93b3535a5804ce502f3b9a2b3517f"
+     }
+    },
+    {
+     "shape": "a/9/a9 9a",
+     "count": 9,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 1491309d",
+      "expect": {
+       "duration": 2147484960
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "1491309d",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: duration cap #5"
+     }
+    },
+    {
+     "shape": "a/9/a9 a 9a",
+     "count": 7,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 ETA 1491309d",
+      "expect": {
+       "duration": 2147484960
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "ETA 1491309d",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: duration cap #13"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 ",
+     "count": 3,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 200167062004 ",
+      "expect": {
+       "duration": 200167062004
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "200167062004",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer f315eb21b2273019e600cd1fee6163158e1a32e4"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 a",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 667666663333326 i",
+      "expect": {
+       "duration": 667666663333326
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "i"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "667666663333326 i",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 000d3834f03597accc6d3baea232cf0ea71c8e66"
+     }
+    },
+    {
+     "shape": "a/9/a9 9]",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/R03 31577955004]",
+      "expect": {
+       "duration": 31577955004
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "]"
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "R03"
+       ],
+       "freetext": "31577955004]",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "generated: jazzer 661410ebc7dae344fbdad1931fba8f4c921c7430"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "meshcore-tak-bridge",
+   "mode": "decode",
+   "field": "pax",
+   "kind": "misses",
+   "count": 17,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9a",
+     "count": 9,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 2147483648pax",
+      "expect": {
+       "pax": 2147483648
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "2147483648pax",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: pax cap #7"
+     }
+    },
+    {
+     "shape": "a/9/a9 9 a",
+     "count": 8,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A01 4294967296 pax",
+      "expect": {
+       "pax": 4294967296
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A01"
+       ],
+       "freetext": "4294967296 pax",
+       "pax": null,
+       "gps": null,
+       "timestamp": null,
+       "language": null,
+       "callsign": null,
+       "reference": null,
+       "duration": null
+      },
+      "origin": "boundary: pax cap #4"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "r3akt",
+   "mode": "encode",
+   "field": "appDesignator",
+   "kind": "refuses",
+   "count": 32,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 32,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "appDesignator": "a"
+      },
+      "expected": "MECP/0/A00 a",
+      "got": null,
+      "origin": "generated: jazzer reference+appDesignator+limit 06dff7d09f4d24f573e5a40a7ddba9bfd659414a"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "r3akt",
+   "mode": "encode",
+   "field": "freetext",
+   "kind": "accepts",
+   "count": 9,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 9,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": " "
+      },
+      "expect": {},
+      "expected": null,
+      "got": "MECP/0/A00",
+      "origin": "generated: jazzer limit+limit+severity 188a08f2ee309c20ca67dcef21a01ea584779cdf"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "r3akt",
+   "mode": "encode",
+   "field": "gps",
+   "kind": "accepts",
+   "count": 20,
+   "clusters": [
+    {
+     "shape": "",
+     "count": 20,
+     "known": false,
+     "example": {
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A00"
+       ],
+       "freetext": ""
+      },
+      "expect": {
+       "gps": {
+        "lat": 90.00000000000001,
+        "lon": 0
+       }
+      },
+      "expected": null,
+      "got": "MECP/0/A00 90.0,0.0",
+      "origin": "boundary: gps latitude limit #0"
+     }
+    }
+   ],
+   "known": false
+  },
+  {
+   "implementation": "wadamesh",
+   "mode": "decode",
+   "field": "gps",
+   "kind": "misses",
+   "count": 8,
+   "clusters": [
+    {
+     "shape": "a/9/a9 9.9,9.9",
+     "count": 2,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A04 0.0,180.00000000000000001",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": 180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A04"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null
+      },
+      "origin": "boundary: gps longitude limit #18"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9, -9.9",
+     "count": 2,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A03 0.0, -180.00000000000000001",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": -180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A03"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null
+      },
+      "origin": "boundary: gps longitude limit #32"
+     }
+    },
+    {
+     "shape": "a/9/a9 -9.9,9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A20 -90.000000000000000001,2.3522",
+      "expect": {
+       "gps": {
+        "lat": -90,
+        "lon": 2.3522
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null
+      },
+      "origin": "boundary: gps latitude limit #29"
+     }
+    },
+    {
+     "shape": "a/9/a9 -9.9,-9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 -33.8688,-180.00000000000000001",
+      "expect": {
+       "gps": {
+        "lat": -33.8688,
+        "lon": -180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "B04"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null
+      },
+      "origin": "boundary: gps longitude limit #23"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9, 9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/A20 0.0, 180.0000000000000000001",
+      "expect": {
+       "gps": {
+        "lat": 0,
+        "lon": 180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "A20"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null
+      },
+      "origin": "boundary: gps longitude limit #29"
+     }
+    },
+    {
+     "shape": "a/9/a9 9.9,-9.9",
+     "count": 1,
+     "known": false,
+     "example": {
+      "input": "MECP/0/B04 48.8566,-180.000000000000000001",
+      "expect": {
+       "gps": {
+        "lat": 48.8566,
+        "lon": -180
+       }
+      },
+      "message": {
+       "severity": 0,
+       "codes": [
+        "B04"
+       ],
+       "freetext": ""
+      },
+      "got": {
+       "valid": true,
+       "severity": 0,
+       "codes": [
+        "B04"
+       ],
+       "pax": null,
+       "gps": null,
+       "timestamp": null
+      },
+      "origin": "boundary: gps longitude limit #36"
+     }
+    }
+   ],
+   "known": false
+  }
+ ]
+}
